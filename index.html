@@ -437,6 +437,42 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 9px;
+      align-items: start;
+    }
+    .opt-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .why-wrong-btn {
+      align-self: flex-start;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .why-wrong-btn:active { transform: scale(0.97); }
+    .why-wrong-btn.open {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #fecaca;
+    }
+    .why-wrong-box {
+      background: rgba(15, 23, 42, 0.78);
+      border-right: 3px solid var(--red);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+      word-break: break-word;
     }
 
     .opt-btn {
@@ -724,6 +760,9 @@
           prompt: 'אם $f$ גזירה ב-$(a,b)$ ומתקיים $f(a)=f(b)$, אז בהכרח קיימת נקודה $c \\in (a,b)$ שבה $f\'(c)=0$.',
           options: ['אמת', 'שקר'],
           correct: 1,
+          wrongExplanations: {
+            '0': 'לא נכון — ללא רציפות בקצוות $[a,b]$ ניתן לקחת פונקציה גזירה ב-$(a,b)$ עם קפיצה בקצה, כך ש-$f(a)=f(b)$ אבל $f\'(c) \\neq 0$ בכל $(a,b)$.'
+          },
           explanation: 'שקר — משפט רול מחייב גם רציפות בקטע הסגור $[a,b]$; ללא רציפות בקצוות ניתן ליצור קפיצה שתבטל נקודת קיצון פנימית.'
         },
         {
@@ -741,6 +780,10 @@
             'אם $f\'(x_0)=0$ אז $x_0$ היא בהכרח נקודת קיצון מקומית'
           ],
           correct: [0, 2],
+          wrongExplanations: {
+            '1': 'הדוגמה הנגדית הקלאסית היא $f(x)=|x|$: היא רציפה ב-$x_0=0$ אך אינה גזירה שם בגלל נקודת שפיץ.',
+            '3': 'הדוגמה הנגדית הקלאסית היא $f(x)=x^3$: מתקיים $f\'(0)=0$, אך $x_0=0$ היא נקודת פיתול ולא נקודת קיצון.'
+          },
           explanation: 'גזירות גוררת רציפות, ועל פי ויירשטראס פונקציה רציפה על קטע סגור מקבלת מקסימום; לעומת זאת $|x|$ ו-$x^3$ מפריכות את שאר הטענות.'
         },
         {
@@ -766,6 +809,11 @@
           svg: '<svg viewBox="0 0 320 170" style="direction:ltr"><line x1="25" y1="135" x2="295" y2="135" stroke="#475569" stroke-width="1.5"/><line x1="160" y1="18" x2="160" y2="155" stroke="#475569" stroke-width="1.5"/><polyline points="45,45 160,120 275,45" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linejoin="miter"/><circle cx="160" cy="120" r="5" fill="#f59e0b"/><text x="168" y="132" fill="#f59e0b" font-size="13" font-weight="bold">x = 0</text><circle cx="102" cy="82" r="4" fill="#94a3b8"/><text x="72" y="76" fill="#cbd5e1" font-size="12">x = -2</text><circle cx="218" cy="82" r="4" fill="#94a3b8"/><text x="224" y="76" fill="#cbd5e1" font-size="12">x = 2</text></svg>',
           options: ['$x = -2$', '$x = 0$', '$x = 2$', 'הפונקציה גזירה בכל נקודה'],
           correct: 1,
+          wrongExplanations: {
+            '0': 'ב-$x=-2$ הגרף הוא קו ישר עם שיפוע קבוע ללא שבירה, ולכן $f$ גזירה שם.',
+            '2': 'ב-$x=2$ הגרף הוא קו ישר עם שיפוע קבוע ללא שבירה, ולכן $f$ גזירה שם.',
+            '3': 'ב-$x=0$ יש נקודת שפיץ עם נגזרות חד-צדדיות שונות, ולכן הפונקציה אינה גזירה שם.'
+          },
           explanation: 'ב-$x=0$ קיימת נקודת שפיץ שבה הנגזרת משמאל שלילית והנגזרת מימין חיובית, ולכן אין נגזרת למרות הרציפות.'
         }
       ]
@@ -800,6 +848,7 @@
       currentChecked: false,
       currentChoice: null,
       multiSelected: new Set(),
+      expandedWrong: new Set(),
       orderShuffled: [], // array of { origIdx, text }
       orderPicked: [] // array of indices into orderShuffled
     };
@@ -940,6 +989,21 @@
           items: Array.isArray(q.items) ? q.items.map(String) : [],
           orderPrompt: q.orderPrompt ? String(q.orderPrompt) : 'לחץ על הפריטים לפי הסדר הנכון',
           correct: q.correct,
+          wrongExplanations: (() => {
+            const we = {};
+            if (q.wrongExplanations && typeof q.wrongExplanations === 'object' && !Array.isArray(q.wrongExplanations)) {
+              Object.keys(q.wrongExplanations).forEach(k => {
+                if (q.wrongExplanations[k] != null && String(q.wrongExplanations[k]).trim()) {
+                  we[String(k)] = String(q.wrongExplanations[k]);
+                }
+              });
+            } else if (Array.isArray(q.optionExplanations)) {
+              q.optionExplanations.forEach((txt, idx) => {
+                if (txt != null && String(txt).trim()) we[String(idx)] = String(txt);
+              });
+            }
+            return we;
+          })(),
           explanation: String(q.explanation || '')
         }))
       };
@@ -1174,6 +1238,7 @@
       state.currentChecked = false;
       state.currentChoice = null;
       state.multiSelected = new Set();
+      state.expandedWrong = new Set();
       state.orderPicked = [];
       if (q && q.kind === 'order') {
         const indexed = q.items.map((text, origIdx) => ({ origIdx, text }));
@@ -1404,15 +1469,26 @@
           <div class="answers-area ${hasOptionSvgs ? 'svg-grid' : ''}">
             ${q.options.map((opt, i) => {
               let cls = 'opt-btn' + (hasOptionSvgs ? ' svg-opt' : '');
+              const isWrong = state.currentChecked && i !== q.correct;
+              const wrongExp = isWrong && q.wrongExplanations ? (q.wrongExplanations[String(i)] || '') : '';
+              const isOpen = state.expandedWrong.has(i);
               if (state.currentChecked) {
                 if (i === q.correct) cls += ' correct';
                 else if (i === state.currentChoice) cls += ' wrong';
               }
               return `
-                <button class="${cls}" data-single-idx="${i}" ${state.currentChecked ? 'disabled' : ''}>
-                  ${hasOptionSvgs ? `<div class="opt-svg-inner">${sanitizeSvg(q.optionSvgs[i])}</div>` : ''}
-                  <span>${mathSpan(opt)}</span>
-                </button>
+                <div class="opt-item">
+                  <button class="${cls}" data-single-idx="${i}" ${state.currentChecked ? 'disabled' : ''}>
+                    ${hasOptionSvgs ? `<div class="opt-svg-inner">${sanitizeSvg(q.optionSvgs[i])}</div>` : ''}
+                    <span>${mathSpan(opt)}</span>
+                  </button>
+                  ${wrongExp ? `
+                    <button class="why-wrong-btn ${isOpen ? 'open' : ''}" data-why-idx="${i}">
+                      ${isOpen ? 'הסתר הסבר ▲' : 'למה לא נכון? ▼'}
+                    </button>
+                    ${isOpen ? `<div class="why-wrong-box">${mathSpan(wrongExp)}</div>` : ''}
+                  ` : ''}
+                </div>
               `;
             }).join('')}
           </div>
@@ -1437,11 +1513,21 @@
                   extra = '<span class="missed-tag">היה צריך לסמן</span>';
                 }
               }
+              const wrongExp = state.currentChecked && !isRight && q.wrongExplanations ? (q.wrongExplanations[String(i)] || '') : '';
+              const isOpen = state.expandedWrong.has(i);
               return `
-                <button class="${cls}" data-multi-idx="${i}" ${state.currentChecked ? 'disabled' : ''}>
-                  <span>${mathSpan(opt)}</span>
-                  ${extra}
-                </button>
+                <div class="opt-item">
+                  <button class="${cls}" data-multi-idx="${i}" ${state.currentChecked ? 'disabled' : ''}>
+                    <span>${mathSpan(opt)}</span>
+                    ${extra}
+                  </button>
+                  ${wrongExp ? `
+                    <button class="why-wrong-btn ${isOpen ? 'open' : ''}" data-why-idx="${i}">
+                      ${isOpen ? 'הסתר הסבר ▲' : 'למה לא נכון? ▼'}
+                    </button>
+                    ${isOpen ? `<div class="why-wrong-box">${mathSpan(wrongExp)}</div>` : ''}
+                  ` : ''}
+                </div>
               `;
             }).join('')}
             ${!state.currentChecked ? `
@@ -1831,6 +1917,15 @@
           recordAnswer(q, isCorrect);
         };
       }
+
+      document.querySelectorAll('[data-why-idx]').forEach(btn => {
+        btn.onclick = () => {
+          const idx = Number(btn.dataset.whyIdx);
+          if (state.expandedWrong.has(idx)) state.expandedWrong.delete(idx);
+          else state.expandedWrong.add(idx);
+          render();
+        };
+      });
 
       if (byId('btn-next')) byId('btn-next').onclick = nextQuestion;
 
