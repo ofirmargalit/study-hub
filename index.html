@@ -355,6 +355,27 @@
       cursor: pointer;
     }
     .finish-early-btn:active { color: var(--text); border-color: var(--muted); }
+    .skip-btn {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(148, 163, 184, 0.1);
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .skip-btn:active { transform: scale(0.985); color: var(--text); border-color: var(--muted); }
+    .feedback-card.skipped {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber);
+    }
 
     .progress-track {
       width: 100%;
@@ -846,6 +867,7 @@
       strikesLeft: 3,
       answered: [], // { q, isCorrect }
       currentChecked: false,
+      currentSkipped: false,
       currentChoice: null,
       multiSelected: new Set(),
       expandedWrong: new Set(),
@@ -1236,6 +1258,7 @@
     function prepareQuestion() {
       const q = state.queue[state.idx];
       state.currentChecked = false;
+      state.currentSkipped = false;
       state.currentChoice = null;
       state.multiSelected = new Set();
       state.expandedWrong = new Set();
@@ -1265,6 +1288,16 @@
           state.strikesLeft = Math.max(0, state.strikesLeft - 1);
         }
       }
+      render();
+    }
+
+    function skipQuestion() {
+      if (state.currentChecked) return;
+      const q = state.queue[state.idx];
+      state.currentChecked = true;
+      state.currentSkipped = true;
+      state.answered.push({ q, isCorrect: false, skipped: true });
+      state.streak = 0;
       render();
     }
 
@@ -1509,8 +1542,8 @@
                 if (isPicked && isRight) cls += ' correct';
                 else if (isPicked && !isRight) cls += ' wrong';
                 else if (!isPicked && isRight) {
-                  cls += ' missed';
-                  extra = '<span class="missed-tag">היה צריך לסמן</span>';
+                  cls += state.currentSkipped ? ' correct' : ' missed';
+                  extra = state.currentSkipped ? '<span class="missed-tag">תשובה נכונה</span>' : '<span class="missed-tag">היה צריך לסמן</span>';
                 }
               }
               const wrongExp = state.currentChecked && !isRight && q.wrongExplanations ? (q.wrongExplanations[String(i)] || '') : '';
@@ -1545,7 +1578,8 @@
               if (!state.currentChecked) {
                 if (pos !== -1) cls += ' selected';
               } else {
-                if (pos === item.origIdx) cls += ' correct';
+                if (state.currentSkipped) cls += ' correct';
+                else if (pos === item.origIdx) cls += ' correct';
                 else cls += ' wrong';
               }
               return `
@@ -1567,10 +1601,13 @@
 
       let feedbackHtml = '';
       if (state.currentChecked && lastResult) {
-        const showOrderSolution = q.kind === 'order' && !lastResult.isCorrect;
+        const isSkipped = !!state.currentSkipped;
+        const showOrderSolution = q.kind === 'order' && (!lastResult.isCorrect || isSkipped);
+        const fbClass = isSkipped ? 'skipped' : (lastResult.isCorrect ? 'ok' : 'bad');
+        const fbTitle = isSkipped ? 'דילגת — הנה התשובה הנכונה:' : (lastResult.isCorrect ? 'נכון!' : 'לא מדויק');
         feedbackHtml = `
-          <div class="feedback-card ${lastResult.isCorrect ? 'ok' : 'bad'}">
-            <div class="feedback-title">${lastResult.isCorrect ? 'נכון!' : 'לא מדויק'}</div>
+          <div class="feedback-card ${fbClass}">
+            <div class="feedback-title">${fbTitle}</div>
             <div>${mathSpan(q.explanation)}</div>
             ${showOrderSolution ? `
               <div class="order-correct-list">
@@ -1608,6 +1645,7 @@
           </div>
 
           ${answersHtml}
+          ${!state.currentChecked ? `<button class="skip-btn" id="btn-skip">דלג והצג תשובה נכונה ⏭</button>` : ''}
           ${feedbackHtml}
         </div>
       `;
@@ -1927,6 +1965,7 @@
         };
       });
 
+      if (byId('btn-skip')) byId('btn-skip').onclick = skipQuestion;
       if (byId('btn-next')) byId('btn-next').onclick = nextQuestion;
 
       if (byId('btn-finish-early')) {
