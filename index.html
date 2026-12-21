@@ -703,7 +703,8 @@
       localPacks: 'studyHub_localPacks_v1',
       stats: 'studyHub_stats_v1',
       config: 'studyHub_config_v1',
-      activePackId: 'studyHub_activePackId_v1'
+      activePackId: 'studyHub_activePackId_v1',
+      token: 'studyHub_ghToken_v1'
     };
 
     const DEMO_PACK = {
@@ -775,6 +776,8 @@
       localPacks: loadJSON(STORAGE_KEYS.localPacks, []),
       stats: loadJSON(STORAGE_KEYS.stats, {}),
       config: loadJSON(STORAGE_KEYS.config, detectGitHubRepo()),
+      token: localStorage.getItem(STORAGE_KEYS.token) || '',
+      isPushing: false,
       selectedCourse: 'הכל',
       activePackId: localStorage.getItem(STORAGE_KEYS.activePackId) || '',
       syncStatus: '',
@@ -995,6 +998,133 @@
       }
     }
 
+
+    function toBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary);
+    }
+
+    function safeSlug(str) {
+      const cleaned = String(str || 'pack').toLowerCase().replace(/[^a-z0-9-_]+/g, '-').replace(/^-+|-+$/g, '');
+      return cleaned || ('pack-' + Date.now());
+    }
+
+    async function pushPackToGitHub(pack) {
+      const { owner, repo } = state.config || {};
+      const token = (state.token || '').trim();
+      if (!owner || !repo || !token) {
+        return { pushed: false, reason: 'no_token' };
+      }
+
+      const fileName = safeSlug(pack.id) + '.json';
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/packs/${encodeURIComponent(fileName)}`;
+      const headers = {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      };
+
+      // Check if file already exists to obtain its SHA for clean overwrite
+      let existingSha = null;
+      try {
+        const checkRes = await fetch(apiUrl, { headers });
+        if (checkRes.ok) {
+          const info = await checkRes.json();
+          existingSha = info.sha || null;
+        }
+      } catch {}
+
+      const body = {
+        message: `Add/update pack: ${pack.title}`,
+        content: toBase64Utf8(JSON.stringify(pack, null, 2))
+      };
+      if (existingSha) body.sha = existingSha;
+
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify(body)
+      });
+
+      if (!putRes.ok) {
+        let detail = String(putRes.status);
+        try {
+          const errJson = await putRes.json();
+          if (errJson && errJson.message) detail = errJson.message;
+        } catch {}
+        throw new Error(detail);
+      }
+
+      // Also update ghPacks cache so it shows as synced immediately
+      const gIdx = state.ghPacks.findIndex(p => p.id === pack.id);
+      if (gIdx >= 0) state.ghPacks[gIdx] = pack;
+      else state.ghPacks.push(pack);
+      saveJSON(STORAGE_KEYS.ghPacks, state.ghPacks);
+      return { pushed: true, fileName };
+    }
+
+    async function saveAndMaybeSyncPack(rawText) {
+      // Strip optional markdown code fences if user copied ```json ... ```
+      let cleaned = String(rawText || '').trim();
+      cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      const pack = validatePack(JSON.parse(cleaned));
+
+      // Save locally first so user can play immediately
+      const idx = state.localPacks.findIndex(p => p.id === pack.id);
+      if (idx >= 0) state.localPacks[idx] = pack;
+      else state.localPacks.push(pack);
+      saveJSON(STORAGE_KEYS.localPacks, state.localPacks);
+
+      state.activePackId = pack.id;
+      state.selectedCourse = 'הכל';
+      state.selectedSubtopics = new Set(['הכל']);
+      localStorage.setItem(STORAGE_KEYS.activePackId, pack.id);
+      render();
+
+      if (state.token && state.config && state.config.owner && state.config.repo) {
+        state.isPushing = true;
+        state.syncStatus = 'שומר ומסנכרן לכל המכשירים...';
+        render();
+        try {
+          await pushPackToGitHub(pack);
+          state.syncStatus = `נשמר וסונכרן ל-GitHub (${pack.title})`;
+          showToast(`"${pack.title}" נשמר וסונכרן לכל המכשירים!`);
+        } catch (err) {
+          state.syncStatus = 'נשמר מקומית (שגיאת סנכרון)';
+          showToast('נשמר מקומית, אבל הסנכרון נכשל: ' + err.message);
+        } finally {
+          state.isPushing = false;
+          render();
+        }
+      } else {
+        showToast(`"${pack.title}" נשמר מקומית! (לסנכרון, הגדר Token ב-⚙)`);
+      }
+      return pack;
+    }
+
+    async function quickPasteAndSync() {
+      if (!navigator.clipboard || !navigator.clipboard.readText) {
+        openImportModal();
+        showToast('הדבק את ה-JSON בתיבה ולחץ שמור.');
+        return;
+      }
+      try {
+        const clip = await navigator.clipboard.readText();
+        if (!clip || !clip.trim()) {
+          openImportModal();
+          showToast('הלוח ריק — העתק קודם את ה-JSON מג׳מיני.');
+          return;
+        }
+        await saveAndMaybeSyncPack(clip);
+      } catch (err) {
+        // Clipboard permission denied or invalid JSON -> open modal for manual paste
+        openImportModal();
+        showToast('הדבק כאן את ה-JSON ולחץ שמור.');
+      }
+    }
+
     function getSubtopics(pack) {
       const counts = new Map();
       pack.questions.forEach(q => {
@@ -1136,7 +1266,7 @@
             <span>Study Hub</span>
           </div>
           <div class="header-actions">
-            <button class="icon-btn primary" id="btn-open-import">+ הוסף</button>
+            <button class="icon-btn primary" id="btn-quick-paste">${state.isPushing ? 'שומר...' : '📋 הדבק ושמור'}</button>
             <button class="icon-btn" id="btn-sync-gh" title="סנכרן מ-GitHub">${state.isSyncing ? '...' : '↻'}</button>
             <button class="icon-btn" id="btn-open-settings" title="הגדרות">⚙</button>
           </div>
@@ -1466,7 +1596,7 @@
         <div class="modal-backdrop" id="modal-bg">
           <div class="modal-sheet">
             <div class="modal-header">
-              <span>הוסף חבילת משחק (מקומי)</span>
+              <span>הדבק ושמור חבילת משחק</span>
               <button class="icon-btn" id="modal-close">✕</button>
             </div>
             <div style="font-size:0.82rem; color:var(--muted); line-height:1.5;">
@@ -1474,7 +1604,7 @@
             </div>
             <input type="file" id="json-file-input" accept=".json,application/json" style="color:var(--muted); font-size:0.84rem;" />
             <textarea id="json-paste-input" rows="8" placeholder='{"schemaVersion": 1, "id": "...", "course": "...", "title": "...", "questions": [...]}'></textarea>
-            <button class="big-btn" id="btn-confirm-import">שמור כחלונית</button>
+            <button class="big-btn" id="btn-confirm-import">שמור וסנכרן לכל המכשירים</button>
           </div>
         </div>
       `;
@@ -1485,21 +1615,11 @@
         if (!file) return;
         document.getElementById('json-paste-input').value = await file.text();
       };
-      document.getElementById('btn-confirm-import').onclick = () => {
+      document.getElementById('btn-confirm-import').onclick = async () => {
         try {
           const raw = document.getElementById('json-paste-input').value.trim();
-          const pack = validatePack(JSON.parse(raw));
-          const idx = state.localPacks.findIndex(p => p.id === pack.id);
-          if (idx >= 0) state.localPacks[idx] = pack;
-          else state.localPacks.push(pack);
-          saveJSON(STORAGE_KEYS.localPacks, state.localPacks);
-          state.activePackId = pack.id;
-          state.selectedCourse = 'הכל';
-          state.selectedSubtopics = new Set(['הכל']);
-          localStorage.setItem(STORAGE_KEYS.activePackId, pack.id);
           closeModal();
-          showToast(`המשחק "${pack.title}" נוסף בהצלחה!`);
-          render();
+          await saveAndMaybeSyncPack(raw);
         } catch (err) {
           showToast('שגיאה ב-JSON: ' + err.message);
         }
@@ -1523,7 +1643,12 @@
               <div class="section-label">שם הריפוזיטורי</div>
               <input type="text" id="cfg-repo" value="${escapeHtml(state.config.repo || '')}" placeholder="study-hub" />
             </div>
+            <div>
+              <div class="section-label">מפתח גישה של GitHub (Token) לסנכרון בלחיצה — נשמר רק במכשיר זה</div>
+              <input type="password" id="cfg-token" value="${escapeHtml(state.token || '')}" placeholder="github_pat_..." style="width:100%; background:#090e1a; border:1px solid var(--border); color:var(--text); border-radius:12px; padding:10px 12px; font-family:monospace; font-size:0.82rem; direction:ltr; text-align:left;" />
+            </div>
             <button class="big-btn" id="btn-save-cfg">שמור וסנכרן מ-GitHub</button>
+            <button class="big-btn secondary" id="btn-open-manual-import">הדבקה ידנית / העלאת קובץ JSON</button>
 
             ${state.localPacks.length ? `
               <div>
@@ -1549,9 +1674,16 @@
           repo: document.getElementById('cfg-repo').value.trim(),
           branch: 'main'
         };
+        state.token = document.getElementById('cfg-token').value.trim();
         saveJSON(STORAGE_KEYS.config, state.config);
+        if (state.token) localStorage.setItem(STORAGE_KEYS.token, state.token);
+        else localStorage.removeItem(STORAGE_KEYS.token);
         closeModal();
         syncFromGitHub(false);
+      };
+      document.getElementById('btn-open-manual-import').onclick = () => {
+        closeModal();
+        openImportModal();
       };
       root.querySelectorAll('[data-del-local]').forEach(btn => {
         btn.onclick = () => {
@@ -1571,7 +1703,7 @@
     function bindEvents() {
       const byId = id => document.getElementById(id);
 
-      if (byId('btn-open-import')) byId('btn-open-import').onclick = openImportModal;
+      if (byId('btn-quick-paste')) byId('btn-quick-paste').onclick = quickPasteAndSync;
       if (byId('btn-empty-import')) byId('btn-empty-import').onclick = openImportModal;
       if (byId('btn-open-settings')) byId('btn-open-settings').onclick = openSettingsModal;
       if (byId('btn-sync-gh')) byId('btn-sync-gh').onclick = () => syncFromGitHub(false);
