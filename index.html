@@ -987,6 +987,8 @@
       orderPicked: [] // array of indices into orderShuffled
     };
 
+    let lastAutoSync = 0;
+
     function loadJSON(key, fallback) {
       try {
         const raw = localStorage.getItem(key);
@@ -1013,15 +1015,9 @@
 
     function getAllPacks() {
       const map = new Map();
+      // Local-only packs first; GitHub packs always take precedence as the source of truth
+      state.localPacks.forEach(p => map.set(p.id, { ...p, _source: 'local' }));
       state.ghPacks.forEach(p => map.set(p.id, { ...p, _source: 'github' }));
-      state.localPacks.forEach(p => {
-        const existing = map.get(p.id);
-        map.set(p.id, {
-          ...p,
-          _source: existing ? 'synced' : 'local',
-          _ghFileName: p._ghFileName || (existing && existing._ghFileName) || ''
-        });
-      });
       return Array.from(map.values());
     }
 
@@ -1157,6 +1153,53 @@
       return normalized;
     }
 
+    function toBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary);
+    }
+
+    function fromBase64Utf8(b64) {
+      const clean = String(b64 || '').replace(/\s+/g, '');
+      const binary = atob(clean);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function getGitHubHeaders(extra = {}) {
+      const headers = { Accept: 'application/vnd.github+json', ...extra };
+      const token = (state.token || '').trim();
+      if (token) headers.Authorization = `Bearer ${token}`;
+      return headers;
+    }
+
+    async function fetchPackFromGitHubFile(file, headers) {
+      // Fetch directly from GitHub API to bypass GitHub Pages 10-minute cache completely
+      const fileApiUrl = file.url || `https://api.github.com/repos/${encodeURIComponent(state.config.owner)}/${encodeURIComponent(state.config.repo)}/contents/packs/${encodeURIComponent(file.name)}`;
+      const res = await fetch(fileApiUrl, { headers, cache: 'no-store' });
+      if (res.ok) {
+        const meta = await res.json();
+        if (meta && meta.content) {
+          const rawPack = JSON.parse(fromBase64Utf8(meta.content));
+          const validated = validatePack(rawPack);
+          validated._ghFileName = file.name;
+          return validated;
+        }
+      }
+      // Fallback for files > 1MB or if API content is omitted
+      const fallbackUrl = file.download_url
+        ? `${file.download_url}${file.download_url.includes('?') ? '&' : '?'}t=${Date.now()}`
+        : `./packs/${encodeURIComponent(file.name)}?t=${Date.now()}`;
+      const pRes = await fetch(fallbackUrl, { cache: 'no-store' });
+      if (!pRes.ok) return null;
+      const rawPack = await pRes.json();
+      const validated = validatePack(rawPack);
+      validated._ghFileName = file.name;
+      return validated;
+    }
+
     async function syncFromGitHub(silent = false) {
       const { owner, repo } = state.config || {};
       if (!owner || !repo) {
@@ -1168,13 +1211,18 @@
       render();
 
       try {
+        const headers = getGitHubHeaders();
         const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/packs`;
-        const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github.v3+json' } });
+        const res = await fetch(apiUrl, { headers, cache: 'no-store' });
+        if (res.status === 401) {
+          throw new Error('הטוקן של GitHub פג תוקף או שגוי — עדכן אותו ב-⚙');
+        }
         if (res.status === 404) {
           state.ghPacks = [];
           saveJSON(STORAGE_KEYS.ghPacks, []);
           state.syncStatus = 'תיקיית packs עדיין ריקה';
           state.isSyncing = false;
+          lastAutoSync = Date.now();
           render();
           if (!silent) showToast('עדיין אין קבצי JSON בתיקיית packs.');
           return;
@@ -1185,39 +1233,32 @@
           f.type === 'file' && f.name.toLowerCase().endsWith('.json') && f.name.toLowerCase() !== 'manifest.json'
         );
 
-        const loaded = [];
-        for (const file of jsonFiles) {
-          try {
-            const url = location.hostname.endsWith('.github.io')
-              ? `./packs/${encodeURIComponent(file.name)}?v=${encodeURIComponent(file.sha || Date.now())}`
-              : file.download_url;
-            const pRes = await fetch(url);
-            if (!pRes.ok) continue;
-            const rawPack = await pRes.json();
-            const validated = validatePack(rawPack);
-            validated._ghFileName = file.name;
-            loaded.push(validated);
-          } catch {}
-        }
+        const results = await Promise.all(
+          jsonFiles.map(file => fetchPackFromGitHubFile(file, headers).catch(() => null))
+        );
+        const loaded = results.filter(Boolean);
 
         state.ghPacks = loaded;
         saveJSON(STORAGE_KEYS.ghPacks, loaded);
-        state.syncStatus = loaded.length ? `מסונכרן (${loaded.length} חבילות מ-GitHub)` : 'תיקיית packs ריקה';
+
+        // Remove stale local copies of packs that now exist in GitHub
+        const ghIds = new Set(loaded.map(p => p.id));
+        const cleanedLocal = state.localPacks.filter(p => !ghIds.has(p.id));
+        if (cleanedLocal.length !== state.localPacks.length) {
+          state.localPacks = cleanedLocal;
+          saveJSON(STORAGE_KEYS.localPacks, state.localPacks);
+        }
+
+        lastAutoSync = Date.now();
+        state.syncStatus = loaded.length ? `מסונכרן בזמן אמת (${loaded.length} חבילות)` : 'תיקיית packs ריקה';
         if (!silent) showToast(`סונכרנו ${loaded.length} משחקים מ-GitHub`);
       } catch (err) {
         state.syncStatus = 'עובד מהזיכרון המקומי';
-        if (!silent) showToast('לא ניתן היה למשוך כרגע מ-GitHub — מוצג המטמון המקומי.');
+        if (!silent) showToast(err.message || 'לא ניתן היה למשוך כרגע מ-GitHub — מוצג המטמון המקומי.');
       } finally {
         state.isSyncing = false;
         render();
       }
-    }
-
-    function toBase64Utf8(str) {
-      const bytes = new TextEncoder().encode(str);
-      let binary = '';
-      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-      return btoa(binary);
     }
 
     function safeSlug(str) {
@@ -1246,7 +1287,7 @@
 
       let existingSha = null;
       try {
-        const checkRes = await fetch(apiUrl, { headers });
+        const checkRes = await fetch(apiUrl, { headers, cache: 'no-store' });
         if (checkRes.ok) {
           const info = await checkRes.json();
           existingSha = info.sha || null;
@@ -1280,6 +1321,14 @@
       if (gIdx >= 0) state.ghPacks[gIdx] = stored;
       else state.ghPacks.push(stored);
       saveJSON(STORAGE_KEYS.ghPacks, state.ghPacks);
+
+      // Remove from localPacks once synced to GitHub to prevent stale local overrides
+      const filteredLocal = state.localPacks.filter(p => p.id !== pack.id);
+      if (filteredLocal.length !== state.localPacks.length) {
+        state.localPacks = filteredLocal;
+        saveJSON(STORAGE_KEYS.localPacks, state.localPacks);
+      }
+
       return { pushed: true, fileName };
     }
 
@@ -1298,7 +1347,7 @@
         'Content-Type': 'application/json'
       };
 
-      const checkRes = await fetch(apiUrl, { headers });
+      const checkRes = await fetch(apiUrl, { headers, cache: 'no-store' });
       if (checkRes.status === 404) {
         return { deleted: true, notFound: true };
       }
@@ -2495,6 +2544,21 @@
         syncFromGitHub(true);
       }
     });
+
+    // Auto-sync when returning to the app on iPhone/iPad/PC
+    document.addEventListener('visibilitychange', () => {
+      if (
+        document.visibilityState === 'visible' &&
+        state.view === 'setup' &&
+        !state.isSyncing &&
+        !state.isPushing &&
+        state.config && state.config.owner && state.config.repo &&
+        Date.now() - lastAutoSync > 15000
+      ) {
+        syncFromGitHub(true);
+      }
+    });
+
     // Re-render math once KaTeX finishes deferred load
     window.addEventListener('load', () => {
       renderMathIn(document.getElementById('app'));
