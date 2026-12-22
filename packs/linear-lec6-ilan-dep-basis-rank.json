@@ -1,0 +1,1334 @@
+{
+  "schemaVersion": 1,
+  "id": "linear-lec6-ilan-dep-basis-rank",
+  "course": "אלגברה לינארית לחשמל",
+  "title": "שיעור 6 וחוברת אילן: תלות לינארית, בסיס ומימד, מרחב שורה ועמודה",
+  "createdAt": "2026-12-22",
+  "questions": [
+    {
+      "id": "q1",
+      "order": 1,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "תלות ואי-תלות לינארית",
+      "principle": "חזרה בסדרת וקטורים גוררת תלות לינארית",
+      "prompt": "סדרת הוקטורים $(v, v, w)$ במרחב וקטורי $V$ היא תלויה לינארית תמיד, גם אם $v$ ו-$w$ עצמם בלתי תלויים לינארית.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "הצירוף הלא-טריוויאלי $1\\cdot v + (-1)\\cdot v + 0\\cdot w = 0_V$ מתאפס תמיד, ולכן הסדרה תלויה."
+      },
+      "explanation": "לפי הגדרת תלות לינארית (הגדרה 1 בהרצאה 6), כל חזרה של אותו איבר בסדרה יוצרת מיד צירוף לינארי לא טריוויאלי שמתאפס ($1\\cdot v - 1\\cdot v = 0$)."
+    },
+    {
+      "id": "q2",
+      "order": 2,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "תלות ואי-תלות לינארית",
+      "principle": "תלות של שני וקטורים שקולה לכפולה בסקלר",
+      "prompt": "בשרטוט מוצגים שלושה וקטורים ב-$\\mathbb{R}^2$, כאשר $v_1$ ו-$v_2$ מונחים על אותו ישר דרך הראשית ו-$v_3$ מחוץ לישר. איזו מהקבוצות הבאות בלתי תלויה לינארית?",
+      "svg": "<svg viewBox='0 0 300 180' style='direction:ltr'><rect x='0' y='0' width='300' height='180' rx='10' fill='#f8fafc'/><line x1='20' y1='95' x2='280' y2='95' stroke='#cbd5e1' stroke-width='1.2'/><line x1='150' y1='15' x2='150' y2='165' stroke='#cbd5e1' stroke-width='1.2'/><line x1='55' y1='145' x2='245' y2='45' stroke='#94a3b8' stroke-width='1.2' stroke-dasharray='5,4'/><defs><marker id='ab' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#2563eb'/></marker><marker id='ar' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#dc2626'/></marker><marker id='ag' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#059669'/></marker></defs><line x1='150' y1='95' x2='200' y2='69' stroke='#2563eb' stroke-width='2.6' marker-end='url(#ab)'/><line x1='150' y1='95' x2='78' y2='133' stroke='#dc2626' stroke-width='2.6' marker-end='url(#ar)'/><line x1='150' y1='95' x2='200' y2='142' stroke='#059669' stroke-width='2.6' marker-end='url(#ag)'/><circle cx='150' cy='95' r='3' fill='#0f172a'/><text x='206' y='65' font-size='13' font-weight='700' fill='#2563eb'>v1</text><text x='62' y='150' font-size='13' font-weight='700' fill='#dc2626'>v2</text><text x='206' y='150' font-size='13' font-weight='700' fill='#059669'>v3</text></svg>",
+      "code": "",
+      "options": [
+        "$\\{v_1, v_2\\}$",
+        "$\\{v_1, v_3\\}$",
+        "$\\{v_1, v_2, v_3\\}$",
+        "$\\{v_3, 0\\}$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 1,
+      "wrongExplanations": {
+        "0": "$v_1$ ו-$v_2$ על אותו ישר דרך הראשית ולכן אחד הוא כפולה בסקלר של השני.",
+        "2": "שלושה וקטורים ב-$\\mathbb{R}^2$ (שמימדו 2) תלויים לינארית תמיד, וגם כוללים תת-קבוצה תלויה.",
+        "3": "כל קבוצה המכילה את וקטור האפס היא תלויה לינארית."
+      },
+      "explanation": "לפי משפט 2(6) בהרצאה 6, שני וקטורים בלתי תלויים לינארית אם ורק אם אף אחד מהם אינו כפולה בסקלר של השני, וזה מתקיים עבור $v_1$ ו-$v_3$."
+    },
+    {
+      "id": "q3",
+      "order": 3,
+      "kind": "single",
+      "type": "broken_condition",
+      "subtopic": "תלות ואי-תלות לינארית",
+      "principle": "אפיון תלות באמצעות צירוף של קודמים",
+      "prompt": "במשפט 2(5) מהרצאה 6 נאמר שאם $v_1 \\neq 0$, אז $(v_1,\\dots,v_n)$ תלויה לינארית אם ורק אם אחד מאיבריה הוא צירוף לינארי של קודמיו. סטודנט בודק את הסדרה $(0, e_1, e_2)$ ב-$\\mathbb{R}^2$ וטוען ש-$e_1$ אינו צירוף של $0$ וש-$e_2$ אינו צירוף של $(0,e_1)$, ולכן הסדרה בת\"ל. איזה תנאי של המשפט הופר?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "התנאי $v_1 \\neq 0$ (האיבר הראשון הוא וקטור האפס)",
+        "הסדרה חייבת להיות מסודרת לפי אורך עולה של וקטורים",
+        "המשפט תקף רק כאשר מספר הוקטורים שווה למימד המרחב",
+        "המשפט דורש שהוקטורים יהיו אורתוגונליים"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "המשפט אינו תלוי כלל באורכי הוקטורים אלא רק בכך ש-$v_1 \\neq 0$.",
+        "2": "משפט 2(5) נכון לכל אורך סדרה $n \\ge 1$, ללא קשר למימד המרחב.",
+        "3": "תלות לינארית היא מושג אלגברי כללי שאינו קשור לאורתוגונליות."
+      },
+      "explanation": "משפט 2(5) דורש במפורש $v_1 \\neq 0$; כאשר $v_1 = 0$, הסדרה תלויה כבר בגלל האיבר הראשון אף שאין לו קודמים."
+    },
+    {
+      "id": "q4",
+      "order": 4,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "תלות ואי-תלות לינארית",
+      "principle": "שורות אפסים מול דרגה בבדיקת עמודות",
+      "prompt": "סידרנו שלושה וקטורים מ-$\\mathbb{R}^4$ **כעמודות** של מטריצה $A$ מסדר $4 \\times 3$, ולאחר דירוג שורות התקבלה הצורה המדורגת שבשרטוט. מה המסקנה לגבי שלושת הוקטורים?",
+      "svg": "<svg viewBox='0 0 300 165' style='direction:ltr'><rect x='0' y='0' width='300' height='165' rx='10' fill='#f8fafc'/><text x='32' y='88' font-size='16' font-weight='700' fill='#0f172a'>U =</text><path d='M86,24 L76,24 L76,144 L86,144' fill='none' stroke='#0f172a' stroke-width='2'/><path d='M224,24 L234,24 L234,144 L224,144' fill='none' stroke='#0f172a' stroke-width='2'/><rect x='94' y='30' width='26' height='22' rx='4' fill='#dbeafe' stroke='#2563eb'/><rect x='140' y='58' width='26' height='22' rx='4' fill='#dbeafe' stroke='#2563eb'/><rect x='186' y='86' width='26' height='22' rx='4' fill='#dbeafe' stroke='#2563eb'/><rect x='88' y='115' width='132' height='22' rx='4' fill='#fee2e2' stroke='#ef4444' stroke-dasharray='4,2'/><g font-size='15' font-family='monospace' text-anchor='middle' fill='#0f172a'><text x='107' y='46' font-weight='700' fill='#1d4ed8'>1</text><text x='153' y='46'>2</text><text x='199' y='46'>-1</text><text x='107' y='74'>0</text><text x='153' y='74' font-weight='700' fill='#1d4ed8'>1</text><text x='199' y='74'>3</text><text x='107' y='102'>0</text><text x='153' y='102'>0</text><text x='199' y='102' font-weight='700' fill='#1d4ed8'>1</text><text x='107' y='131' fill='#b91c1c'>0</text><text x='153' y='131' fill='#b91c1c'>0</text><text x='199' y='131' fill='#b91c1c'>0</text></g></svg>",
+      "code": "",
+      "options": [
+        "הוקטורים בלתי תלויים לינארית, כי $\\operatorname{rank}(A) = 3$ (כמספר העמודות)",
+        "הוקטורים תלויים לינארית, כי הופיעה שורת אפסים בדירוג",
+        "אי אפשר לדעת משום שפעולות שורה משנות תלות בין עמודות",
+        "הוקטורים פורשים את $\\mathbb{R}^4$ כי יש 4 שורות במטריצה"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "שורת אפסים מעידה על תלות של שורות המטריצה, לא בהכרח של עמודותיה.",
+        "2": "פעולות שורה משמרות את מרחב הפתרונות של $Ax=0$, ולכן משמרות במדויק את התלויות בין העמודות.",
+        "3": "שלושה וקטורים לא יכולים לפרוש את $\\mathbb{R}^4$ כי $3 < \\dim(\\mathbb{R}^4)=4$."
+      },
+      "explanation": "לפי סיכום משפט 3 בהרצאה 6, עבור וקטורים המסודרים כעמודות, שורות אפסים אינן מעידות על תלות — העמודות בת\"ל אם ורק אם $\\operatorname{rank}(A) = n$."
+    },
+    {
+      "id": "q5",
+      "order": 5,
+      "kind": "single",
+      "type": "match_tool",
+      "subtopic": "תלות ואי-תלות לינארית",
+      "principle": "חילוץ תת-קבוצה בת\"ל מקסימלית באמצעות עמודות",
+      "prompt": "נתונה קבוצה $A = \\{u_1, u_2, u_3, u_4\\} \\subset \\mathbb{R}^5$, ומבקשים למצוא **תת-קבוצה של $A$ עצמה** שתהווה בסיס ל-$\\operatorname{span}(A)$ (כבתרגיל 93 אצל אילן). מהו הכלי המדויק לכך?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "לרשום את הוקטורים כשורות, לדרג, ולקחת את השורות השונות מאפס של המטריצה המדורגת",
+        "לרשום את הוקטורים כעמודות, לדרג שורות, ולקחת את העמודות המקוריות המתאימות לאיברים המובילים",
+        "לרשום את הוקטורים כעמודות, לדרג שורות, ולקחת את העמודות המדורגות שבהן יש איבר מוביל",
+        "להשמיט תמיד את הוקטור האחרון $u_4$ אם המטריצה אינה ריבועית"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 1,
+      "wrongExplanations": {
+        "0": "השורות השונות מאפס במטריצה המדורגת הן צירופים לינאריים חדשים ואינן בהכרח מתוך הקבוצה $A$ עצמה.",
+        "2": "פעולות שורה משנות את העמודות עצמן (וגם את $\\operatorname{Col}(A)$), ולכן העמודות המדורגות אינן איברים של $A$.",
+        "3": "ייתכן שהתלות היא בין שלושת הוקטורים הראשונים דווקא, או שארבעתם בת\"ל."
+      },
+      "explanation": "לפי סעיף 5.5 ותרגיל 93 בחוברת של אילן, בדירוג שורות נשמרות התלויות בין העמודות, ולכן העמודות המקוריות שבעמודותיהן המדורגות יש איבר מוביל מהוות תת-קבוצה בת\"ל מקסימלית של $A$."
+    },
+    {
+      "id": "q6",
+      "order": 6,
+      "kind": "single",
+      "type": "param_change",
+      "subtopic": "תלות ואי-תלות לינארית",
+      "principle": "שינוי שדה ואי-תלות לינארית",
+      "prompt": "נתונים שני וקטורים $z, w \\in \\mathbb{C}^2$ שהם בלתי תלויים לינארית מעל $\\mathbb{C}$ (כבתרגיל 87א של אילן). אם משנים את שדה הסקלרים מ-$\\mathbb{C}$ לתת-השדה $\\mathbb{R}$, מה קורה לאי-התלות הלינארית שלהם?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "הם נשארים בהכרח בלתי תלויים לינארית מעל $\\mathbb{R}$",
+        "הם הופכים בהכרח לתלויים לינארית מעל $\\mathbb{R}$",
+        "אי אפשר לדעת בלי לבדוק את החלקים המדומים בנפרד",
+        "הם פורשים כעת את כל $\\mathbb{C}^2$ מעל $\\mathbb{R}$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "הקטנת השדה מצמצמת את הסקלרים המותרים, ולכן לא יכולה ליצור צירוף לא טריוויאלי שלא היה קיים מעל $\\mathbb{C}$.",
+        "2": "מכיוון ש-$\\mathbb{R} \\subseteq \\mathbb{C}$, ההיסק הוא מיידי ואינו דורש שום חישוב נוסף.",
+        "3": "מעל $\\mathbb{R}$ מתקיים $\\dim_{\\mathbb{R}}(\\mathbb{C}^2) = 4$, ולכן שני וקטורים אינם יכולים לפרוש אותו."
+      },
+      "explanation": "לפי תרגיל 87א של אילן, מכיוון ש-$\\mathbb{R} \\subseteq \\mathbb{C}$, כל צירוף לינארי לא טריוויאלי במקדמים ממשיים הוא בפרט צירוף לא טריוויאלי במקדמים מרוכבים, ולכן אי-תלות מעל $\\mathbb{C}$ גוררת אי-תלות מעל $\\mathbb{R}$."
+    },
+    {
+      "id": "q7",
+      "order": 7,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "תלות ואי-תלות לינארית",
+      "principle": "תלות לינארית תלויה בשדה הסקלרים",
+      "prompt": "המספרים הממשיים $x = 2 + 7\\sqrt{2}$ ו-$y = 1 - \\sqrt{2}$ תלויים לינארית מעל $\\mathbb{R}$, ולכן הם תלויים לינארית גם מעל $\\mathbb{Q}$.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 1,
+      "wrongExplanations": {
+        "0": "התלות מעל $\\mathbb{R}$ משתמשת בסקלרים אי-רציונליים שאינם קיימים ב-$\\mathbb{Q}$."
+      },
+      "explanation": "לפי תרגיל 87ב של אילן, מעל $\\mathbb{R}$ כל שני מספרים תלויים כי $\\dim_{\\mathbb{R}}(\\mathbb{R})=1$, אך מעל $\\mathbb{Q}$ שני המספרים בלתי תלויים לינארית משום ש-$\\sqrt{2} \\notin \\mathbb{Q}$."
+    },
+    {
+      "id": "q8",
+      "order": 8,
+      "kind": "multi",
+      "type": "multi_select",
+      "subtopic": "תלות ואי-תלות לינארית",
+      "principle": "תנאים מספיקים לתלות לינארית",
+      "prompt": "יהיו $v_1,\\dots,v_k$ וקטורים במרחב וקטורי $V$ ממימד סופי $n$. אילו מהתנאים הבאים **גוררים בהכרח** שהסדרה $(v_1,\\dots,v_k)$ תלויה לינארית?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אחד הוקטורים בסדרה הוא וקטור האפס $0_V$",
+        "$k > n$",
+        "הסדרה פורשת את $V$",
+        "קיימת תת-סדרה של $(v_1,\\dots,v_k)$ שהיא תלויה לינארית",
+        "קיים וקטור $v_i$ בסדרה שהוא סכום של שני וקטורים כלשהם מ-$V$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": [
+        0,
+        1,
+        3
+      ],
+      "wrongExplanations": {
+        "2": "בסיס של $V$ הוא סדרה פורשת שהיא בלתי תלויה לינארית.",
+        "4": "כל וקטור $v_i \\in V$ הוא סכום של וקטורים מ-$V$ (למשל $v_i = v_i + 0$), וזה אינו קושר אותו לשאר אברי הסדרה."
+      },
+      "explanation": "לפי משפט 2 ומשפט 12(1) בהרצאה 6, הימצאות וקטור האפס, מספר איברים הגדול מהמימד $n$, או קיום תת-סדרה תלויה — כל אחד מהם גורר בהכרח תלות לינארית."
+    },
+    {
+      "id": "q9",
+      "order": 9,
+      "kind": "order",
+      "type": "ordering",
+      "subtopic": "תלות ואי-תלות לינארית",
+      "principle": "אלגוריתם בדיקת תלות לינארית באמצעות דירוג",
+      "prompt": "לפניכם השלבים של האלגוריתם מחוברת התרגולים של אילן (סעיף 5.5) לבדיקת תלות לינארית של $k$ וקטורים $v_1,\\dots,v_k$ במרחב מופשט $V$ ממימד $n$.",
+      "svg": "",
+      "code": "",
+      "options": [],
+      "optionSvgs": null,
+      "items": [
+        "מחליפים כל וקטור $v_i$ בוקטור הקואורדינטות שלו ב-$\\mathbb{F}^n$ לפי בסיס נוח",
+        "בונים מטריצה ששורותיה הן וקטורי הקואורדינטות שהתקבלו",
+        "מבצעים דירוג שורות למטריצה ומוצאים את הדרגה $\\operatorname{rank}$",
+        "קובעים: אם $\\operatorname{rank} = k$ הסדרה בת\"ל, ואם $\\operatorname{rank} < k$ היא תלויה"
+      ],
+      "orderPrompt": "לחצו על השלבים לפי הסדר הנכון",
+      "wrongExplanations": {},
+      "explanation": "לפי האלגוריתם בסעיף 5.5 של אילן, עוברים לקואורדינטות, מסדרים כשורות, מדרגים ומשווים את הדרגה למספר הוקטורים $k$."
+    },
+    {
+      "id": "q10",
+      "order": 10,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "תלות ואי-תלות לינארית",
+      "principle": "זיהוי גאומטרי של תלות לינארית ב-$\\mathbb{R}^2$",
+      "prompt": "באיזה מהשרטוטים הבאים של שני וקטורים $u, v \\in \\mathbb{R}^2$ (היוצאים מהראשית) הקבוצה $\\{u, v\\}$ היא **תלויה לינארית**?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "שרטוט א'",
+        "שרטוט ב'",
+        "שרטוט ג'",
+        "שרטוט ד'"
+      ],
+      "optionSvgs": [
+        "<svg viewBox='0 0 140 100' style='direction:ltr'><rect width='140' height='100' rx='8' fill='#f8fafc'/><line x1='15' y1='50' x2='125' y2='50' stroke='#cbd5e1'/><line x1='70' y1='10' x2='70' y2='90' stroke='#cbd5e1'/><line x1='70' y1='50' x2='112' y2='50' stroke='#2563eb' stroke-width='2.6'/><circle cx='112' cy='50' r='3' fill='#2563eb'/><line x1='70' y1='50' x2='70' y2='18' stroke='#059669' stroke-width='2.6'/><circle cx='70' cy='18' r='3' fill='#059669'/></svg>",
+        "<svg viewBox='0 0 140 100' style='direction:ltr'><rect width='140' height='100' rx='8' fill='#f8fafc'/><line x1='15' y1='50' x2='125' y2='50' stroke='#cbd5e1'/><line x1='70' y1='10' x2='70' y2='90' stroke='#cbd5e1'/><line x1='70' y1='50' x2='110' y2='30' stroke='#2563eb' stroke-width='2.6'/><circle cx='110' cy='30' r='3' fill='#2563eb'/><line x1='70' y1='50' x2='98' y2='78' stroke='#059669' stroke-width='2.6'/><circle cx='98' cy='78' r='3' fill='#059669'/></svg>",
+        "<svg viewBox='0 0 140 100' style='direction:ltr'><rect width='140' height='100' rx='8' fill='#f8fafc'/><line x1='15' y1='50' x2='125' y2='50' stroke='#cbd5e1'/><line x1='70' y1='10' x2='70' y2='90' stroke='#cbd5e1'/><line x1='22' y1='74' x2='118' y2='26' stroke='#94a3b8' stroke-dasharray='4,3'/><line x1='70' y1='50' x2='110' y2='30' stroke='#2563eb' stroke-width='2.6'/><circle cx='110' cy='30' r='3' fill='#2563eb'/><line x1='70' y1='50' x2='38' y2='66' stroke='#dc2626' stroke-width='2.6'/><circle cx='38' cy='66' r='3' fill='#dc2626'/></svg>",
+        "<svg viewBox='0 0 140 100' style='direction:ltr'><rect width='140' height='100' rx='8' fill='#f8fafc'/><line x1='15' y1='50' x2='125' y2='50' stroke='#cbd5e1'/><line x1='70' y1='10' x2='70' y2='90' stroke='#cbd5e1'/><line x1='70' y1='50' x2='112' y2='45' stroke='#2563eb' stroke-width='2.6'/><circle cx='112' cy='45' r='3' fill='#2563eb'/><line x1='70' y1='50' x2='40' y2='22' stroke='#059669' stroke-width='2.6'/><circle cx='40' cy='22' r='3' fill='#059669'/></svg>"
+      ],
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 2,
+      "wrongExplanations": {
+        "0": "הוקטורים מאונכים זה לזה ואינם כפולה בסקלר זה של זה.",
+        "1": "הוקטורים פונים לכיוונים שונים ויוצרים זווית שאינה $0^\\circ$ או $180^\\circ$.",
+        "3": "הוקטורים אינם מונחים על אותו ישר דרך הראשית ולכן הם בלתי תלויים."
+      },
+      "explanation": "לפי משפט 2(6) בהרצאה 6, שני וקטורים תלויים לינארית אם ורק אם אחד הוא כפולה בסקלר של השני — גאומטרית, מונחים על אותו ישר דרך הראשית (כמו בשרטוט ג' עם סקלר שלילי)."
+    },
+    {
+      "id": "q11",
+      "order": 11,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "בסיס, מימד ותלות בשדה",
+      "principle": "מרחב וקטורי ללא בסיס סופי",
+      "prompt": "לפי הגדרת בסיס בהרצאה 6 (סדרה סופית פורשת ובלתי תלויה), למרחב כל הפולינומים $\\mathbb{F}[x]$ מעל שדה $\\mathbb{F}$ יש בסיס.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 1,
+      "wrongExplanations": {
+        "0": "לכל קבוצה סופית של פולינומים יש מעלה מקסימלית $d$, ולכן אינה יכולה לפרוש פולינום ממעלה $d+1$."
+      },
+      "explanation": "לפי משפט 6 בהרצאה 6, למרחב הפולינומים $\\mathbb{F}[x]$ (ללא הגבלת מעלה) אין בסיס סופי."
+    },
+    {
+      "id": "q12",
+      "order": 12,
+      "kind": "single",
+      "type": "param_change",
+      "subtopic": "בסיס, מימד ותלות בשדה",
+      "principle": "תלות המימד בשדה הסקלרים",
+      "prompt": "נתון מרחב המטריצות $M_2(\\mathbb{C})$ (דוגמה מהרצאה 6). אם מחליפים את שדה הסקלרים מ-$\\mathbb{C}$ ל-$\\mathbb{R}$, מה קורה למימד המרחב?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "המימד מוכפל מ-4 ל-8",
+        "המימד נשאר 4 כי הקבוצה לא השתנתה",
+        "המימד קטן מ-4 ל-2 כי $\\mathbb{R}$ קטן מ-$\\mathbb{C}$",
+        "המימד הופך לאינסופי"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "המימד תלוי בשדה הסקלרים, ומעל $\\mathbb{R}$ אי אפשר להפיק את $i\\cdot E_{jk}$ מכפולה ממשית של $E_{jk}$.",
+        "2": "שדה סקלרים קטן יותר דורש יותר וקטורי בסיס כדי לפרוש את אותה קבוצה, לא פחות.",
+        "3": "הסדרה $(E_{11}, iE_{11}, E_{12}, iE_{12}, E_{21}, iE_{21}, E_{22}, iE_{22})$ היא בסיס סופי בן 8 איברים."
+      },
+      "explanation": "לפי הדוגמה בסעיף 1.2 בהרצאה 6, המימד תלוי בשדה: $\\dim_{\\mathbb{C}}(M_2(\\mathbb{C})) = 4$ בעוד ש-$\\dim_{\\mathbb{R}}(M_2(\\mathbb{C})) = 8$."
+    },
+    {
+      "id": "q13",
+      "order": 13,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "בסיס, מימד ותלות בשדה",
+      "principle": "מימד מרחב המטריצות הסימטריות",
+      "prompt": "בשרטוט מוצגת התבנית הכללית של מטריצה סימטרית ($A^t = A$) ב-$M_3(\\mathbb{R})$, כאשר כניסות באותו צבע שוות זו לזו. מהו מימד תת-המרחב של המטריצות הסימטריות ב-$M_3(\\mathbb{R})$?",
+      "svg": "<svg viewBox='0 0 280 150' style='direction:ltr'><rect width='280' height='150' rx='10' fill='#f8fafc'/><path d='M82,22 L72,22 L72,128 L82,128' fill='none' stroke='#0f172a' stroke-width='2'/><path d='M198,22 L208,22 L208,128 L198,128' fill='none' stroke='#0f172a' stroke-width='2'/><g font-size='15' font-family='monospace' font-weight='700' text-anchor='middle'><rect x='88' y='28' width='28' height='26' rx='5' fill='#dbeafe'/><text x='102' y='46' fill='#1d4ed8'>a</text><rect x='126' y='28' width='28' height='26' rx='5' fill='#dcfce7'/><text x='140' y='46' fill='#15803d'>b</text><rect x='164' y='28' width='28' height='26' rx='5' fill='#fef3c7'/><text x='178' y='46' fill='#b45309'>c</text><rect x='88' y='62' width='28' height='26' rx='5' fill='#dcfce7'/><text x='102' y='80' fill='#15803d'>b</text><rect x='126' y='62' width='28' height='26' rx='5' fill='#dbeafe'/><text x='140' y='80' fill='#1d4ed8'>d</text><rect x='164' y='62' width='28' height='26' rx='5' fill='#f3e8ff'/><text x='178' y='80' fill='#7e22ce'>e</text><rect x='88' y='96' width='28' height='26' rx='5' fill='#fef3c7'/><text x='102' y='114' fill='#b45309'>c</text><rect x='126' y='96' width='28' height='26' rx='5' fill='#f3e8ff'/><text x='140' y='114' fill='#7e22ce'>e</text><rect x='164' y='96' width='28' height='26' rx='5' fill='#dbeafe'/><text x='178' y='114' fill='#1d4ed8'>f</text></g></svg>",
+      "code": "",
+      "options": [
+        "3",
+        "5",
+        "6",
+        "9"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 2,
+      "wrongExplanations": {
+        "0": "3 הוא מספר הפרמטרים על האלכסון הראשי בלבד, בלי 3 הפרמטרים שמעליו.",
+        "1": "יש 3 פרמטרים על האלכסון ו-3 פרמטרים בלתי תלויים מעל האלכסון — סה\"כ 6.",
+        "3": "9 הוא המימד של כל $M_3(\\mathbb{R})$ ללא אילוץ הסימטריות."
+      },
+      "explanation": "לפי שאלה 13א (ופירוק לפרמטרים חופשיים בהרצאה 6), מספר הפרמטרים הבלתי תלויים במטריצה סימטרית מסדר $n$ הוא $\\frac{n(n+1)}{2}$, ועבור $n=3$ מתקבל 6."
+    },
+    {
+      "id": "q14",
+      "order": 14,
+      "kind": "single",
+      "type": "match_tool",
+      "subtopic": "בסיס, מימד ותלות בשדה",
+      "principle": "מימדים של מרחבים סטנדרטיים",
+      "prompt": "מהו המימד של מרחב הפולינומים $\\mathbb{R}_n[x]$ (ממעלה לכל היותר $n$) מעל $\\mathbb{R}$, בהתאם לבסיס הסטנדרטי שלו?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "$n$",
+        "$n+1$",
+        "$n-1$",
+        "$2^n$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 1,
+      "wrongExplanations": {
+        "0": "הספירה $n$ שוכחת את הפולינום הקבוע $1 = x^0$.",
+        "2": "בסיס של $\\mathbb{R}_n[x]$ כולל את כל החזקות $1, x, \\dots, x^n$, שהן $n+1$ איברים.",
+        "3": "מספר האיברים בבסיס הסטנדרטי גדל לינארית עם $n$, לא מעריכית."
+      },
+      "explanation": "לפי משפט 5 והמסקנה ממשפט 7 בהרצאה 6 (וכן סעיף 5.7 אצל אילן), הבסיס הסטנדרטי הוא $(1, x, \\dots, x^n)$ ולכן $\\dim(\\mathbb{R}_n[x]) = n+1$."
+    },
+    {
+      "id": "q15",
+      "order": 15,
+      "kind": "order",
+      "type": "ordering",
+      "subtopic": "בסיס, מימד ותלות בשדה",
+      "principle": "השוואת מימדים של מרחבים מוכרים",
+      "prompt": "סדרו את המרחבים הוקטוריים הבאים (מעל השדה המצוין לכל אחד) לפי המימד שלהם.",
+      "svg": "",
+      "code": "",
+      "options": [],
+      "optionSvgs": null,
+      "items": [
+        "$\\{0\\}$ מעל $\\mathbb{R}$",
+        "$\\mathbb{R}_2[x]$ מעל $\\mathbb{R}$",
+        "$M_{2\\times 2}(\\mathbb{C})$ מעל $\\mathbb{C}$",
+        "$M_{2\\times 3}(\\mathbb{R})$ מעל $\\mathbb{R}$",
+        "$M_{2\\times 2}(\\mathbb{C})$ מעל $\\mathbb{R}$"
+      ],
+      "orderPrompt": "לחצו לפי הסדר מהמימד הקטן לגדול",
+      "wrongExplanations": {},
+      "explanation": "המימדים לפי משפט 5 ודוגמאות הרצאה 6 הם בהתאמה: $0 < 3 < 4 < 6 < 8$."
+    },
+    {
+      "id": "q16",
+      "order": 16,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "בסיס, מימד ותלות בשדה",
+      "principle": "מימד מרחב האפס",
+      "prompt": "המימד של מרחב האפס $\\{0\\}$ הוא 1, משום שהוא מכיל איבר אחד בלבד.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 1,
+      "wrongExplanations": {
+        "0": "הקבוצה $\\{0\\}$ תלויה לינארית ולכן אינה מהווה בסיס."
+      },
+      "explanation": "לפי המוסכמה בסעיף 1.2 בהרצאה 6, $\\dim(\\{0\\}) = 0$ משום שאין בו אף קבוצה בת\"ל לא ריקה."
+    },
+    {
+      "id": "q17",
+      "order": 17,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "בסיס, מימד ותלות בשדה",
+      "principle": "מימד מרחב המטריצות האנטי-סימטריות",
+      "prompt": "בשרטוט מוצגת מטריצה אנטי-סימטרית כללית ($A^t = -A$) ב-$M_3(\\mathbb{R})$: כל איברי האלכסון הראשי הם 0 וכל זוג כניסות סימטריות הן נגדיות זו לזו. מהו מימד תת-המרחב הזה?",
+      "svg": "<svg viewBox='0 0 280 150' style='direction:ltr'><rect width='280' height='150' rx='10' fill='#f8fafc'/><path d='M78,22 L68,22 L68,128 L78,128' fill='none' stroke='#0f172a' stroke-width='2'/><path d='M202,22 L212,22 L212,128 L202,128' fill='none' stroke='#0f172a' stroke-width='2'/><g font-size='14' font-family='monospace' font-weight='700' text-anchor='middle'><rect x='84' y='28' width='32' height='26' rx='5' fill='#e2e8f0'/><text x='100' y='46' fill='#475569'>0</text><rect x='124' y='28' width='32' height='26' rx='5' fill='#dcfce7'/><text x='140' y='46' fill='#15803d'>a</text><rect x='164' y='28' width='32' height='26' rx='5' fill='#fef3c7'/><text x='180' y='46' fill='#b45309'>b</text><rect x='84' y='62' width='32' height='26' rx='5' fill='#dcfce7'/><text x='100' y='80' fill='#15803d'>-a</text><rect x='124' y='62' width='32' height='26' rx='5' fill='#e2e8f0'/><text x='140' y='80' fill='#475569'>0</text><rect x='164' y='62' width='32' height='26' rx='5' fill='#f3e8ff'/><text x='180' y='80' fill='#7e22ce'>c</text><rect x='84' y='96' width='32' height='26' rx='5' fill='#fef3c7'/><text x='100' y='114' fill='#b45309'>-b</text><rect x='124' y='96' width='32' height='26' rx='5' fill='#f3e8ff'/><text x='140' y='114' fill='#7e22ce'>-c</text><rect x='164' y='96' width='32' height='26' rx='5' fill='#e2e8f0'/><text x='180' y='114' fill='#475569'>0</text></g></svg>",
+      "code": "",
+      "options": [
+        "3",
+        "4",
+        "6",
+        "9"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "יש רק 3 כניסות מעל האלכסון הראשי, והאלכסון עצמו חייב להתאפס.",
+        "2": "6 הוא המימד של המטריצות הסימטריות, לא האנטי-סימטריות.",
+        "3": "9 הוא מימד המרחב כולו $M_3(\\mathbb{R})$."
+      },
+      "explanation": "לפי תרגילי המטריצות האנטי-סימטריות בחומר הקורס, הבסיס הוא $\\{E_{ij}-E_{ji} \\mid i < j\\}$ ולכן המימד הוא $\\frac{n(n-1)}{2}$, ועבור $n=3$ מתקבל 3."
+    },
+    {
+      "id": "q18",
+      "order": 18,
+      "kind": "single",
+      "type": "broken_condition",
+      "subtopic": "בסיס, מימד ותלות בשדה",
+      "principle": "משפט השוואת הגדלים ויחידות גודל הבסיס",
+      "prompt": "סטודנט טוען שהסדרה $S = (1+x, 1-x, x^2, 2+x^2)$ היא בסיס של $\\mathbb{R}_2[x]$, כי היא פורשת את $\\mathbb{R}_2[x]$ ואינה מכילה את פולינום האפס. מהי השגיאה בטענה לפי משפט 7 (משפט השוואת הגדלים) ומשפט 12?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "מכיוון ש-$\\dim(\\mathbb{R}_2[x]) = 3$, כל סדרה בת 4 איברים היא בהכרח תלויה לינארית ואינה יכולה להיות בסיס",
+        "פולינומים שאינם מונומים טהורים אינם יכולים להרכיב בסיס של $\\mathbb{R}_2[x]$",
+        "בסיס של $\\mathbb{R}_2[x]$ חייב להכיל בדיוק 2 איברים כי המעלה היא 2",
+        "אין שגיאה — לכל מרחב יש בסיסים בגדלים שונים"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "ראינו בהרצאה 6 בסיסים שאינם מונומים, כגון $(1+x, 1-x, x-x^2)$.",
+        "2": "המימד של $\\mathbb{R}_2[x]$ הוא $2+1=3$, לא 2.",
+        "3": "מסקנת משפט 7 קובעת שבכל בסיס של $V$ יש בדיוק אותו מספר איברים."
+      },
+      "explanation": "לפי משפט 7 ומסקנתו (משפט 12(1)), בכל בסיס של $\\mathbb{R}_2[x]$ יש בדיוק 3 איברים, וכל סדרה בת 4 איברים במרחב זה היא בהכרח תלויה לינארית."
+    },
+    {
+      "id": "q19",
+      "order": 19,
+      "kind": "multi",
+      "type": "multi_select",
+      "subtopic": "בסיס, מימד ותלות בשדה",
+      "principle": "זיהוי בסיסים של $\\mathbb{R}_2[x]$",
+      "prompt": "אילו מהסדרות הבאות מהוות בסיס של $\\mathbb{R}_2[x]$ מעל $\\mathbb{R}$?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "$(1, x, x^2)$",
+        "$(1+x, 1-x, x-x^2)$",
+        "$(1, x, x^2, 1+x)$",
+        "$(1+x^2, 2+2x^2, x)$",
+        "$(1, x^2)$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": [
+        0,
+        1
+      ],
+      "wrongExplanations": {
+        "2": "יש בה 4 איברים במרחב ממימד 3 ולכן היא תלויה לינארית.",
+        "3": "הפולינום $2+2x^2$ הוא כפולה פי 2 של $1+x^2$, ולכן הסדרה תלויה.",
+        "4": "יש בה רק 2 איברים במרחב ממימד 3 ולכן אינה פורשת."
+      },
+      "explanation": "בהרצאה 6 מוצגים גם הבסיס הסטנדרטי $(1, x, x^2)$ וגם הדוגמה $(1+x, 1-x, x-x^2)$ כבסיסים בני 3 איברים בלתי תלויים של $\\mathbb{R}_2[x]$."
+    },
+    {
+      "id": "q20",
+      "order": 20,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "בסיס, מימד ותלות בשדה",
+      "principle": "זיהוי בסיס לתת-מרחב במרחב תלת-מימדי",
+      "prompt": "בשרטוט מופיע מישור $W \\subset \\mathbb{R}^3$ העובר דרך הראשית, שני וקטורים בלתי תלויים $u_1, u_2 \\in W$, ווקטור $u_3 \\notin W$. איזו מהסדרות הבאות היא בסיס של $W$?",
+      "svg": "<svg viewBox='0 0 300 180' style='direction:ltr'><rect width='300' height='180' rx='10' fill='#f8fafc'/><polygon points='45,130 195,148 255,95 105,78' fill='#dbeafe' fill-opacity='0.75' stroke='#3b82f6' stroke-width='1.5'/><defs><marker id='b1' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#1d4ed8'/></marker><marker id='r1' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#dc2626'/></marker></defs><circle cx='145' cy='115' r='3.5' fill='#0f172a'/><line x1='145' y1='115' x2='208' y2='122' stroke='#1d4ed8' stroke-width='2.6' marker-end='url(#b1)'/><line x1='145' y1='115' x2='112' y2='92' stroke='#1d4ed8' stroke-width='2.6' marker-end='url(#b1)'/><line x1='145' y1='115' x2='145' y2='36' stroke='#dc2626' stroke-width='2.6' marker-end='url(#r1)'/><text x='214' y='127' font-size='13' font-weight='700' fill='#1d4ed8'>u1</text><text x='92' y='92' font-size='13' font-weight='700' fill='#1d4ed8'>u2</text><text x='153' y='42' font-size='13' font-weight='700' fill='#dc2626'>u3</text><text x='56' y='125' font-size='13' font-weight='700' fill='#1e40af'>W</text></svg>",
+      "code": "",
+      "options": [
+        "$(u_1, u_2)$",
+        "$(u_1, u_2, u_3)$",
+        "$(u_1, u_3)$",
+        "$(u_1)$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "$u_3$ אינו שייך בכלל ל-$W$; הסדרה $(u_1,u_2,u_3)$ היא בסיס של $\\mathbb{R}^3$, לא של $W$.",
+        "2": "איברי בסיס של $W$ חייבים להיות שייכים ל-$W$, ואילו $u_3 \\notin W$.",
+        "3": "וקטור יחיד פורש רק ישר (מימד 1), לא את המישור $W$ (מימד 2)."
+      },
+      "explanation": "מישור $W$ דרך הראשית הוא תת-מרחב ממימד 2, ולפי משפט 12(3) שני וקטורים בת\"ל השייכים ל-$W$ מהווים בסיס שלו."
+    },
+    {
+      "id": "q21",
+      "order": 21,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "וקטור קואורדינטות",
+      "principle": "קריאת וקטור קואורדינטות ביחס לבסיס לא סטנדרטי",
+      "prompt": "בשרטוט מוצגת רשת קואורדינטות של הבסיס $B = (v_1, v_2)$ ב-$\\mathbb{R}^2$ (החצים המודגשים) ונקודה $P$. מהו וקטור הקואורדינטות $[P]_B$?",
+      "svg": "<svg viewBox='0 0 300 185' style='direction:ltr'><rect width='300' height='185' rx='10' fill='#f8fafc'/><g stroke='#cbd5e1' stroke-width='1'><line x1='50' y1='150' x2='230' y2='120'/><line x1='70' y1='110' x2='250' y2='80'/><line x1='90' y1='70' x2='270' y2='40'/><line x1='50' y1='150' x2='90' y2='70'/><line x1='110' y1='140' x2='150' y2='60'/><line x1='170' y1='130' x2='210' y2='50'/><line x1='230' y1='120' x2='270' y2='40'/></g><defs><marker id='mv1' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#2563eb'/></marker><marker id='mv2' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#059669'/></marker><marker id='mp' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#dc2626'/></marker></defs><line x1='50' y1='150' x2='108' y2='140' stroke='#2563eb' stroke-width='3' marker-end='url(#mv1)'/><line x1='50' y1='150' x2='69' y2='112' stroke='#059669' stroke-width='3' marker-end='url(#mv2)'/><line x1='50' y1='150' x2='188' y2='91' stroke='#dc2626' stroke-width='2.4' stroke-dasharray='5,3' marker-end='url(#mp)'/><circle cx='50' cy='150' r='3.5' fill='#0f172a'/><circle cx='190' cy='90' r='4.5' fill='#dc2626'/><text x='36' y='162' font-size='12' fill='#475569'>O</text><text x='85' y='160' font-size='13' font-weight='700' fill='#2563eb'>v1</text><text x='42' y='115' font-size='13' font-weight='700' fill='#059669'>v2</text><text x='197' y='88' font-size='14' font-weight='700' fill='#dc2626'>P</text></svg>",
+      "code": "",
+      "options": [
+        "$\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 2 \\\\ 2 \\end{pmatrix}$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "הרכיב הראשון הוא מספר הצעדים בכיוון $v_1$ (2 צעדים), והשני בכיוון $v_2$ (צעד 1).",
+        "2": "מ-$O$ ל-$P$ מתקדמים 2 צעדים לאורך $v_1$, לא 3.",
+        "3": "גובה הנקודה הוא צעד אחד בלבד לאורך $v_2$, לא 2."
+      },
+      "explanation": "לפי הגדרת וקטור הקואורדינטות (הגדרה 9 בהרצאה 6), מכיוון ש-$P = 2v_1 + 1v_2$, וקטור הקואורדינטות הוא $[P]_B = (2, 1)^t$."
+    },
+    {
+      "id": "q22",
+      "order": 22,
+      "kind": "single",
+      "type": "param_change",
+      "subtopic": "וקטור קואורדינטות",
+      "principle": "חשיבות סדר האיברים בבסיס",
+      "prompt": "נתון בסיס $B = (v_1, v_2, v_3)$ של מרחב $V$, ווקטור $v \\in V$ המקיים $[v]_B = (2, -1, 5)^t$. אם משנים את סדר האיברים בבסיס ל-$B' = (v_3, v_1, v_2)$, מה יהיה $[v]_{B'}$?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "$(5, 2, -1)^t$",
+        "$(2, -1, 5)^t$",
+        "$(-1, 5, 2)^t$",
+        "$(5, -1, 2)^t$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "וקטור הקואורדינטות תלוי בסדר האיברים בבסיס; החלפת הסדר משנה את סדר הרכיבים.",
+        "2": "המקדם של האיבר הראשון ב-$B'$ (שהוא $v_3$) הוא 5, לא $-1$.",
+        "3": "האיבר השני ב-$B'$ הוא $v_1$ שמקדמו 2, ולא $v_2$ שמקדמו $-1$."
+      },
+      "explanation": "לפי הרצאה 6 וסעיף 5.7 אצל אילן, בסיס הוא סדרה מסודרת: מ-$v = 2v_1 - 1v_2 + 5v_3 = 5v_3 + 2v_1 - 1v_2$ מתקבל $[v]_{B'} = (5, 2, -1)^t$."
+    },
+    {
+      "id": "q23",
+      "order": 23,
+      "kind": "single",
+      "type": "broken_condition",
+      "subtopic": "וקטור קואורדינטות",
+      "principle": "מקדמים מתאפסים בוקטור קואורדינטות של פולינום",
+      "prompt": "בדוגמה מהרצאה 6 מופיע הפולינום $p(x) = x^4 - 3x^3 + 2x^2 + 7 \\in \\mathbb{R}_4[x]$. סטודנט כותב את וקטור הקואורדינטות שלו לפי הבסיס הסטנדרטי $E = (1, x, x^2, x^3, x^4)$ בתור $(7, 2, -3, 1)^t$. מהי הטעות שלו?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "הוא השמיט את המקדם $0$ של $x$, ולכן קיבל וקטור ב-$\\mathbb{R}^4$ במקום $(7, 0, 2, -3, 1)^t \\in \\mathbb{R}^5$",
+        "הוא רשם את המקדמים מהחזקה הנמוכה לגבוהה במקום מהגבוהה לנמוכה",
+        "אי אפשר להגדיר וקטור קואורדינטות לפולינום שחסר בו איבר $x$",
+        "האיבר החופשי $7$ לא נספר כקואורדינטה של פולינום"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "בבסיס הסטנדרטי $E=(1, x, x^2, x^3, x^4)$ הסדר אכן עולה מהחזקה 0 ל-4.",
+        "2": "לכל פולינום ב-$\\mathbb{R}_4[x]$ יש וקטור קואורדינטות יחיד ב-$\\mathbb{R}^5$, פשוט עם 0 במקום של חזקה חסרה.",
+        "3": "האיבר החופשי הוא המקדם של איבר הבסיס $1$, ולכן הוא הקואורדינטה הראשונה."
+      },
+      "explanation": "לפי הגדרה 9 והדוגמה בהרצאה 6, לכל $v \\in V$ מתקיים $[v]_B \\in \\mathbb{F}^{\\dim V}$, ולכן יש לרשום 0 עבור כל איבר בסיס שמקדמו מתאפס: $(7, 0, 2, -3, 1)^t$."
+    },
+    {
+      "id": "q24",
+      "order": 24,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "וקטור קואורדינטות",
+      "principle": "שמירת פרישה תחת מעבר לקואורדינטות",
+      "prompt": "יהי $B$ בסיס של מרחב $V$ ממימד $n$ מעל $\\mathbb{F}$. לפי משפט 10 מהרצאה 6, הסדרה $(w_1,\\dots,w_k)$ פורשת את $V$ אם ורק אם וקטורי הקואורדינטות $([w_1]_B, \\dots, [w_k]_B)$ פורשים את $\\mathbb{F}^n$.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "משפט 10(4) קובע בדיוק את השקילות הדו-כיוונית הזו עבור כל בסיס $B$."
+      },
+      "explanation": "לפי משפט 10(4) בהרצאה 6, המעבר לוקטורי קואורדינטות לפי בסיס $B$ משמר צירופים לינאריים, אי-תלות ופרישה בין $V$ ל-$\\mathbb{F}^n$."
+    },
+    {
+      "id": "q25",
+      "order": 25,
+      "kind": "order",
+      "type": "ordering",
+      "subtopic": "וקטור קואורדינטות",
+      "principle": "אלגוריתם העבודה בקואורדינטות",
+      "prompt": "לפניכם ארבעת שלבי השיטה מחוברת אילן (סעיף 5.7) לפתרון שאלות בסיס, פרישה או שייכות ל-$\\operatorname{span}$ במרחב מופשט $V$ (כגון פולינומים או מטריצות).",
+      "svg": "",
+      "code": "",
+      "options": [],
+      "optionSvgs": null,
+      "items": [
+        "בוחרים בסיס $B$ של המרחב $V$ (לרוב הבסיס הסטנדרטי)",
+        "מחליפים כל וקטור $v \\in V$ בוקטור הקואורדינטות שלו $[v]_B \\in \\mathbb{F}^n$",
+        "פותרים את השאלה ב-$\\mathbb{F}^n$ בעזרת מטריצה ודירוג שורות",
+        "מתרגמים את התשובה חזרה מוקטורי עמודה לאובייקטים המקוריים ב-$V$"
+      ],
+      "orderPrompt": "לחצו על השלבים לפי הסדר הנכון",
+      "wrongExplanations": {},
+      "explanation": "לפי סעיף 5.7 בחוברת התרגולים של אילן, המעבר ל-$[v]_B$ מתרגם כל בעיה מופשטת לדירוג ב-$\\mathbb{F}^n$ ובסוף מתרגמים חזרה ל-$V$."
+    },
+    {
+      "id": "q26",
+      "order": 26,
+      "kind": "multi",
+      "type": "multi_select",
+      "subtopic": "וקטור קואורדינטות",
+      "principle": "תכונות וקטור הקואורדינטות",
+      "prompt": "יהי $B$ בסיס של מרחב $V$ ממימד סופי $n$ מעל $\\mathbb{F}$. אילו מהטענות הבאות נכונות תמיד לפי משפט 8 (משפט היצוג היחיד) ומשפט 10?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "$[\\alpha u + \\beta w]_B = \\alpha [u]_B + \\beta [w]_B$ לכל $\\alpha,\\beta \\in \\mathbb{F}$ ו-$u,w \\in V$",
+        "$[v]_B = 0_{\\mathbb{F}^n}$ אם ורק אם $v = 0_V$",
+        "אם $[u]_B = [w]_B$ ייתכן ש-$u \\neq w$ כאשר $B$ אינו הבסיס הסטנדרטי",
+        "$v \\in \\operatorname{span}\\{w_1,\\dots,w_k\\}$ אם ורק אם $[v]_B \\in \\operatorname{span}\\{[w_1]_B,\\dots,[w_k]_B\\}$",
+        "וקטור הקואורדינטות $[v]_B$ זהה לכל בחירה של בסיס $B$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": [
+        0,
+        1,
+        3
+      ],
+      "wrongExplanations": {
+        "2": "ממשפט היצוג היחיד (משפט 8), לכל בסיס $B$ אותם מקדמים מגדירים בדיוק את אותו וקטור ($u=w$).",
+        "4": "וקטור הקואורדינטות תלוי ישירות בבחירת הבסיס $B$ ובסדר איבריו."
+      },
+      "explanation": "משפט 8 ומשפט 10 בהרצאה 6 מבטיחים לינאריות של $[\\cdot]_B$, יחידות ההצגה (בפרט $[v]_B=0 \\iff v=0$), ושמירת שייכות ל-$\\operatorname{span}$."
+    },
+    {
+      "id": "q27",
+      "order": 27,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "תכונות בסיס ומשפט המימדים",
+      "principle": "משפט המימדים הראשון (גראסמן)",
+      "prompt": "בשרטוט (מתוך הרצאה 6) מוצגים שני מישורים $U, W \\subset \\mathbb{R}^3$ העוברים דרך הראשית ונחתכים בישר $U \\cap W = \\operatorname{span}\\{v_1\\}$. מהו $\\dim(U+W)$ לפי משפט המימדים הראשון?",
+      "svg": "<svg viewBox='0 0 300 185' style='direction:ltr'><rect width='300' height='185' rx='10' fill='#f8fafc'/><polygon points='40,140 155,155 190,100 75,85' fill='#dbeafe' fill-opacity='0.75' stroke='#2563eb' stroke-width='1.5'/><polygon points='110,105 155,155 245,85 200,35' fill='#dcfce7' fill-opacity='0.7' stroke='#059669' stroke-width='1.5'/><line x1='110' y1='105' x2='190' y2='142' stroke='#dc2626' stroke-width='2.8'/><defs><marker id='g1' markerWidth='7' markerHeight='7' refX='5' refY='3' orient='auto'><path d='M0,0 L5,3 L0,6 Z' fill='#dc2626'/></marker></defs><line x1='140' y1='119' x2='182' y2='138' stroke='#dc2626' stroke-width='3' marker-end='url(#g1)'/><text x='52' y='132' font-size='13' font-weight='700' fill='#1d4ed8'>U (dim 2)</text><text x='190' y='58' font-size='13' font-weight='700' fill='#047857'>W (dim 2)</text><text x='158' y='162' font-size='12' font-weight='700' fill='#b91c1c'>U ∩ W = span{v1}</text></svg>",
+      "code": "",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "1"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "חיבור $2+2=4$ סופר את הישר $U \\cap W$ פעמיים, ובכלל אינו יכול לעלות על $\\dim(\\mathbb{R}^3)=3$.",
+        "2": "שני המישורים שונים, ולכן $U+W$ גדול מכל אחד מהם (מימדו גדול מ-2).",
+        "3": "1 הוא המימד של החיתוך $U \\cap W$, לא של הסכום $U+W$."
+      },
+      "explanation": "לפי משפט 14 (משפט המימדים הראשון בהרצאה 6), $\\dim(U+W) = \\dim(U) + \\dim(W) - \\dim(U\\cap W) = 2 + 2 - 1 = 3$."
+    },
+    {
+      "id": "q28",
+      "order": 28,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "תכונות בסיס ומשפט המימדים",
+      "principle": "שקילויות עבור בסיס (משפט 11)",
+      "prompt": "לפי משפט 11 בהרצאה 6, סדרה $(v_1,\\dots,v_n)$ היא בסיס של $V$ אם ורק אם היא סדרה פורשת מינימלית (פורשת, ואף תת-סדרה ממש שלה אינה פורשת).",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "אם קבוצה פורשת הייתה תלויה, היה אפשר להשמיט איבר אחד בלי לאבד פרישה, בסתירה למינימליות."
+      },
+      "explanation": "לפי משפט 11 בהרצאה 6 (וסעיף 5.8 אצל אילן), בסיס שקול הן לסדרה בת\"ל מקסימלית והן לסדרה פורשת מינימלית."
+    },
+    {
+      "id": "q29",
+      "order": 29,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "תכונות בסיס ומשפט המימדים",
+      "principle": "שוויון מימדים גורר שוויון מרחבים (משפט 13)",
+      "prompt": "נתון תת-מרחב $W \\subseteq V$ כאשר $\\dim(V) = 4$, ובתוך $W$ נמצאו 4 וקטורים בלתי תלויים לינארית (כבשרטוט). מה נובע מיד לפי משפט 13 (מימד של תת-מרחב)?",
+      "svg": "<svg viewBox='0 0 300 155' style='direction:ltr'><rect width='300' height='155' rx='10' fill='#f8fafc'/><ellipse cx='150' cy='80' rx='120' ry='58' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><ellipse cx='150' cy='84' rx='88' ry='38' fill='#dcfce7' stroke='#059669' stroke-width='2' stroke-dasharray='5,3'/><text x='150' y='36' text-anchor='middle' font-size='13' font-weight='700' fill='#1d4ed8'>V (dim V = 4)</text><text x='150' y='74' text-anchor='middle' font-size='13' font-weight='700' fill='#047857'>W ⊆ V</text><text x='150' y='98' text-anchor='middle' font-size='12' fill='#065f46'>4 vectors L.I. inside W</text></svg>",
+      "code": "",
+      "options": [
+        "בהכרח $W = V$",
+        "ייתכן ש-$W \\subsetneq V$ אם הוקטורים אינם פורשים את $V$",
+        "מתקיים $\\dim(W) = 4$, אך כדי להוכיח $W = V$ חובה לבדוק גם הכלה $V \\subseteq W$",
+        "מתקיים $\\dim(W) \\ge 5$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "4 וקטורים בת\"ל ב-$W$ נותנים $\\dim(W) \\ge 4$, ומהכלה $\\dim(W) \\le 4$, ולכן $\\dim(W)=\\dim(V)$ ומכאן $W=V$.",
+        "2": "משפט 13 מייתר בדיקת הכלה הפוכה: הכלה אחת ושוויון מימדים מספיקים להסקת $W=V$.",
+        "3": "מימד של תת-מרחב אינו יכול לעלות על מימד המרחב המכיל אותו."
+      },
+      "explanation": "לפי משפט 13 בהרצאה 6 (וסעיף 5.8 אצל אילן), אם $W \\subseteq V$ ו-$\\dim(W) = \\dim(V) < \\infty$ אז בהכרח $W = V$."
+    },
+    {
+      "id": "q30",
+      "order": 30,
+      "kind": "single",
+      "type": "broken_condition",
+      "subtopic": "תכונות בסיס ומשפט המימדים",
+      "principle": "חסימת מימד הסכום במימד המרחב הכולל",
+      "prompt": "בדוגמה מהרצאה 6 ב-$V = M_2(\\mathbb{R})$ נתונים תתי-מרחבים $U, W$ עם $\\dim(U) = 2$ ו-$\\dim(W) = 3$. סטודנט מאחד בסיס של $U$ ובסיס של $W$ ומסיק ש-$\\dim(U+W) = 2+3 = 5$. מהי הטעות בטענתו?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "$U+W$ הוא תת-מרחב של $M_2(\\mathbb{R})$ שמימדו 4, ולכן $\\dim(U+W) \\le 4$ ואיחוד הבסיסים בהכרח תלוי לינארית",
+        "סכום של שני תתי-מרחבים של מטריצות אינו תת-מרחב",
+        "מימד של $U+W$ הוא תמיד המינימום בין $\\dim(U)$ ל-$\\dim(W)$",
+        "ב-$M_2(\\mathbb{R})$ לא יכול להיות תת-מרחב ממימד 3"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "סכום של שני תתי-מרחבים הוא תמיד תת-מרחב של $V$.",
+        "2": "מימד הסכום הוא לפחות המקסימום מבין המימדים, לא המינימום.",
+        "3": "מרחב המטריצות הסימטריות ב-$M_2(\\mathbb{R})$ הוא תת-מרחב ממימד 3."
+      },
+      "explanation": "לפי הרצאה 6 (סעיף 1.5), מאחר ש-$U+W \\subseteq M_2(\\mathbb{R})$ מתקיים $\\dim(U+W) \\le 4$, ולכן לפי משפט המימדים הראשון בהכרח $\\dim(U\\cap W) \\ge 1$."
+    },
+    {
+      "id": "q31",
+      "order": 31,
+      "kind": "single",
+      "type": "param_change",
+      "subtopic": "תכונות בסיס ומשפט המימדים",
+      "principle": "השפעת מימד החיתוך על מימד הסכום",
+      "prompt": "יהיו $U, W$ תתי-מרחבים של $\\mathbb{R}^5$ עם $\\dim(U) = 3$ ו-$\\dim(W) = 3$. אם עוברים ממצב שבו $\\dim(U\\cap W) = 1$ למצב שבו $\\dim(U\\cap W) = 2$, מה קורה ל-$\\dim(U+W)$ לפי משפט המימדים הראשון?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "יורד מ-5 ל-4",
+        "עולה מ-4 ל-5",
+        "נשאר 5 כי $\\dim(U)$ ו-$\\dim(W)$ לא השתנו",
+        "יורד מ-6 ל-4"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "הגדלת החיתוך מגדילה את החפיפה ולכן מקטינה את מימד הסכום.",
+        "2": "בנוסחת גראסמן מפחיתים את $\\dim(U\\cap W)$, ולכן שינוי בחיתוך משנה את מימד הסכום.",
+        "3": "במצב ההתחלתי $\\dim(U+W) = 3+3-1 = 5$, לא 6."
+      },
+      "explanation": "לפי משפט המימדים הראשון $\\dim(U+W) = \\dim(U) + \\dim(W) - \\dim(U\\cap W)$: כאשר $\\dim(U\\cap W)$ גדל מ-1 ל-2, מימד הסכום יורד מ-$3+3-1=5$ ל-$3+3-2=4$."
+    },
+    {
+      "id": "q32",
+      "order": 32,
+      "kind": "single",
+      "type": "match_tool",
+      "subtopic": "תכונות בסיס ומשפט המימדים",
+      "principle": "חישוב מימד חיתוך של תתי-מרחבים שונים ללא בסיס",
+      "prompt": "יהי $V$ מרחב ממימד 5, ויהיו $V_1, V_2 \\subset V$ שני תתי-מרחבים **שונים** שמימד כל אחד מהם הוא 4 (כבתרגיל 99 של אילן). איזה שילוב של משפטים נותן מיד את $\\dim(V_1 \\cap V_2)$ ללא כל דירוג?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "משפט 13 (להסקת $\\dim(V_1+V_2)=5$ כי $V_1 \\neq V_2$) ולאחריו משפט המימדים הראשון לקבלת $4+4-5=3$",
+        "משפט 17 (שקילות שורה משמרת מרחב שורה) כדי להראות שהחיתוך טריוויאלי",
+        "משפט 6 (מרחבים ללא בסיס) כי $4+4 > 5$",
+        "המסקנה על סכום ישר כדי להסיק $\\dim(V_1 \\cap V_2) = 0$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "אין כאן מטריצות או פעולות שורה, וגם החיתוך אינו טריוויאלי.",
+        "2": "$V$ הוא ממימד סופי 5 ולכן לכל תת-מרחב שלו יש בסיס.",
+        "3": "במרחב ממימד 5 שני תתי-מרחבים ממימד 4 אינם יכולים להיות בסכום ישר כי $4+4 > 5$."
+      },
+      "explanation": "לפי תרגיל 99 של אילן, כיוון ש-$V_1 \\neq V_2$ לא ייתכן $\\dim(V_1+V_2)=4$ (אחרת $V_1=V_1+V_2=V_2$), ולכן $\\dim(V_1+V_2)=5$ ומגראסמן $\\dim(V_1\\cap V_2)=3$."
+    },
+    {
+      "id": "q33",
+      "order": 33,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "תכונות בסיס ומשפט המימדים",
+      "principle": "אפיון סכום ישר באמצעות מימדים",
+      "prompt": "עבור שני תתי-מרחבים ממימד סופי $U, W$ של $V$, הסכום $U+W$ הוא סכום ישר ($U \\oplus W$) אם ורק אם $\\dim(U+W) = \\dim(U) + \\dim(W)$.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "ממשפט המימדים הראשון, $\\dim(U+W) = \\dim(U)+\\dim(W)$ שקול ל-$\\dim(U\\cap W)=0$, כלומר $U\\cap W=\\{0\\}$."
+      },
+      "explanation": "זוהי המסקנה הישירה ממשפט 14 (משפט המימדים הראשון) בהרצאה 6 ובמשפט 47 אצל אילן."
+    },
+    {
+      "id": "q34",
+      "order": 34,
+      "kind": "multi",
+      "type": "multi_select",
+      "subtopic": "תכונות בסיס ומשפט המימדים",
+      "principle": "שש תכונות בסיס ומימד (משפט 12)",
+      "prompt": "יהי $V$ מרחב וקטורי ממימד סופי $n$. לפי משפט 12 בהרצאה 6 (ומשפט 45 אצל אילן), אילו מהטענות הבאות נכונות תמיד?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "כל סדרה בלתי תלויה לינארית בת $n$ איברים בדיוק היא בסיס של $V$",
+        "כל סדרה פורשת בת $n$ איברים בדיוק היא בסיס של $V$",
+        "כל סדרה בלתי תלויה לינארית ב-$V$ ניתנת להשלמה לבסיס של $V$",
+        "כל סדרה בת $n$ איברים ב-$V$ היא או בלתי תלויה לינארית או פורשת את $V$",
+        "לכל סדרה פורשת סופית של $V$ יש תת-סדרה שהיא בסיס של $V$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "wrongExplanations": {
+        "3": "הסדרה $((1,0), (2,0))$ ב-$\\mathbb{R}^2$ מונה $n=2$ איברים ואינה בת\"ל ואינה פורשת."
+      },
+      "explanation": "משפט 12 בהרצאה 6 קובע שסדרה בת $n$ איברים היא בסיס אם היא בת\"ל או פורשת, שכל סדרה בת\"ל ניתנת להשלמה לבסיס, ושמכל סדרה פורשת ניתן לחלץ בסיס."
+    },
+    {
+      "id": "q35",
+      "order": 35,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "תכונות בסיס ומשפט המימדים",
+      "principle": "זיהוי פירוק לסכום ישר $\\mathbb{R}^3 = U \\oplus W$",
+      "prompt": "באיזה מהשרטוטים הבאים של תתי-מרחבים $U, W \\subset \\mathbb{R}^3$ (דרך הראשית) מתקיים הפירוק לסכום ישר $\\mathbb{R}^3 = U \\oplus W$?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "שרטוט א'",
+        "שרטוט ב'",
+        "שרטוט ג'",
+        "שרטוט ד'"
+      ],
+      "optionSvgs": [
+        "<svg viewBox='0 0 140 105' style='direction:ltr'><rect width='140' height='105' rx='8' fill='#f8fafc'/><polygon points='18,76 80,86 102,52 40,42' fill='#dbeafe' fill-opacity='0.8' stroke='#2563eb'/><polygon points='54,54 80,86 122,42 96,12' fill='#dcfce7' fill-opacity='0.75' stroke='#059669'/><line x1='54' y1='54' x2='96' y2='76' stroke='#dc2626' stroke-width='2.4'/><text x='18' y='96' font-size='10' fill='#475569'>2 planes</text></svg>",
+        "<svg viewBox='0 0 140 105' style='direction:ltr'><rect width='140' height='105' rx='8' fill='#f8fafc'/><polygon points='16,74 96,86 124,52 44,40' fill='#dbeafe' fill-opacity='0.8' stroke='#2563eb'/><line x1='70' y1='96' x2='70' y2='12' stroke='#059669' stroke-width='2.6'/><circle cx='70' cy='62' r='3.5' fill='#0f172a'/><text x='18' y='96' font-size='10' fill='#475569'>plane + out line</text></svg>",
+        "<svg viewBox='0 0 140 105' style='direction:ltr'><rect width='140' height='105' rx='8' fill='#f8fafc'/><polygon points='16,74 96,86 124,52 44,40' fill='#dbeafe' fill-opacity='0.8' stroke='#2563eb'/><line x1='30' y1='68' x2='110' y2='56' stroke='#059669' stroke-width='2.6'/><circle cx='70' cy='62' r='3.5' fill='#0f172a'/><text x='18' y='96' font-size='10' fill='#475569'>line inside plane</text></svg>",
+        "<svg viewBox='0 0 140 105' style='direction:ltr'><rect width='140' height='105' rx='8' fill='#f8fafc'/><line x1='22' y1='78' x2='118' y2='32' stroke='#2563eb' stroke-width='2.6'/><line x1='28' y1='34' x2='112' y2='76' stroke='#059669' stroke-width='2.6'/><circle cx='70' cy='55' r='3.5' fill='#0f172a'/><text x='18' y='96' font-size='10' fill='#475569'>2 lines only</text></svg>"
+      ],
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 1,
+      "wrongExplanations": {
+        "0": "שני מישורים ב-$\\mathbb{R}^3$ נחתכים בישר (מימד 1), ולכן הסכום אינו ישר.",
+        "2": "הישר מוכל במישור ולכן $U\\cap W = W \\neq \\{0\\}$ וגם $U+W = U \\neq \\mathbb{R}^3$.",
+        "3": "שני ישרים נותנים סכום ממימד $1+1=2$ בלבד, שאינו פורש את כל $\\mathbb{R}^3$."
+      },
+      "explanation": "מישור $U$ (מימד 2) וישר $W$ מחוץ למישור (מימד 1) נחתכים רק בראשית ($U\\cap W = \\{0\\}$), וממשפט המימדים $\\dim(U\\oplus W) = 2+1 = 3 = \\dim(\\mathbb{R}^3)$."
+    },
+    {
+      "id": "q36",
+      "order": 36,
+      "kind": "single",
+      "type": "param_change",
+      "subtopic": "תכונות בסיס ומשפט המימדים",
+      "principle": "אובדן פירוק לסכום ישר של המרחב כולו",
+      "prompt": "יהיו $U, W \\subseteq \\mathbb{R}^4$ תתי-מרחבים עם $\\dim(U)=2$ ו-$\\dim(W)=2$. אם משנים את המצב מ-$\\dim(U\\cap W)=0$ למצב שבו $\\dim(U\\cap W)=1$, מה משתנה לגבי $U+W$?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "מימד $U+W$ יורד מ-4 ל-3, ולכן $U+W$ כבר אינו שווה ל-$\\mathbb{R}^4$ והסכום כבר אינו ישר",
+        "הסכום מפסיק להיות ישר, אך $U+W$ עדיין שווה לכל $\\mathbb{R}^4$",
+        "$U+W$ עדיין שווה ל-$\\mathbb{R}^4$ והסכום נשאר ישר",
+        "מתקיים בהכרח $U = W$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "כאשר $\\dim(U\\cap W)=1$, מתקבל $\\dim(U+W) = 2+2-1 = 3 < 4$, ולכן $U+W \\neq \\mathbb{R}^4$.",
+        "2": "סכום ישר דורש $\\dim(U\\cap W) = 0$.",
+        "3": "$U=W$ מתקבל רק כאשר $\\dim(U\\cap W) = 2$, לא 1."
+      },
+      "explanation": "ממשפט המימדים הראשון, המעבר מ-$\\dim(U\\cap W)=0$ ל-1 מוריד את $\\dim(U+W)$ מ-4 ל-3 ומבטל את תנאי הסכום הישר."
+    },
+    {
+      "id": "q37",
+      "order": 37,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "תכונות בסיס ומשפט המימדים",
+      "principle": "השלמה לבסיס באמצעות וקטורי הבסיס הסטנדרטי",
+      "prompt": "דירגנו את שלושת הוקטורים הבת\"ל של $C \\subset \\mathbb{R}^5$ כשורות מטריצה והתקבלה המטריצה המדורגת שבשרטוט (מתרגיל 93 של אילן). אילו שני וקטורים מהבסיס הסטנדרטי משלימים את $C$ מיד לבסיס של $\\mathbb{R}^5$?",
+      "svg": "<svg viewBox='0 0 320 140' style='direction:ltr'><rect width='320' height='140' rx='10' fill='#f8fafc'/><path d='M52,22 L42,22 L42,116 L52,116' fill='none' stroke='#0f172a' stroke-width='2'/><path d='M268,22 L278,22 L278,116 L268,116' fill='none' stroke='#0f172a' stroke-width='2'/><rect x='60' y='28' width='26' height='22' rx='4' fill='#dbeafe' stroke='#2563eb'/><rect x='102' y='56' width='26' height='22' rx='4' fill='#dbeafe' stroke='#2563eb'/><rect x='144' y='84' width='26' height='22' rx='4' fill='#dbeafe' stroke='#2563eb'/><rect x='184' y='22' width='80' height='94' rx='6' fill='#fef3c7' fill-opacity='0.45' stroke='#d97706' stroke-dasharray='4,3'/><g font-size='14' font-family='monospace' text-anchor='middle' fill='#0f172a'><text x='73' y='44' font-weight='700' fill='#1d4ed8'>1</text><text x='115' y='44'>1</text><text x='157' y='44'>1</text><text x='202' y='44'>2</text><text x='244' y='44'>3</text><text x='73' y='72'>0</text><text x='115' y='72' font-weight='700' fill='#1d4ed8'>1</text><text x='157' y='72'>-2</text><text x='202' y='72'>-4</text><text x='244' y='72'>-2</text><text x='73' y='100'>0</text><text x='115' y='100'>0</text><text x='157' y='100' font-weight='700' fill='#1d4ed8'>2</text><text x='202' y='100'>1</text><text x='244' y='100'>3</text></g><text x='202' y='132' text-anchor='middle' font-size='11' font-weight='700' fill='#b45309'>col 4</text><text x='244' y='132' text-anchor='middle' font-size='11' font-weight='700' fill='#b45309'>col 5</text></svg>",
+      "code": "",
+      "options": [
+        "$e_4$ ו-$e_5$",
+        "$e_1$ ו-$e_2$",
+        "$e_1$ ו-$e_3$",
+        "$e_2$ ו-$e_5$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "בעמודות 1 ו-2 כבר קיימים איברים מובילים, ולכן הוספת $e_1, e_2$ אינה מבטיחה אי-תלות.",
+        "2": "לעמודות 1 ו-3 כבר יש איברים מובילים בשורות המדורגות.",
+        "3": "עמודה 2 כבר מכילה איבר מוביל, בעוד שעמודה 4 נשארת ללא איבר מוביל."
+      },
+      "explanation": "לפי תרגיל 93 של אילן, הוספת וקטורי הבסיס הסטנדרטי המתאימים לעמודות שאין בהן איבר מוביל ($e_4, e_5$) יוצרת מיד מטריצה מדורגת עם 5 איברים מובילים ודרגה 5."
+    },
+    {
+      "id": "q38",
+      "order": 38,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "מרחב שורה, מרחב עמודה ודרגה",
+      "principle": "פעולות שורה אינן משמרות את מרחב העמודה",
+      "prompt": "בשרטוט מוצגות שתי מטריצות שקולות שורה $A$ ו-$B$ (מהרצאה 6) לצד מרחבי העמודה שלהן ב-$\\mathbb{R}^2$. מה ממחישה דוגמה זו?",
+      "svg": "<svg viewBox='0 0 320 165' style='direction:ltr'><rect width='320' height='165' rx='10' fill='#f8fafc'/><text x='18' y='34' font-size='13' font-weight='700' fill='#1d4ed8'>A = [1 1 ; 1 1]</text><text x='146' y='34' font-size='12' fill='#475569'>→</text><text x='174' y='34' font-size='13' font-weight='700' fill='#059669'>B = [1 1 ; 0 0]</text><g transform='translate(20,50)'><rect width='125' height='100' rx='6' fill='#ffffff' stroke='#cbd5e1'/><line x1='15' y1='75' x2='110' y2='75' stroke='#cbd5e1'/><line x1='40' y1='15' x2='40' y2='90' stroke='#cbd5e1'/><line x1='22' y1='93' x2='102' y2='13' stroke='#2563eb' stroke-width='2.6'/><text x='62' y='94' font-size='11' font-weight='700' fill='#1d4ed8'>Col(A)=span{(1,1)}</text></g><g transform='translate(175,50)'><rect width='125' height='100' rx='6' fill='#ffffff' stroke='#cbd5e1'/><line x1='15' y1='75' x2='110' y2='75' stroke='#059669' stroke-width='2.8'/><line x1='40' y1='15' x2='40' y2='90' stroke='#cbd5e1'/><text x='62' y='94' font-size='11' font-weight='700' fill='#059669'>Col(B)=span{(1,0)}</text></g></svg>",
+      "code": "",
+      "options": [
+        "פעולות שורה אלמנטריות אינן משמרות את מרחב העמודה $\\operatorname{Col}(A)$, אף שמימדו נשמר",
+        "פעולות שורה אלמנטריות משנות את מרחב השורה $\\operatorname{Row}(A)$",
+        "למטריצות שקולות שורה יכולות להיות דרגות שונות",
+        "עבור מטריצות ריבועיות תמיד מתקיים $\\operatorname{Col}(A) = \\operatorname{Row}(A)$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "לפי משפט 17, פעולות שורה משמרות בדיוק את מרחב השורה ($\\operatorname{Row}(A) = \\operatorname{Row}(B)$).",
+        "2": "שקילות שורה משמרת את הדרגה, ואכן בדוגמה $\\operatorname{rank}(A) = \\operatorname{rank}(B) = 1$.",
+        "3": "עבור $B$ שבשרטוט, מרחב השורה נפרש על ידי $(1,1)$ ומרחב העמודה על ידי $(1,0)^t$."
+      },
+      "explanation": "לפי ההערה לאחר משפט 17 בהרצאה 6, פעולות שורה משמרות את $\\operatorname{Row}(A)$ ואת הדרגה, אך עלולות לשנות לגמרי את $\\operatorname{Col}(A)$."
+    },
+    {
+      "id": "q39",
+      "order": 39,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "מרחב שורה, מרחב עמודה ודרגה",
+      "principle": "שמירת מרחב השורה תחת שקילות שורה",
+      "prompt": "לפי משפט 17 בהרצאה 6 (ומשפט 48 אצל אילן), אם המטריצות $A$ ו-$B$ שקולות שורה, אז בהכרח $\\operatorname{Row}(A) = \\operatorname{Row}(B)$.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "כל פעולת שורה יוצרת צירופים לינאריים הפיכים של השורות, ולכן המרחב הנפרש על ידי השורות אינו משתנה."
+      },
+      "explanation": "משפט 17 בהרצאה 6 קובע שלמטריצות שקולות שורה יש בדיוק אותו מרחב שורה, מה שמאפשר למצוא בסיס ל-$\\operatorname{Row}(A)$ בעזרת דירוג."
+    },
+    {
+      "id": "q40",
+      "order": 40,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "מרחב שורה, מרחב עמודה ודרגה",
+      "principle": "המרחבים המכילים את $\\operatorname{Row}(A)$ ואת $\\operatorname{Col}(A)$",
+      "prompt": "בשרטוט מתוארת מטריצה $A$ מסדר $3 \\times 5$ מעל $\\mathbb{R}$. באילו מרחבים מוכלים $\\operatorname{Row}(A)$ ו-$\\operatorname{Col}(A)$ בהתאמה?",
+      "svg": "<svg viewBox='0 0 300 145' style='direction:ltr'><rect width='300' height='145' rx='10' fill='#f8fafc'/><rect x='85' y='34' width='130' height='74' rx='6' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><rect x='92' y='44' width='116' height='16' rx='3' fill='#dbeafe' stroke='#1d4ed8'/><rect x='182' y='40' width='18' height='62' rx='3' fill='#dcfce7' fill-opacity='0.85' stroke='#059669'/><text x='150' y='24' text-anchor='middle' font-size='13' font-weight='700' fill='#1d4ed8'>n = 5 columns</text><text x='46' y='75' text-anchor='middle' font-size='13' font-weight='700' fill='#059669'>m = 3 rows</text><text x='150' y='130' text-anchor='middle' font-size='12' fill='#334155'>Row(A) from rows, Col(A) from cols</text></svg>",
+      "code": "",
+      "options": [
+        "$\\operatorname{Row}(A) \\subseteq M_{1,5}(\\mathbb{R})$ ו-$\\operatorname{Col}(A) \\subseteq \\mathbb{R}^3$",
+        "$\\operatorname{Row}(A) \\subseteq M_{1,3}(\\mathbb{R})$ ו-$\\operatorname{Col}(A) \\subseteq \\mathbb{R}^5$",
+        "שניהם מוכלים ב-$\\mathbb{R}^3$",
+        "שניהם מוכלים ב-$\\mathbb{R}^5$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "הפכתם בין אורך שורה לאורך עמודה: לכל שורה יש 5 רכיבים ולכל עמודה יש 3 רכיבים.",
+        "2": "שורות המטריצה הן וקטורים באורך 5, לא באורך 3.",
+        "3": "עמודות המטריצה הן וקטורי עמודה באורך 3, לא באורך 5."
+      },
+      "explanation": "לפי ההערה לאחר הגדרה 15 בהרצאה 6, עבור $A_{m\\times n}$ מתקיים $\\operatorname{Row}(A) \\subseteq M_{1,n}(\\mathbb{F})$ ו-$\\operatorname{Col}(A) \\subseteq \\mathbb{F}^m$."
+    },
+    {
+      "id": "q41",
+      "order": 41,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "מרחב שורה, מרחב עמודה ודרגה",
+      "principle": "שוויון מימדי מרחב השורה והעמודה מול שוויון המרחבים",
+      "prompt": "לכל מטריצה ריבועית $A \\in M_n(\\mathbb{F})$ מתקיים $\\operatorname{Row}(A) = \\operatorname{Col}(A)$ (עד כדי שחלוף), כי לפי משפט 19 מימד מרחב השורה שווה למימד מרחב העמודה.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 1,
+      "wrongExplanations": {
+        "0": "עבור $B = \\begin{pmatrix} 1 & 1 \\\\ 0 & 0 \\end{pmatrix}$ מרחב השורה נפרש ע\"י $(1,1)$ ומרחב העמודה ע\"י $(1,0)^t$ — תתי-מרחבים שונים בעלי אותו מימד 1."
+      },
+      "explanation": "לפי משפט 18 ומשפט 19 בהרצאה 6, מתקיים שוויון במימדים $\\dim\\operatorname{Row}(A) = \\dim\\operatorname{Col}(A) = \\operatorname{rank}(A)$, אך המרחבים עצמם שונים לרוב."
+    },
+    {
+      "id": "q42",
+      "order": 42,
+      "kind": "single",
+      "type": "match_tool",
+      "subtopic": "מרחב שורה, מרחב עמודה ודרגה",
+      "principle": "אפיון עקביות מערכת $Ax=b$ באמצעות מרחב העמודה",
+      "prompt": "נתונה מערכת משוואות לינארית $Ax = b$. איזה תנאי שקול בדיוק לכך שלמערכת קיים פתרון (לפי המסקנה בסעיף 1.6 בהרצאה 6)?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "$b \\in \\operatorname{Col}(A)$",
+        "$b^t \\in \\operatorname{Row}(A)$",
+        "$b \\in \\operatorname{null}(A)$",
+        "$\\operatorname{rank}(A) = n$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "$Ax$ הוא צירוף לינארי של עמודות $A$, לא של שורות $A$ (שהן בכלל במימד $n$, לא $m$).",
+        "2": "$b \\in \\operatorname{null}(A)$ פירושו $Ab = 0$, שאינו קשור לקיום פתרון ל-$Ax = b$.",
+        "3": "ייתכן קיום פתרון (אף אינסוף פתרונות) גם כש-$\\operatorname{rank}(A) < n$."
+      },
+      "explanation": "לפי המסקנה בסעיף 1.6 בהרצאה 6, כיוון ש-$Ax = x_1 C_1 + \\dots + x_n C_n$, קיים פתרון למערכת $Ax=b$ אם ורק אם $b \\in \\operatorname{Col}(A)$."
+    },
+    {
+      "id": "q43",
+      "order": 43,
+      "kind": "single",
+      "type": "broken_condition",
+      "subtopic": "מרחב שורה, מרחב עמודה ודרגה",
+      "principle": "מציאת בסיס למרחב העמודות מתוך המטריצה המקורית",
+      "prompt": "דירגנו מטריצה $A \\in M_{3\\times 4}(\\mathbb{R})$ לצורה המדורגת $U = \\begin{pmatrix} 1 & -1 & 2 & 0 \\\\ 0 & 0 & 1 & 1 \\\\ 0 & 0 & 0 & 0 \\end{pmatrix}$. סטודנט מסיק שעמודות 1 ו-3 של **$U$** הן בסיס ל-$\\operatorname{Col}(A)$. מהי השגיאה שלו?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "יש לקחת את עמודות 1 ו-3 של המטריצה המקורית $A$, ולא של $U$, כי פעולות שורה משנות את $\\operatorname{Col}(A)$",
+        "צריך לקחת את עמודות 2 ו-4 שבהן אין איבר מוביל",
+        "בסיס ל-$\\operatorname{Col}(A)$ מורכב משורות $U$ ולא מעמודות",
+        "אי אפשר למצוא בסיס ל-$\\operatorname{Col}(A)$ כשיש שורת אפסים ב-$U$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "העמודות ללא איבר מוביל תלויות בעמודות המובילות ואינן בהכרח בת\"ל.",
+        "2": "שורות $U$ (השונות מאפס) הן בסיס ל-$\\operatorname{Row}(A)$, לא ל-$\\operatorname{Col}(A)$.",
+        "3": "שורת אפסים פשוט מציינת ש-$\\operatorname{rank}(A) = 2 < 3$, ועדיין יש בסיס בן 2 עמודות."
+      },
+      "explanation": "פעולות שורה משמרות את התלויות בין העמודות אך לא את מרחב העמודות עצמו; לכן הבסיס ל-$\\operatorname{Col}(A)$ מורכב מהעמודות המקוריות של $A$ המתאימות לאיברים המובילים."
+    },
+    {
+      "id": "q44",
+      "order": 44,
+      "kind": "multi",
+      "type": "multi_select",
+      "subtopic": "מרחב שורה, מרחב עמודה ודרגה",
+      "principle": "מרחבי שורה ועמודה ודרגה של מכפלת מטריצות",
+      "prompt": "תהיינה $A \\in M_{m\\times n}(\\mathbb{F})$ ו-$B \\in M_{n\\times k}(\\mathbb{F})$. אילו מהטענות הבאות נכונות תמיד לפי משפט 16, משפט 19 בהרצאה 6 ומשפטים 48–49 אצל אילן?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "$\\operatorname{Col}(AB) \\subseteq \\operatorname{Col}(A)$",
+        "$\\operatorname{Row}(AB) \\subseteq \\operatorname{Row}(B)$",
+        "$\\operatorname{Col}(AB) \\subseteq \\operatorname{Col}(B)$",
+        "$\\operatorname{rank}(AB) \\le \\min\\{\\operatorname{rank}(A), \\operatorname{rank}(B)\\}$",
+        "$\\operatorname{rank}(A) = \\operatorname{rank}(A^t)$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "wrongExplanations": {
+        "2": "עמודות $AB$ הן צירופים של עמודות $A$ (באורך $m$), לא של עמודות $B$ (באורך $n$)."
+      },
+      "explanation": "לפי משפט 16 ומשפט 19 בהרצאה 6 (משפטים 48–49 אצל אילן), $\\operatorname{Col}(AB)\\subseteq\\operatorname{Col}(A)$, $\\operatorname{Row}(AB)\\subseteq\\operatorname{Row}(B)$, $\\operatorname{rank}(AB)\\le\\min\\{\\operatorname{rank}(A),\\operatorname{rank}(B)\\}$ ו-$\\operatorname{rank}(A)=\\operatorname{rank}(A^t)$."
+    },
+    {
+      "id": "q45",
+      "order": 45,
+      "kind": "single",
+      "type": "param_change",
+      "subtopic": "מרחב שורה, מרחב עמודה ודרגה",
+      "principle": "כפל במטריצה הפיכה משמר דרגה",
+      "prompt": "נתונה מטריצה $A \\in M_{3\\times 4}(\\mathbb{R})$ שדרגתה 2. כופלים את $A$ מימין במטריצה הפיכה $B \\in M_{4\\times 4}(\\mathbb{R})$. מה קורה לדרגה $\\operatorname{rank}(AB)$?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "נשארת בדיוק 2",
+        "עולה ל-3 כי $\\operatorname{rank}(B) = 4$",
+        "יכולה לרדת ל-1 או 0 תלוי בבחירת $B$",
+        "עולה ל-4"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "מתקיים $\\operatorname{rank}(AB) \\le \\operatorname{rank}(A) = 2$, ולכן הדרגה אינה יכולה לעלות.",
+        "2": "כיוון ש-$B$ הפיכה מתקיים גם $\\operatorname{rank}(A) = \\operatorname{rank}(ABB^{-1}) \\le \\operatorname{rank}(AB)$, ולכן הדרגה לא יכולה לרדת.",
+        "3": "למטריצה בת 3 שורות לא תיתכן דרגה 4."
+      },
+      "explanation": "לפי המסקנה ממשפט 19 בהרצאה 6 (ומשפט 49(5) אצל אילן), כפל מימין או משמאל במטריצה הפיכה אינו משנה את הדרגה: $\\operatorname{rank}(AB) = \\operatorname{rank}(A) = 2$."
+    },
+    {
+      "id": "q46",
+      "order": 46,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "מרחב שורה, מרחב עמודה ודרגה",
+      "principle": "אפיון מטריצות מדרגה 1 כמכפלת עמודה בשורה",
+      "prompt": "בשרטוט (מתרגיל 100 של אילן) מתוארת מכפלה $M = X \\cdot Y$ של וקטור עמודה $X \\in M_{n\\times 1}(\\mathbb{F})$ שונה מאפס בוקטור שורה $Y \\in M_{1\\times n}(\\mathbb{F})$ שונה מאפס. מהי בהכרח $\\operatorname{rank}(M)$?",
+      "svg": "<svg viewBox='0 0 300 140' style='direction:ltr'><rect width='300' height='140' rx='10' fill='#f8fafc'/><rect x='30' y='26' width='24' height='84' rx='4' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='42' y='72' text-anchor='middle' font-size='13' font-weight='700' fill='#1d4ed8'>X</text><text x='42' y='125' text-anchor='middle' font-size='11' fill='#475569'>n×1</text><text x='72' y='72' font-size='16' font-weight='700' fill='#0f172a'>·</text><rect x='90' y='56' width='80' height='24' rx='4' fill='#dcfce7' stroke='#059669' stroke-width='2'/><text x='130' y='72' text-anchor='middle' font-size='13' font-weight='700' fill='#047857'>Y</text><text x='130' y='96' text-anchor='middle' font-size='11' fill='#475569'>1×n</text><text x='186' y='72' font-size='16' font-weight='700' fill='#0f172a'>=</text><rect x='206' y='26' width='72' height='84' rx='5' fill='#fef3c7' stroke='#d97706' stroke-width='2'/><text x='242' y='72' text-anchor='middle' font-size='14' font-weight='700' fill='#b45309'>M</text><text x='242' y='125' text-anchor='middle' font-size='11' fill='#475569'>n×n</text></svg>",
+      "code": "",
+      "options": [
+        "1",
+        "$n$",
+        "0",
+        "2"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "כל עמודות $M$ הן כפולות בסקלר של אותה עמודה יחידה $X$, ולכן הדרגה אינה יכולה לעלות על 1.",
+        "2": "מכיוון ש-$X \\neq 0$ ו-$Y \\neq 0$ (מעל שדה), קיימים $x_i \\neq 0$ ו-$y_j \\neq 0$ כך ש-$M_{ij} = x_i y_j \\neq 0$.",
+        "3": "מתקיים $\\operatorname{rank}(XY) \\le \\operatorname{rank}(X) = 1$, ולכן דרגה 2 אינה אפשרית."
+      },
+      "explanation": "לפי תכונות הדרגה ותרגיל 100 אצל אילן, $\\operatorname{rank}(XY) \\le \\operatorname{rank}(X) = 1$, ומכיוון ש-$X,Y \\neq 0$ מתקיים $XY \\neq 0$ ולכן $\\operatorname{rank}(M) = 1$."
+    },
+    {
+      "id": "q47",
+      "order": 47,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "מרחב שורה, מרחב עמודה ודרגה",
+      "principle": "תת-חיבוריות של הדרגה $\\operatorname{rank}(A+B)$",
+      "prompt": "לכל שתי מטריצות $A, B \\in M_{m\\times n}(\\mathbb{F})$ מתקיים השוויון $\\operatorname{rank}(A+B) = \\operatorname{rank}(A) + \\operatorname{rank}(B)$.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 1,
+      "wrongExplanations": {
+        "0": "עבור $B = -A$ (כאשר $A \\neq 0$) מתקבל $\\operatorname{rank}(A+B) = \\operatorname{rank}(0) = 0 < 2\\operatorname{rank}(A)$."
+      },
+      "explanation": "לפי משפט 49(6) בחוברת של אילן מתקיים אי-השוויון $\\operatorname{rank}(A+B) \\le \\operatorname{rank}(A) + \\operatorname{rank}(B)$ בלבד, ולא שוויון."
+    },
+    {
+      "id": "q48",
+      "order": 48,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "מרחב שורה, מרחב עמודה ודרגה",
+      "principle": "קשר בין $AB=0$ לדרגות באמצעות $\\operatorname{Col}(B) \\subseteq \\operatorname{null}(A)$",
+      "prompt": "נתונות שתי מטריצות $A, B \\in M_{4\\times 4}(\\mathbb{F})$ המקיימות $AB = 0$. לפי ההכלה $\\operatorname{Col}(B) \\subseteq \\operatorname{null}(A)$ המתוארת בשרטוט (מתרגיל 106 של אילן), איזה אי-שוויון נובע מיד?",
+      "svg": "<svg viewBox='0 0 300 155' style='direction:ltr'><rect width='300' height='155' rx='10' fill='#f8fafc'/><ellipse cx='150' cy='80' rx='124' ry='60' fill='#f1f5f9' stroke='#64748b' stroke-width='1.5'/><ellipse cx='150' cy='86' rx='98' ry='44' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><ellipse cx='150' cy='94' rx='66' ry='24' fill='#dcfce7' stroke='#059669' stroke-width='2'/><text x='150' y='36' text-anchor='middle' font-size='12' font-weight='700' fill='#475569'>F^4 (dim = 4)</text><text x='150' y='62' text-anchor='middle' font-size='12' font-weight='700' fill='#1d4ed8'>null(A), dim = 4 - rank(A)</text><text x='150' y='98' text-anchor='middle' font-size='12' font-weight='700' fill='#047857'>Col(B), dim = rank(B)</text></svg>",
+      "code": "",
+      "options": [
+        "$\\operatorname{rank}(A) + \\operatorname{rank}(B) \\le 4$",
+        "$\\operatorname{rank}(A) + \\operatorname{rank}(B) \\ge 4$",
+        "$\\operatorname{rank}(A) = \\operatorname{rank}(B)$",
+        "$\\operatorname{rank}(A) = 0$ או $\\operatorname{rank}(B) = 0$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "הכלה של $\\operatorname{Col}(B)$ בתוך $\\operatorname{null}(A)$ נותנת $\\operatorname{rank}(B) \\le 4 - \\operatorname{rank}(A)$, בכיוון ההפוך.",
+        "2": "ייתכן למשל $\\operatorname{rank}(A) = 3$ ו-$\\operatorname{rank}(B) = 1$, שאינם שווים.",
+        "3": "במטריצות יש מחלקי אפס: למשל $\\operatorname{rank}(A)=2$ ו-$\\operatorname{rank}(B)=2$ יכולים לקיים $AB=0$."
+      },
+      "explanation": "לפי תרגיל 106 של אילן, מ-$\\operatorname{Col}(B) \\subseteq \\operatorname{null}(A)$ נובע $\\operatorname{rank}(B) \\le \\dim\\operatorname{null}(A) = 4 - \\operatorname{rank}(A)$, כלומר $\\operatorname{rank}(A)+\\operatorname{rank}(B) \\le 4$."
+    },
+    {
+      "id": "q49",
+      "order": 49,
+      "kind": "order",
+      "type": "ordering",
+      "subtopic": "מרחב שורה, מרחב עמודה ודרגה",
+      "principle": "הוכחת סינגולריות של $AA^t$ עבור מטריצה גבוהה ($m > n$)",
+      "prompt": "תהי $A \\in M_{m\\times n}(\\mathbb{F})$ עם $m > n$ (בהתבסס על תרגיל 102 בחוברת של אילן). סדרו את שלבי ההוכחה הקצרה לכך שהמטריצה $AA^t \\in M_{m\\times m}(\\mathbb{F})$ אינה הפיכה (סינגולרית).",
+      "svg": "",
+      "code": "",
+      "options": [],
+      "optionSvgs": null,
+      "items": [
+        "למטריצה $A$ יש $n$ עמודות ו-$m > n$, ולכן $\\operatorname{rank}(A) \\le n < m$",
+        "לפי תכונות הדרגה של מכפלה מתקיים $\\operatorname{rank}(AA^t) \\le \\operatorname{rank}(A)$",
+        "מצירוף אי-השוויונות מתקבל $\\operatorname{rank}(AA^t) \\le n < m$",
+        "מטריצה ריבועית מסדר $m \\times m$ שדרגתה קטנה ממש מ-$m$ אינה הפיכה"
+      ],
+      "orderPrompt": "לחצו על שלבי ההוכחה לפי הסדר הלוגי",
+      "wrongExplanations": {},
+      "explanation": "לפי תכונות הדרגה (משפט 49 ותרגיל 102 אצל אילן), $\\operatorname{rank}(AA^t) \\le \\operatorname{rank}(A) \\le n < m$, ולכן $AA^t$ סינגולרית."
+    },
+    {
+      "id": "q50",
+      "order": 50,
+      "kind": "multi",
+      "type": "visual",
+      "subtopic": "מרחב שורה, מרחב עמודה ודרגה",
+      "principle": "קריאת כל המימדים והבסיסים מהצורה המדורגת הקנונית",
+      "prompt": "בשרטוט מוצגת הצורה המדורגת הקנונית $R$ של מטריצה $A \\in M_{3\\times 4}(\\mathbb{R})$. אילו מהטענות הבאות נכונות בהכרח עבור $A$?",
+      "svg": "<svg viewBox='0 0 300 135' style='direction:ltr'><rect width='300' height='135' rx='10' fill='#f8fafc'/><text x='24' y='74' font-size='16' font-weight='700' fill='#0f172a'>R =</text><path d='M74,22 L64,22 L64,114 L74,114' fill='none' stroke='#0f172a' stroke-width='2'/><path d='M254,22 L264,22 L264,114 L254,114' fill='none' stroke='#0f172a' stroke-width='2'/><rect x='82' y='28' width='26' height='22' rx='4' fill='#dbeafe' stroke='#2563eb'/><rect x='172' y='56' width='26' height='22' rx='4' fill='#dbeafe' stroke='#2563eb'/><g font-size='15' font-family='monospace' text-anchor='middle' fill='#0f172a'><text x='95' y='44' font-weight='700' fill='#1d4ed8'>1</text><text x='140' y='44'>2</text><text x='185' y='44'>0</text><text x='230' y='44'>-1</text><text x='95' y='72'>0</text><text x='140' y='72'>0</text><text x='185' y='72' font-weight='700' fill='#1d4ed8'>1</text><text x='230' y='72'>3</text><text x='95' y='100' fill='#94a3b8'>0</text><text x='140' y='100' fill='#94a3b8'>0</text><text x='185' y='100' fill='#94a3b8'>0</text><text x='230' y='100' fill='#94a3b8'>0</text></g></svg>",
+      "code": "",
+      "options": [
+        "$\\operatorname{rank}(A) = 2$",
+        "$\\dim(\\operatorname{Row}(A)) = 2$ ו-$\\dim(\\operatorname{Col}(A)) = 2$",
+        "$\\dim(\\operatorname{null}(A)) = 2$",
+        "שתי השורות השונות מאפס של $R$ מהוות בסיס ל-$\\operatorname{Row}(A)$",
+        "עמודות 1 ו-3 של $R$ מהוות בהכרח בסיס ל-$\\operatorname{Col}(A)$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "wrongExplanations": {
+        "4": "עמודות 1 ו-3 של המטריצה המקורית $A$ הן בסיס ל-$\\operatorname{Col}(A)$, לא העמודות של $R$."
+      },
+      "explanation": "לפי משפטים 17–19 בהרצאה 6 ומשפט 53 אצל אילן, לשתי שורות לא-אפס ב-$R$ מתאימים $\\operatorname{rank}(A)=\\dim\\operatorname{Row}(A)=\\dim\\operatorname{Col}(A)=2$, $\\dim\\operatorname{null}(A)=4-2=2$, ושורות $R$ הלא-אפסיות הן בסיס ל-$\\operatorname{Row}(A)$."
+    }
+  ]
+}
