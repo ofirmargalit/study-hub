@@ -1,0 +1,2505 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Study Hub" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Study Hub — תרגול מושגי</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Cpath d='M18 22h28v6H18zm0 11h20v6H18zm0 11h24v6H18z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1c2842;
+      --border: #273654;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Heebo", Arial, sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: env(safe-area-inset-top, 10px) 14px env(safe-area-inset-bottom, 16px);
+      gap: 12px;
+    }
+
+    /* Header & Hub Navigation */
+    .hub-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      gap: 6px;
+    }
+    .hub-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.04rem;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .hub-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 11px;
+      height: 36px;
+      padding: 0 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .icon-btn:active { transform: scale(0.97); }
+    .icon-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .icon-btn.edit-active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #0b1120;
+      font-weight: 800;
+    }
+
+    .edit-banner {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .edit-banner-done {
+      background: var(--amber);
+      color: #0b1120;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .scroll-row {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .scroll-row::-webkit-scrollbar { display: none; }
+
+    .course-pill-wrap {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .course-pill-wrap.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .course-pill {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .course-pill-wrap.active .course-pill {
+      color: #93c5fd;
+    }
+    .course-del-btn {
+      background: var(--red-soft);
+      border: none;
+      border-right: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+      padding: 6px 9px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .course-del-btn:active { background: var(--red); color: #fff; }
+
+    .pack-tab {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 9px 12px;
+      min-width: 148px;
+      max-width: 215px;
+      cursor: pointer;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+    .pack-tab.active {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 4px 14px rgba(59, 130, 246, 0.22);
+    }
+    .pack-tab-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pack-tab-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .pack-edit-actions {
+      display: flex;
+      gap: 5px;
+      margin-top: 4px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .pack-edit-btn {
+      flex: 1;
+      border-radius: 8px;
+      padding: 5px 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+    .pack-edit-btn.move {
+      background: var(--accent-soft);
+      border-color: rgba(59, 130, 246, 0.45);
+      color: #bfdbfe;
+    }
+    .pack-edit-btn.del {
+      background: var(--red-soft);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+    .pack-edit-btn:active { transform: scale(0.96); }
+
+    .sync-bar {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px;
+    }
+    .sync-status-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-left: 5px;
+    }
+
+    /* Cards & Controls */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .mode-btn {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 11px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .mode-btn small {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .mode-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #fff;
+    }
+
+    .toggle-row {
+      display: flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .toggle-opt {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .toggle-opt.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #bfdbfe;
+    }
+
+    .big-btn {
+      width: 100%;
+      min-height: 54px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .big-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .big-btn:active:not(:disabled) { transform: scale(0.985); }
+    .big-btn.secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .big-btn.amber {
+      background: var(--amber);
+      color: #0b1120;
+    }
+    .big-btn.green {
+      background: var(--green);
+      color: #052e16;
+    }
+    .big-btn.danger {
+      background: var(--red);
+      color: #fff;
+    }
+
+    /* Gameplay Screen */
+    .game-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .streak-pill {
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.14);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+    .finish-early-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .finish-early-btn:active { color: var(--text); border-color: var(--muted); }
+    .skip-btn {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(148, 163, 184, 0.1);
+      color: #cbd5e1;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .skip-btn:active { transform: scale(0.985); color: var(--text); border-color: var(--muted); }
+    .feedback-card.skipped {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #38bdf8);
+      transition: width 0.25s ease;
+    }
+
+    .question-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .question-prompt {
+      font-size: 1.06rem;
+      line-height: 1.6;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .svg-wrap {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: flex;
+      justify-content: center;
+    }
+    .svg-wrap svg {
+      width: 100%;
+      max-height: 215px;
+      height: auto;
+      direction: ltr !important;
+      display: block;
+    }
+    .code-box {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      margin: 0;
+      color: #e2e8f0;
+    }
+
+    .action-hint {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #93c5fd;
+      padding: 2px 4px;
+    }
+
+    .answers-area {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .answers-area.svg-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      align-items: start;
+    }
+    .opt-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .why-wrong-btn {
+      align-self: flex-start;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .why-wrong-btn:active { transform: scale(0.97); }
+    .why-wrong-btn.open {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #fecaca;
+    }
+    .why-wrong-box {
+      background: rgba(15, 23, 42, 0.78);
+      border-right: 3px solid var(--red);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+      word-break: break-word;
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.12s, background 0.12s, transform 0.08s;
+    }
+    .opt-btn:active:not(:disabled) { transform: scale(0.985); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.svg-opt {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 8px;
+      gap: 6px;
+    }
+    .opt-btn.svg-opt .opt-svg-inner {
+      direction: ltr;
+      background: #0f172a;
+      border-radius: 9px;
+      padding: 4px;
+    }
+    .opt-btn.svg-opt svg { width: 100%; height: auto; direction: ltr !important; display: block; }
+
+    .opt-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .opt-btn.correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: #dcfce7;
+    }
+    .opt-btn.wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: #fee2e2;
+    }
+    .opt-btn.missed {
+      border-color: var(--amber);
+      border-style: dashed;
+      background: var(--amber-soft);
+      color: #fef3c7;
+    }
+
+    .missed-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--amber);
+      color: #0b1120;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .order-badge {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .opt-btn.selected .order-badge {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .opt-btn.correct .order-badge {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
+    .opt-btn.wrong .order-badge {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .check-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .reset-btn {
+      min-height: 54px;
+      padding: 0 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .feedback-card {
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feedback-card.ok {
+      background: var(--green-soft);
+      border: 1px solid var(--green);
+    }
+    .feedback-card.bad {
+      background: var(--red-soft);
+      border: 1px solid var(--red);
+    }
+    .feedback-title { font-weight: 800; font-size: 0.94rem; }
+    .order-correct-list {
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Summary Screen */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.35rem; font-weight: 800; }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .weak-item {
+      background: var(--surface-2);
+      border-right: 3px solid var(--amber);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .weak-item strong { font-size: 0.88rem; }
+    .weak-item span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    textarea, input[type="text"] {
+      width: 100%;
+      background: #090e1a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      direction: ltr;
+      text-align: left;
+    }
+    input[type="text"].rtl-input {
+      direction: rtl;
+      text-align: right;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .warn-box {
+      background: var(--red-soft);
+      border: 1px solid var(--red);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #fee2e2;
+    }
+    .warn-list {
+      margin: 8px 0 0;
+      padding-right: 18px;
+      font-size: 0.82rem;
+      color: #fecaca;
+    }
+    .danger-btn {
+      background: var(--red-soft);
+      border: 1px solid var(--red);
+      color: #fecaca;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Math LTR Isolation */
+    .katex, .math-ltr {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      display: inline-block;
+    }
+    .katex-display {
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      overflow-x: auto;
+      margin: 0.5em 0 !important;
+    }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      border: 1px solid var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 100;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      max-width: 90vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="app"></div>
+  <div id="modal-root"></div>
+  <div id="toast-root"></div>
+
+  <script>
+  (function () {
+    const STORAGE_KEYS = {
+      ghPacks: 'studyHub_ghPacks_v1',
+      localPacks: 'studyHub_localPacks_v1',
+      stats: 'studyHub_stats_v1',
+      config: 'studyHub_config_v1',
+      activePackId: 'studyHub_activePackId_v1',
+      token: 'studyHub_ghToken_v1'
+    };
+
+    const DEMO_PACK = {
+      schemaVersion: 1,
+      id: 'demo-preview-pack',
+      course: 'דוגמה להכרת הממשק',
+      title: 'טעימה: 4 סוגי שאלות',
+      createdAt: '2026-12-21',
+      questions: [
+        {
+          id: 'd1',
+          order: 1,
+          kind: 'single',
+          type: 'true_false',
+          subtopic: 'משפט רול',
+          principle: 'דרישת רציפות בקטע הסגור',
+          prompt: 'אם $f$ גזירה ב-$(a,b)$ ומתקיים $f(a)=f(b)$, אז בהכרח קיימת נקודה $c \\in (a,b)$ שבה $f\'(c)=0$.',
+          options: ['אמת', 'שקר'],
+          correct: 1,
+          wrongExplanations: {
+            '0': 'לא נכון — ללא רציפות בקצוות $[a,b]$ ניתן לקחת פונקציה גזירה ב-$(a,b)$ עם קפיצה בקצה, כך ש-$f(a)=f(b)$ אבל $f\'(c) \\neq 0$ בכל $(a,b)$.'
+          },
+          explanation: 'שקר — משפט רול מחייב גם רציפות בקטע הסגור $[a,b]$; ללא רציפות בקצוות ניתן ליצור קפיצה שתבטל נקודת קיצון פנימית.'
+        },
+        {
+          id: 'd2',
+          order: 2,
+          kind: 'multi',
+          type: 'multi_select',
+          subtopic: 'רציפות וגזירות',
+          principle: 'קשרים בין גזירות, רציפות וגבולות',
+          prompt: 'אילו מהטענות הבאות נכונות תמיד עבור פונקציה $f: \\mathbb{R} \\to \\mathbb{R}$?',
+          options: [
+            'אם $f$ גזירה ב-$x_0$ אז $f$ רציפה ב-$x_0$',
+            'אם $f$ רציפה ב-$x_0$ אז $f$ גזירה ב-$x_0$',
+            'אם $f$ רציפה על $[a,b]$ אז היא מקבלת שם מקסימום',
+            'אם $f\'(x_0)=0$ אז $x_0$ היא בהכרח נקודת קיצון מקומית'
+          ],
+          correct: [0, 2],
+          wrongExplanations: {
+            '1': 'הדוגמה הנגדית הקלאסית היא $f(x)=|x|$: היא רציפה ב-$x_0=0$ אך אינה גזירה שם בגלל נקודת שפיץ.',
+            '3': 'הדוגמה הנגדית הקלאסית היא $f(x)=x^3$: מתקיים $f\'(0)=0$, אך $x_0=0$ היא נקודת פיתול ולא נקודת קיצון.'
+          },
+          explanation: 'גזירות גוררת רציפות, ועל פי ויירשטראס פונקציה רציפה על קטע סגור מקבלת מקסימום; לעומת זאת $|x|$ ו-$x^3$ מפריכות את שאר הטענות.'
+        },
+        {
+          id: 'd3',
+          order: 3,
+          kind: 'order',
+          type: 'ordering',
+          subtopic: 'סיבוכיות וקצבי גדילה',
+          principle: 'סדר גדילה אסימפטוטי',
+          prompt: 'סדר את הביטויים הבאים עבור $n \\to \\infty$:',
+          orderPrompt: 'לחץ לפי הסדר מהגדילה האיטית ביותר למהירה ביותר',
+          items: ['$O(\\log n)$', '$O(n)$', '$O(n \\log n)$', '$O(n^2)$'],
+          explanation: 'סדר הגדילה האסימפטוטי הסטנדרטי הוא לוגריתמי, ליניארי, ליניארי-לוגריתמי ולבסוף ריבועי.'
+        },
+        {
+          id: 'd4',
+          order: 4,
+          kind: 'single',
+          type: 'visual',
+          subtopic: 'קריאת גרפים',
+          principle: 'אי-גזירות בנקודת שפיץ',
+          prompt: 'באיזו נקודה על הגרף של $f(x)$ הפונקציה רציפה אך אינה גזירה?',
+          svg: '<svg viewBox="0 0 320 170" style="direction:ltr"><line x1="25" y1="135" x2="295" y2="135" stroke="#475569" stroke-width="1.5"/><line x1="160" y1="18" x2="160" y2="155" stroke="#475569" stroke-width="1.5"/><polyline points="45,45 160,120 275,45" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-linejoin="miter"/><circle cx="160" cy="120" r="5" fill="#f59e0b"/><text x="168" y="132" fill="#f59e0b" font-size="13" font-weight="bold">x = 0</text><circle cx="102" cy="82" r="4" fill="#94a3b8"/><text x="72" y="76" fill="#cbd5e1" font-size="12">x = -2</text><circle cx="218" cy="82" r="4" fill="#94a3b8"/><text x="224" y="76" fill="#cbd5e1" font-size="12">x = 2</text></svg>',
+          options: ['$x = -2$', '$x = 0$', '$x = 2$', 'הפונקציה גזירה בכל נקודה'],
+          correct: 1,
+          wrongExplanations: {
+            '0': 'ב-$x=-2$ הגרף הוא קו ישר עם שיפוע קבוע ללא שבירה, ולכן $f$ גזירה שם.',
+            '2': 'ב-$x=2$ הגרף הוא קו ישר עם שיפוע קבוע ללא שבירה, ולכן $f$ גזירה שם.',
+            '3': 'ב-$x=0$ יש נקודת שפיץ עם נגזרות חד-צדדיות שונות, ולכן הפונקציה אינה גזירה שם.'
+          },
+          explanation: 'ב-$x=0$ קיימת נקודת שפיץ שבה הנגזרת משמאל שלילית והנגזרת מימין חיובית, ולכן אין נגזרת למרות הרציפות.'
+        }
+      ]
+    };
+
+    const state = {
+      ghPacks: loadJSON(STORAGE_KEYS.ghPacks, []),
+      localPacks: loadJSON(STORAGE_KEYS.localPacks, []),
+      stats: loadJSON(STORAGE_KEYS.stats, {}),
+      config: loadJSON(STORAGE_KEYS.config, detectGitHubRepo()),
+      token: localStorage.getItem(STORAGE_KEYS.token) || '',
+      isPushing: false,
+      editMode: false,
+      selectedCourse: 'הכל',
+      activePackId: localStorage.getItem(STORAGE_KEYS.activePackId) || '',
+      syncStatus: '',
+      isSyncing: false,
+
+      // Pre-game setup
+      mode: '10', // '10' | '3strikes' | 'all'
+      orderMode: 'shuffled', // 'shuffled' | 'material'
+      selectedSubtopics: new Set(['הכל']),
+
+      // Active session
+      view: 'setup', // 'setup' | 'game' | 'summary'
+      queue: [],
+      idx: 0,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      strikesLeft: 3,
+      answered: [], // { q, isCorrect }
+      currentChecked: false,
+      currentSkipped: false,
+      currentChoice: null,
+      multiSelected: new Set(),
+      expandedWrong: new Set(),
+      orderShuffled: [], // array of { origIdx, text }
+      orderPicked: [] // array of indices into orderShuffled
+    };
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    function detectGitHubRepo() {
+      const host = location.hostname || '';
+      const pathParts = (location.pathname || '').split('/').filter(Boolean);
+      if (host.endsWith('.github.io')) {
+        const owner = host.replace('.github.io', '');
+        const repo = pathParts.length > 0 ? pathParts[0] : host;
+        return { owner, repo, branch: 'main' };
+      }
+      return { owner: '', repo: '', branch: 'main' };
+    }
+
+    function getAllPacks() {
+      const map = new Map();
+      state.ghPacks.forEach(p => map.set(p.id, { ...p, _source: 'github' }));
+      state.localPacks.forEach(p => {
+        const existing = map.get(p.id);
+        map.set(p.id, {
+          ...p,
+          _source: existing ? 'synced' : 'local',
+          _ghFileName: p._ghFileName || (existing && existing._ghFileName) || ''
+        });
+      });
+      return Array.from(map.values());
+    }
+
+    function getActivePack() {
+      const packs = getAllPacks();
+      if (!packs.length) return null;
+      let found = packs.find(p => p.id === state.activePackId);
+      if (!found) {
+        found = packs[0];
+        state.activePackId = found.id;
+        localStorage.setItem(STORAGE_KEYS.activePackId, found.id);
+      }
+      return found;
+    }
+
+    function stripInternalFields(pack) {
+      const copy = { ...pack };
+      delete copy._source;
+      delete copy._ghFileName;
+      return copy;
+    }
+
+    function sanitizeSvg(svgStr) {
+      if (!svgStr || typeof svgStr !== 'string') return '';
+      return svgStr
+        .replace(/<script[\s\S]*?<\/script>/gi, '')
+        .replace(/\son\w+="[^"]*"/gi, '')
+        .replace(/\son\w+='[^']*'/gi, '');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fallbackMathText(raw) {
+      return escapeHtml(raw)
+        .replace(/\$\$([\s\S]+?)\$\$/g, '<span class="math-ltr">$1</span>')
+        .replace(/\$([^$]+?)\$/g, '<span class="math-ltr">$1</span>')
+        .replace(/\\in\b/g, '∈').replace(/\\notin\b/g, '∉')
+        .replace(/\\neq\b/g, '≠').replace(/\\le\b/g, '≤').replace(/\\ge\b/g, '≥')
+        .replace(/\\to\b/g, '→').replace(/\\infty\b/g, '∞').replace(/\\pi\b/g, 'π')
+        .replace(/\\mathbb\{R\}/g, 'ℝ').replace(/\\mathbb\{N\}/g, 'ℕ')
+        .replace(/\\log\b/g, 'log').replace(/\\sin\b/g, 'sin').replace(/\\cos\b/g, 'cos');
+    }
+
+    function renderMathIn(rootEl) {
+      if (!rootEl) return;
+      if (typeof window.renderMathInElement === 'function') {
+        try {
+          window.renderMathInElement(rootEl, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+          return;
+        } catch {}
+      }
+      rootEl.querySelectorAll('[data-math="1"]').forEach(el => {
+        el.innerHTML = fallbackMathText(el.dataset.raw || el.textContent);
+      });
+    }
+
+    function mathSpan(text) {
+      return `<span data-math="1" data-raw="${escapeHtml(text)}">${escapeHtml(text)}</span>`;
+    }
+
+    function showToast(msg) {
+      const root = document.getElementById('toast-root');
+      root.innerHTML = `<div class="toast">${escapeHtml(msg)}</div>`;
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { root.innerHTML = ''; }, 2800);
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function validatePack(obj) {
+      if (!obj || typeof obj !== 'object') throw new Error('הקובץ אינו אובייקט JSON תקין.');
+      if (!obj.title || !Array.isArray(obj.questions) || !obj.questions.length) {
+        throw new Error('חסרים שדות חובה: title או מערך questions לא ריק.');
+      }
+      const normalized = {
+        schemaVersion: obj.schemaVersion || 1,
+        id: String(obj.id || ('pack-' + Date.now())),
+        course: String(obj.course || 'כללי').trim() || 'כללי',
+        title: String(obj.title),
+        createdAt: String(obj.createdAt || new Date().toISOString().slice(0, 10)),
+        questions: obj.questions.map((q, i) => ({
+          id: String(q.id || ('q' + (i + 1))),
+          order: typeof q.order === 'number' ? q.order : (i + 1),
+          kind: q.kind || (Array.isArray(q.items) ? 'order' : (Array.isArray(q.correct) ? 'multi' : 'single')),
+          type: q.type || 'single',
+          subtopic: String(q.subtopic || 'כללי'),
+          principle: String(q.principle || 'עיקרון מהחומר'),
+          prompt: String(q.prompt || ''),
+          svg: q.svg ? String(q.svg) : '',
+          code: q.code ? String(q.code) : '',
+          options: Array.isArray(q.options) ? q.options.map(String) : [],
+          optionSvgs: Array.isArray(q.optionSvgs) ? q.optionSvgs.map(String) : null,
+          items: Array.isArray(q.items) ? q.items.map(String) : [],
+          orderPrompt: q.orderPrompt ? String(q.orderPrompt) : 'לחץ על הפריטים לפי הסדר הנכון',
+          correct: q.correct,
+          wrongExplanations: (() => {
+            const we = {};
+            if (q.wrongExplanations && typeof q.wrongExplanations === 'object' && !Array.isArray(q.wrongExplanations)) {
+              Object.keys(q.wrongExplanations).forEach(k => {
+                if (q.wrongExplanations[k] != null && String(q.wrongExplanations[k]).trim()) {
+                  we[String(k)] = String(q.wrongExplanations[k]);
+                }
+              });
+            } else if (Array.isArray(q.optionExplanations)) {
+              q.optionExplanations.forEach((txt, idx) => {
+                if (txt != null && String(txt).trim()) we[String(idx)] = String(txt);
+              });
+            }
+            return we;
+          })(),
+          explanation: String(q.explanation || '')
+        }))
+      };
+      return normalized;
+    }
+
+    async function syncFromGitHub(silent = false) {
+      const { owner, repo } = state.config || {};
+      if (!owner || !repo) {
+        if (!silent) showToast('הגדר קודם שם משתמש ושם ריפוזיטורי בהגדרות (⚙).');
+        return;
+      }
+      state.isSyncing = true;
+      state.syncStatus = 'מסנכרן מ-GitHub...';
+      render();
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/packs`;
+        const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github.v3+json' } });
+        if (res.status === 404) {
+          state.ghPacks = [];
+          saveJSON(STORAGE_KEYS.ghPacks, []);
+          state.syncStatus = 'תיקיית packs עדיין ריקה';
+          state.isSyncing = false;
+          render();
+          if (!silent) showToast('עדיין אין קבצי JSON בתיקיית packs.');
+          return;
+        }
+        if (!res.ok) throw new Error('שגיאת GitHub (' + res.status + ')');
+        const files = await res.json();
+        const jsonFiles = (Array.isArray(files) ? files : []).filter(f =>
+          f.type === 'file' && f.name.toLowerCase().endsWith('.json') && f.name.toLowerCase() !== 'manifest.json'
+        );
+
+        const loaded = [];
+        for (const file of jsonFiles) {
+          try {
+            const url = location.hostname.endsWith('.github.io')
+              ? `./packs/${encodeURIComponent(file.name)}?v=${encodeURIComponent(file.sha || Date.now())}`
+              : file.download_url;
+            const pRes = await fetch(url);
+            if (!pRes.ok) continue;
+            const rawPack = await pRes.json();
+            const validated = validatePack(rawPack);
+            validated._ghFileName = file.name;
+            loaded.push(validated);
+          } catch {}
+        }
+
+        state.ghPacks = loaded;
+        saveJSON(STORAGE_KEYS.ghPacks, loaded);
+        state.syncStatus = loaded.length ? `מסונכרן (${loaded.length} חבילות מ-GitHub)` : 'תיקיית packs ריקה';
+        if (!silent) showToast(`סונכרנו ${loaded.length} משחקים מ-GitHub`);
+      } catch (err) {
+        state.syncStatus = 'עובד מהזיכרון המקומי';
+        if (!silent) showToast('לא ניתן היה למשוך כרגע מ-GitHub — מוצג המטמון המקומי.');
+      } finally {
+        state.isSyncing = false;
+        render();
+      }
+    }
+
+    function toBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary);
+    }
+
+    function safeSlug(str) {
+      const cleaned = String(str || 'pack').toLowerCase().replace(/[^a-z0-9-_]+/g, '-').replace(/^-+|-+$/g, '');
+      return cleaned || ('pack-' + Date.now());
+    }
+
+    function getPackGitHubFileName(pack) {
+      return pack._ghFileName || (safeSlug(pack.id) + '.json');
+    }
+
+    async function pushPackToGitHub(pack, commitMessage) {
+      const { owner, repo } = state.config || {};
+      const token = (state.token || '').trim();
+      if (!owner || !repo || !token) {
+        return { pushed: false, reason: 'no_token' };
+      }
+
+      const fileName = getPackGitHubFileName(pack);
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/packs/${encodeURIComponent(fileName)}`;
+      const headers = {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      };
+
+      let existingSha = null;
+      try {
+        const checkRes = await fetch(apiUrl, { headers });
+        if (checkRes.ok) {
+          const info = await checkRes.json();
+          existingSha = info.sha || null;
+        }
+      } catch {}
+
+      const cleanPack = stripInternalFields(pack);
+      const body = {
+        message: commitMessage || `Add/update pack: ${cleanPack.title}`,
+        content: toBase64Utf8(JSON.stringify(cleanPack, null, 2))
+      };
+      if (existingSha) body.sha = existingSha;
+
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify(body)
+      });
+
+      if (!putRes.ok) {
+        let detail = String(putRes.status);
+        try {
+          const errJson = await putRes.json();
+          if (errJson && errJson.message) detail = errJson.message;
+        } catch {}
+        throw new Error(detail);
+      }
+
+      const stored = { ...cleanPack, _ghFileName: fileName };
+      const gIdx = state.ghPacks.findIndex(p => p.id === pack.id);
+      if (gIdx >= 0) state.ghPacks[gIdx] = stored;
+      else state.ghPacks.push(stored);
+      saveJSON(STORAGE_KEYS.ghPacks, state.ghPacks);
+      return { pushed: true, fileName };
+    }
+
+    async function deletePackFromGitHub(pack) {
+      const { owner, repo } = state.config || {};
+      const token = (state.token || '').trim();
+      if (!owner || !repo || !token) {
+        return { deleted: false, reason: 'no_token' };
+      }
+
+      const fileName = getPackGitHubFileName(pack);
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/packs/${encodeURIComponent(fileName)}`;
+      const headers = {
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      };
+
+      const checkRes = await fetch(apiUrl, { headers });
+      if (checkRes.status === 404) {
+        return { deleted: true, notFound: true };
+      }
+      if (!checkRes.ok) {
+        throw new Error('שגיאה באיתור הקובץ ב-GitHub (' + checkRes.status + ')');
+      }
+      const info = await checkRes.json();
+      if (!info.sha) throw new Error('לא נמצא SHA למחיקה.');
+
+      const delRes = await fetch(apiUrl, {
+        method: 'DELETE',
+        headers,
+        body: JSON.stringify({
+          message: `Delete pack: ${pack.title}`,
+          sha: info.sha
+        })
+      });
+
+      if (!delRes.ok) {
+        let detail = String(delRes.status);
+        try {
+          const errJson = await delRes.json();
+          if (errJson && errJson.message) detail = errJson.message;
+        } catch {}
+        throw new Error(detail);
+      }
+      return { deleted: true };
+    }
+
+    function removePackLocally(packId) {
+      state.localPacks = state.localPacks.filter(p => p.id !== packId);
+      state.ghPacks = state.ghPacks.filter(p => p.id !== packId);
+      saveJSON(STORAGE_KEYS.localPacks, state.localPacks);
+      saveJSON(STORAGE_KEYS.ghPacks, state.ghPacks);
+      if (state.activePackId === packId) {
+        const remaining = getAllPacks();
+        state.activePackId = remaining.length ? remaining[0].id : '';
+        localStorage.setItem(STORAGE_KEYS.activePackId, state.activePackId);
+        state.selectedSubtopics = new Set(['הכל']);
+      }
+    }
+
+    async function handleDeletePack(pack) {
+      removePackLocally(pack.id);
+      render();
+
+      const hasGhAuth = !!(state.token && state.config && state.config.owner && state.config.repo);
+      if (!hasGhAuth) {
+        showToast(`"${pack.title}" נמחק מקומית (למחיקה מ-GitHub הגדר Token ב-⚙).`);
+        return;
+      }
+
+      state.isPushing = true;
+      state.syncStatus = `מוחק את "${pack.title}" מ-GitHub...`;
+      render();
+      try {
+        await deletePackFromGitHub(pack);
+        state.syncStatus = `נמחק מ-GitHub (${pack.title})`;
+        showToast(`"${pack.title}" נמחק בהצלחה מכל המכשירים.`);
+      } catch (err) {
+        state.syncStatus = 'נמחק מקומית (שגיאה במחיקה מ-GitHub)';
+        showToast('נמחק מקומית, אך המחיקה מ-GitHub נכשלה: ' + err.message);
+      } finally {
+        state.isPushing = false;
+        render();
+      }
+    }
+
+    async function handleMovePack(pack, newCourseRaw) {
+      const newCourse = String(newCourseRaw || '').trim();
+      if (!newCourse) {
+        showToast('הזן שם תיקייה תקין.');
+        return;
+      }
+      if (newCourse === pack.course) {
+        showToast('המשחקון כבר נמצא בתיקייה זו.');
+        return;
+      }
+
+      const updatedPack = { ...pack, course: newCourse };
+      const cleanUpdated = stripInternalFields(updatedPack);
+
+      const lIdx = state.localPacks.findIndex(p => p.id === pack.id);
+      if (lIdx >= 0) {
+        state.localPacks[lIdx] = { ...cleanUpdated, _ghFileName: pack._ghFileName || '' };
+        saveJSON(STORAGE_KEYS.localPacks, state.localPacks);
+      }
+      const gIdx = state.ghPacks.findIndex(p => p.id === pack.id);
+      if (gIdx >= 0) {
+        state.ghPacks[gIdx] = { ...cleanUpdated, _ghFileName: pack._ghFileName || '' };
+        saveJSON(STORAGE_KEYS.ghPacks, state.ghPacks);
+      }
+      if (lIdx < 0 && gIdx < 0) {
+        state.localPacks.push(cleanUpdated);
+        saveJSON(STORAGE_KEYS.localPacks, state.localPacks);
+      }
+
+      if (state.selectedCourse !== 'הכל') {
+        state.selectedCourse = newCourse;
+      }
+      state.activePackId = pack.id;
+      localStorage.setItem(STORAGE_KEYS.activePackId, pack.id);
+      render();
+
+      const hasGhAuth = !!(state.token && state.config && state.config.owner && state.config.repo);
+      if (!hasGhAuth) {
+        showToast(`הועבר לתיקייה "${newCourse}" מקומית (לסנכרון הגדר Token ב-⚙).`);
+        return;
+      }
+
+      state.isPushing = true;
+      state.syncStatus = `מעביר את "${pack.title}" ל-"${newCourse}"...`;
+      render();
+      try {
+        await pushPackToGitHub(updatedPack, `Move pack "${pack.title}" to "${newCourse}"`);
+        state.syncStatus = `הועבר וסונכרן ל-"${newCourse}"`;
+        showToast(`"${pack.title}" הועבר ל-"${newCourse}" וסונכרן!`);
+      } catch (err) {
+        state.syncStatus = 'הועבר מקומית (שגיאת סנכרון)';
+        showToast('הועבר מקומית, אך הסנכרון ל-GitHub נכשל: ' + err.message);
+      } finally {
+        state.isPushing = false;
+        render();
+      }
+    }
+
+    async function handleDeleteCourse(courseName) {
+      const packsToDelete = getAllPacks().filter(p => p.course === courseName);
+      if (!packsToDelete.length) return;
+
+      packsToDelete.forEach(p => removePackLocally(p.id));
+      if (state.selectedCourse === courseName) {
+        state.selectedCourse = 'הכל';
+      }
+      render();
+
+      const hasGhAuth = !!(state.token && state.config && state.config.owner && state.config.repo);
+      if (!hasGhAuth) {
+        showToast(`התיקייה "${courseName}" ו-${packsToDelete.length} משחקונים נמחקו מקומית.`);
+        return;
+      }
+
+      state.isPushing = true;
+      state.syncStatus = `מוחק תיקייה "${courseName}" מ-GitHub...`;
+      render();
+
+      let failedCount = 0;
+      for (const p of packsToDelete) {
+        try {
+          await deletePackFromGitHub(p);
+        } catch {
+          failedCount++;
+        }
+      }
+
+      state.isPushing = false;
+      if (failedCount === 0) {
+        state.syncStatus = `התיקייה "${courseName}" נמחקה מ-GitHub`;
+        showToast(`התיקייה "${courseName}" וכל המשחקונים שבה נמחקו בהצלחה.`);
+      } else {
+        state.syncStatus = `נמחק מקומית (${failedCount} שגיאות ב-GitHub)`;
+        showToast(`התיקייה נמחקה מקומית, אך ${failedCount} קבצים לא נמחקו מ-GitHub.`);
+      }
+      render();
+    }
+
+    async function saveAndMaybeSyncPack(rawText) {
+      let cleaned = String(rawText || '').trim();
+      cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      const pack = validatePack(JSON.parse(cleaned));
+
+      const idx = state.localPacks.findIndex(p => p.id === pack.id);
+      if (idx >= 0) state.localPacks[idx] = pack;
+      else state.localPacks.push(pack);
+      saveJSON(STORAGE_KEYS.localPacks, state.localPacks);
+
+      state.activePackId = pack.id;
+      state.selectedCourse = 'הכל';
+      state.selectedSubtopics = new Set(['הכל']);
+      localStorage.setItem(STORAGE_KEYS.activePackId, pack.id);
+      render();
+
+      if (state.token && state.config && state.config.owner && state.config.repo) {
+        state.isPushing = true;
+        state.syncStatus = 'שומר ומסנכרן לכל המכשירים...';
+        render();
+        try {
+          await pushPackToGitHub(pack);
+          state.syncStatus = `נשמר וסונכרן ל-GitHub (${pack.title})`;
+          showToast(`"${pack.title}" נשמר וסונכרן לכל המכשירים!`);
+        } catch (err) {
+          state.syncStatus = 'נשמר מקומית (שגיאת סנכרון)';
+          showToast('נשמר מקומית, אבל הסנכרון נכשל: ' + err.message);
+        } finally {
+          state.isPushing = false;
+          render();
+        }
+      } else {
+        showToast(`"${pack.title}" נשמר מקומית! (לסנכרון, הגדר Token ב-⚙)`);
+      }
+      return pack;
+    }
+
+    async function quickPasteAndSync() {
+      if (!navigator.clipboard || !navigator.clipboard.readText) {
+        openImportModal();
+        showToast('הדבק את ה-JSON בתיבה ולחץ שמור.');
+        return;
+      }
+      try {
+        const clip = await navigator.clipboard.readText();
+        if (!clip || !clip.trim()) {
+          openImportModal();
+          showToast('הלוח ריק — העתק קודם את ה-JSON מג׳מיני.');
+          return;
+        }
+        await saveAndMaybeSyncPack(clip);
+      } catch (err) {
+        openImportModal();
+        showToast('הדבק כאן את ה-JSON ולחץ שמור.');
+      }
+    }
+
+    function getSubtopics(pack) {
+      const counts = new Map();
+      pack.questions.forEach(q => {
+        counts.set(q.subtopic, (counts.get(q.subtopic) || 0) + 1);
+      });
+      return Array.from(counts.entries());
+    }
+
+    function getFilteredQuestions(pack) {
+      if (state.selectedSubtopics.has('הכל')) return pack.questions.slice();
+      return pack.questions.filter(q => state.selectedSubtopics.has(q.subtopic));
+    }
+
+    function startSession(customQuestions = null) {
+      const pack = getActivePack();
+      if (!pack) return;
+      let pool = customQuestions ? customQuestions.slice() : getFilteredQuestions(pack);
+      if (!pool.length) {
+        showToast('בחר לפחות תת-נושא אחד.');
+        return;
+      }
+
+      if (state.orderMode === 'material') {
+        pool.sort((a, b) => (a.order || 0) - (b.order || 0));
+      } else {
+        pool = shuffle(pool);
+      }
+
+      if (!customQuestions && state.mode === '10') {
+        pool = pool.slice(0, Math.min(10, pool.length));
+      }
+
+      state.editMode = false;
+      state.queue = pool;
+      state.idx = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.strikesLeft = 3;
+      state.answered = [];
+      state.view = 'game';
+      prepareQuestion();
+      render();
+    }
+
+    function prepareQuestion() {
+      const q = state.queue[state.idx];
+      state.currentChecked = false;
+      state.currentSkipped = false;
+      state.currentChoice = null;
+      state.multiSelected = new Set();
+      state.expandedWrong = new Set();
+      state.orderPicked = [];
+      if (q && q.kind === 'order') {
+        const indexed = q.items.map((text, origIdx) => ({ origIdx, text }));
+        let mixed = shuffle(indexed);
+        if (mixed.length > 1 && mixed.every((x, i) => x.origIdx === i)) {
+          mixed = mixed.slice(1).concat(mixed[0]);
+        }
+        state.orderShuffled = mixed;
+      } else {
+        state.orderShuffled = [];
+      }
+    }
+
+    function recordAnswer(q, isCorrect) {
+      state.currentChecked = true;
+      state.answered.push({ q, isCorrect });
+      if (isCorrect) {
+        state.score += 10 + state.streak * 2;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      } else {
+        state.streak = 0;
+        if (state.mode === '3strikes') {
+          state.strikesLeft = Math.max(0, state.strikesLeft - 1);
+        }
+      }
+      render();
+    }
+
+    function skipQuestion() {
+      if (state.currentChecked) return;
+      const q = state.queue[state.idx];
+      state.currentChecked = true;
+      state.currentSkipped = true;
+      state.answered.push({ q, isCorrect: false, skipped: true });
+      state.streak = 0;
+      render();
+    }
+
+    function finishSession() {
+      const pack = getActivePack();
+      if (pack && state.answered.length > 0) {
+        const correctCount = state.answered.filter(a => a.isCorrect).length;
+        const acc = Math.round((correctCount / state.answered.length) * 100);
+        const missedIds = state.answered.filter(a => !a.isCorrect).map(a => a.q.id);
+        const prev = state.stats[pack.id] || { bestAcc: 0, played: 0, missedIds: [] };
+        state.stats[pack.id] = {
+          bestAcc: Math.max(prev.bestAcc || 0, acc),
+          played: (prev.played || 0) + state.answered.length,
+          missedIds: Array.from(new Set(missedIds))
+        };
+        saveJSON(STORAGE_KEYS.stats, state.stats);
+      }
+      state.view = 'summary';
+      render();
+    }
+
+    function nextQuestion() {
+      if (state.mode === '3strikes' && state.strikesLeft <= 0) {
+        finishSession();
+        return;
+      }
+      if (state.idx + 1 >= state.queue.length) {
+        finishSession();
+        return;
+      }
+      state.idx += 1;
+      prepareQuestion();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Rendering (preserves horizontal scroll positions so selections never jump back to start)
+    function render() {
+      const prevCoursesScroll = document.getElementById('courses-scroll-row')?.scrollLeft;
+      const prevPacksScroll = document.getElementById('packs-scroll-row')?.scrollLeft;
+
+      const app = document.getElementById('app');
+      if (state.view === 'game') {
+        app.innerHTML = renderGameView();
+      } else if (state.view === 'summary') {
+        app.innerHTML = renderSummaryView();
+      } else {
+        app.innerHTML = renderHubSetupView();
+      }
+
+      const newCoursesRow = document.getElementById('courses-scroll-row');
+      const newPacksRow = document.getElementById('packs-scroll-row');
+      if (newCoursesRow && typeof prevCoursesScroll === 'number') {
+        newCoursesRow.scrollLeft = prevCoursesScroll;
+      }
+      if (newPacksRow && typeof prevPacksScroll === 'number') {
+        newPacksRow.scrollLeft = prevPacksScroll;
+      }
+
+      bindEvents();
+      renderMathIn(app);
+    }
+
+    function renderHubHeader() {
+      const packs = getAllPacks();
+      const courses = ['הכל', ...Array.from(new Set(packs.map(p => p.course)))];
+      if (!courses.includes(state.selectedCourse)) state.selectedCourse = 'הכל';
+      const visiblePacks = state.selectedCourse === 'הכל'
+        ? packs
+        : packs.filter(p => p.course === state.selectedCourse);
+      const active = getActivePack();
+
+      return `
+        <div class="hub-header">
+          <div class="hub-brand">
+            <div class="hub-logo">⚡</div>
+            <span>Study Hub</span>
+          </div>
+          <div class="header-actions">
+            <button class="icon-btn primary" id="btn-quick-paste">${state.isPushing ? 'שומר...' : '📋 הדבק'}</button>
+            ${packs.length ? `
+              <button class="icon-btn ${state.editMode ? 'edit-active' : ''}" id="btn-toggle-edit" title="מצב עריכה">
+                ${state.editMode ? '✓ סיום' : '✏️'}
+              </button>
+            ` : ''}
+            <button class="icon-btn" id="btn-sync-gh" title="סנכרן מ-GitHub">${state.isSyncing ? '...' : '↻'}</button>
+            <button class="icon-btn" id="btn-open-settings" title="הגדרות">⚙</button>
+          </div>
+        </div>
+        ${state.editMode && packs.length ? `
+          <div class="edit-banner">
+            <span>מצב עריכה פעיל — ניתן למחוק תיקיות או למחוק ולהעביר משחקונים</span>
+            <button class="edit-banner-done" id="btn-banner-done">סיום</button>
+          </div>
+        ` : ''}
+        ${packs.length ? `
+          <div class="scroll-row" id="courses-scroll-row">
+            ${courses.map(c => `
+              <div class="course-pill-wrap ${state.selectedCourse === c ? 'active' : ''}">
+                <button class="course-pill" data-course="${escapeHtml(c)}">
+                  ${escapeHtml(c)}
+                </button>
+                ${state.editMode && c !== 'הכל' ? `
+                  <button class="course-del-btn" data-del-course="${escapeHtml(c)}" title="מחק תיקייה">✕</button>
+                ` : ''}
+              </div>
+            `).join('')}
+          </div>
+          <div class="scroll-row" id="packs-scroll-row">
+            ${visiblePacks.map(p => {
+              const st = state.stats[p.id];
+              const badge = st && st.bestAcc ? `${st.bestAcc}% שיא` : `${p.questions.length} שאלות`;
+              return `
+                <div class="pack-tab ${active && active.id === p.id ? 'active' : ''}" role="button" tabindex="0" data-pack-id="${escapeHtml(p.id)}">
+                  <span class="pack-tab-title">${escapeHtml(p.title)}</span>
+                  <span class="pack-tab-meta">
+                    <span>${escapeHtml(p.course)}</span>
+                    <span>${escapeHtml(badge)}</span>
+                  </span>
+                  ${state.editMode ? `
+                    <div class="pack-edit-actions">
+                      <button class="pack-edit-btn move" data-move-pack="${escapeHtml(p.id)}">📁 העבר</button>
+                      <button class="pack-edit-btn del" data-del-pack="${escapeHtml(p.id)}">🗑️ מחק</button>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        ` : ''}
+        ${state.syncStatus ? `
+          <div class="sync-bar">
+            <span><span class="sync-status-dot"></span>${escapeHtml(state.syncStatus)}</span>
+            ${state.config.owner && state.config.repo ? `<span dir="ltr">${escapeHtml(state.config.owner)}/${escapeHtml(state.config.repo)}</span>` : ''}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderHubSetupView() {
+      const pack = getActivePack();
+      if (!pack) {
+        return `
+          ${renderHubHeader()}
+          <div class="card" style="text-align:center; padding: 26px 18px; margin-top: 12px;">
+            <div style="font-size: 2rem;">📚</div>
+            <div style="font-size: 1.1rem; font-weight: 800;">עדיין אין חבילות שאלות ב-Hub</div>
+            <div style="font-size: 0.88rem; color: var(--muted); line-height: 1.6;">
+              העלה קובץ JSON לתיקיית <span dir="ltr">packs/</span> ב-GitHub (ולחץ ↻), או הדבק JSON ישירות דרך כפתור <strong>📋 הדבק</strong>.
+            </div>
+            <button class="big-btn" id="btn-load-demo">טען חבילת דוגמה לבדיקה</button>
+            <button class="big-btn secondary" id="btn-empty-import">הדבק או העלה קובץ JSON</button>
+          </div>
+        `;
+      }
+
+      const subtopics = getSubtopics(pack);
+      const filtered = getFilteredQuestions(pack);
+      const packStats = state.stats[pack.id];
+      const savedMissed = (packStats && packStats.missedIds && packStats.missedIds.length)
+        ? pack.questions.filter(q => packStats.missedIds.includes(q.id))
+        : [];
+
+      return `
+        ${renderHubHeader()}
+        <div class="card">
+          <div>
+            <div style="font-size:0.78rem; color:#93c5fd; font-weight:700;">${escapeHtml(pack.course)}</div>
+            <div style="font-size:1.18rem; font-weight:800; margin-top:2px;">${escapeHtml(pack.title)}</div>
+          </div>
+
+          <div>
+            <div class="section-label">מצב משחק</div>
+            <div class="mode-grid">
+              <button class="mode-btn ${state.mode === '10' ? 'active' : ''}" data-mode="10">
+                <span>סבב 10</span>
+                <small>תרגול מהיר</small>
+              </button>
+              <button class="mode-btn ${state.mode === '3strikes' ? 'active' : ''}" data-mode="3strikes">
+                <span>3 פסילות</span>
+                <small>מצב הישרדות</small>
+              </button>
+              <button class="mode-btn ${state.mode === 'all' ? 'active' : ''}" data-mode="all">
+                <span>הכל ברצף</span>
+                <small>${filtered.length} שאלות</small>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-label">סדר השאלות</div>
+            <div class="toggle-row">
+              <button class="toggle-opt ${state.orderMode === 'shuffled' ? 'active' : ''}" data-order="shuffled">מעורבב</button>
+              <button class="toggle-opt ${state.orderMode === 'material' ? 'active' : ''}" data-order="material">לפי סדר החומר</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-label">סינון לפי תתי-נושאים (${filtered.length} תואמות)</div>
+            <div class="chips-wrap">
+              <button class="chip ${state.selectedSubtopics.has('הכל') ? 'active' : ''}" data-sub="הכל">הכל (${pack.questions.length})</button>
+              ${subtopics.map(([sub, cnt]) => `
+                <button class="chip ${!state.selectedSubtopics.has('הכל') && state.selectedSubtopics.has(sub) ? 'active' : ''}" data-sub="${escapeHtml(sub)}">
+                  ${escapeHtml(sub)} (${cnt})
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <button class="big-btn" id="btn-start" ${filtered.length ? '' : 'disabled'}>
+            התחל תרגול (${state.mode === '10' ? Math.min(10, filtered.length) : filtered.length} שאלות)
+          </button>
+
+          ${savedMissed.length ? `
+            <button class="big-btn amber" id="btn-replay-saved">
+              תרגל טעויות שמורות (${savedMissed.length})
+            </button>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderGameView() {
+      const q = state.queue[state.idx];
+      const total = state.queue.length;
+      const pct = Math.round(((state.idx + (state.currentChecked ? 1 : 0)) / total) * 100);
+      const progressText = state.mode === '3strikes'
+        ? '❤️'.repeat(state.strikesLeft) + '🖤'.repeat(3 - state.strikesLeft)
+        : `${state.idx + 1} / ${total}`;
+
+      const hasOptionSvgs = q.kind === 'single' && Array.isArray(q.optionSvgs) && q.optionSvgs.length === q.options.length;
+      const lastResult = state.currentChecked ? state.answered[state.answered.length - 1] : null;
+
+      let answersHtml = '';
+      if (q.kind === 'single') {
+        answersHtml = `
+          <div class="answers-area ${hasOptionSvgs ? 'svg-grid' : ''}">
+            ${q.options.map((opt, i) => {
+              let cls = 'opt-btn' + (hasOptionSvgs ? ' svg-opt' : '');
+              const isWrong = state.currentChecked && i !== q.correct;
+              const wrongExp = isWrong && q.wrongExplanations ? (q.wrongExplanations[String(i)] || '') : '';
+              const isOpen = state.expandedWrong.has(i);
+              if (state.currentChecked) {
+                if (i === q.correct) cls += ' correct';
+                else if (i === state.currentChoice) cls += ' wrong';
+              }
+              return `
+                <div class="opt-item">
+                  <button class="${cls}" data-single-idx="${i}" ${state.currentChecked ? 'disabled' : ''}>
+                    ${hasOptionSvgs ? `<div class="opt-svg-inner">${sanitizeSvg(q.optionSvgs[i])}</div>` : ''}
+                    <span>${mathSpan(opt)}</span>
+                  </button>
+                  ${wrongExp ? `
+                    <button class="why-wrong-btn ${isOpen ? 'open' : ''}" data-why-idx="${i}">
+                      ${isOpen ? 'הסתר הסבר ▲' : 'למה לא נכון? ▼'}
+                    </button>
+                    ${isOpen ? `<div class="why-wrong-box">${mathSpan(wrongExp)}</div>` : ''}
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (q.kind === 'multi') {
+        const correctSet = new Set(Array.isArray(q.correct) ? q.correct : [q.correct]);
+        answersHtml = `
+          <div class="answers-area">
+            <div class="action-hint">בחר את כל האופציות הנכונות</div>
+            ${q.options.map((opt, i) => {
+              const isPicked = state.multiSelected.has(i);
+              const isRight = correctSet.has(i);
+              let cls = 'opt-btn';
+              let extra = '';
+              if (!state.currentChecked) {
+                if (isPicked) cls += ' selected';
+              } else {
+                if (isPicked && isRight) cls += ' correct';
+                else if (isPicked && !isRight) cls += ' wrong';
+                else if (!isPicked && isRight) {
+                  cls += state.currentSkipped ? ' correct' : ' missed';
+                  extra = state.currentSkipped ? '<span class="missed-tag">תשובה נכונה</span>' : '<span class="missed-tag">היה צריך לסמן</span>';
+                }
+              }
+              const wrongExp = state.currentChecked && !isRight && q.wrongExplanations ? (q.wrongExplanations[String(i)] || '') : '';
+              const isOpen = state.expandedWrong.has(i);
+              return `
+                <div class="opt-item">
+                  <button class="${cls}" data-multi-idx="${i}" ${state.currentChecked ? 'disabled' : ''}>
+                    <span>${mathSpan(opt)}</span>
+                    ${extra}
+                  </button>
+                  ${wrongExp ? `
+                    <button class="why-wrong-btn ${isOpen ? 'open' : ''}" data-why-idx="${i}">
+                      ${isOpen ? 'הסתר הסבר ▲' : 'למה לא נכון? ▼'}
+                    </button>
+                    ${isOpen ? `<div class="why-wrong-box">${mathSpan(wrongExp)}</div>` : ''}
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+            ${!state.currentChecked ? `
+              <button class="big-btn" id="btn-check-multi" ${state.multiSelected.size ? '' : 'disabled'}>בדוק</button>
+            ` : ''}
+          </div>
+        `;
+      } else if (q.kind === 'order') {
+        answersHtml = `
+          <div class="answers-area">
+            <div class="action-hint">${escapeHtml(q.orderPrompt || 'לחץ על הפריטים לפי הסדר הנכון')}</div>
+            ${state.orderShuffled.map((item, sIdx) => {
+              const pos = state.orderPicked.indexOf(sIdx);
+              let cls = 'opt-btn';
+              if (!state.currentChecked) {
+                if (pos !== -1) cls += ' selected';
+              } else {
+                if (state.currentSkipped) cls += ' correct';
+                else if (pos === item.origIdx) cls += ' correct';
+                else cls += ' wrong';
+              }
+              return `
+                <button class="${cls}" data-order-idx="${sIdx}" ${state.currentChecked ? 'disabled' : ''}>
+                  <span>${mathSpan(item.text)}</span>
+                  <span class="order-badge">${pos !== -1 ? (pos + 1) : ''}</span>
+                </button>
+              `;
+            }).join('')}
+            ${!state.currentChecked ? `
+              <div class="check-row">
+                <button class="reset-btn" id="btn-reset-order" ${state.orderPicked.length ? '' : 'disabled'}>איפוס</button>
+                <button class="big-btn" id="btn-check-order" ${state.orderPicked.length === state.orderShuffled.length ? '' : 'disabled'}>בדוק</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      let feedbackHtml = '';
+      if (state.currentChecked && lastResult) {
+        const isSkipped = !!state.currentSkipped;
+        const showOrderSolution = q.kind === 'order' && (!lastResult.isCorrect || isSkipped);
+        const fbClass = isSkipped ? 'skipped' : (lastResult.isCorrect ? 'ok' : 'bad');
+        const fbTitle = isSkipped ? 'דילגת — הנה התשובה הנכונה:' : (lastResult.isCorrect ? 'נכון!' : 'לא מדויק');
+        feedbackHtml = `
+          <div class="feedback-card ${fbClass}">
+            <div class="feedback-title">${fbTitle}</div>
+            <div>${mathSpan(q.explanation)}</div>
+            ${showOrderSolution ? `
+              <div class="order-correct-list">
+                <strong>הסדר הנכון:</strong>
+                ${q.items.map((txt, idx) => `<div>${idx + 1}. ${mathSpan(txt)}</div>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+          <button class="big-btn ${lastResult.isCorrect ? 'green' : ''}" id="btn-next">
+            ${(state.mode === '3strikes' && state.strikesLeft <= 0) || state.idx + 1 >= total ? 'לסיכום' : 'הבא'}
+          </button>
+        `;
+      }
+
+      return `
+        <div class="game-screen">
+          <div>
+            <div class="hud">
+              <div class="hud-group">
+                <span>${progressText}</span>
+                <span>ניקוד: ${state.score}</span>
+                ${state.streak > 0 ? `<span class="streak-pill">🔥 ${state.streak}</span>` : ''}
+              </div>
+              <button class="finish-early-btn" id="btn-finish-early">סיים וראה סיכום</button>
+            </div>
+            <div class="progress-track" style="margin-top:8px;">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+
+          <div class="question-box">
+            <div class="question-prompt">${mathSpan(q.prompt)}</div>
+            ${q.svg ? `<div class="svg-wrap">${sanitizeSvg(q.svg)}</div>` : ''}
+            ${q.code ? `<pre class="code-box"><code>${escapeHtml(q.code)}</code></pre>` : ''}
+          </div>
+
+          ${answersHtml}
+          ${!state.currentChecked ? `<button class="skip-btn" id="btn-skip">דלג והצג תשובה נכונה ⏭</button>` : ''}
+          ${feedbackHtml}
+        </div>
+      `;
+    }
+
+    function renderSummaryView() {
+      const total = state.answered.length;
+      const correct = state.answered.filter(a => a.isCorrect).length;
+      const acc = total ? Math.round((correct / total) * 100) : 0;
+      const missed = state.answered.filter(a => !a.isCorrect);
+
+      const weakMap = new Map();
+      missed.forEach(({ q }) => {
+        const key = `${q.subtopic}|||${q.principle}`;
+        weakMap.set(key, (weakMap.get(key) || 0) + 1);
+      });
+      const weakList = Array.from(weakMap.entries()).sort((a, b) => b[1] - a[1]);
+
+      return `
+        <div class="card" style="margin-top: 8px;">
+          <div style="text-align:center;">
+            <div style="font-size:1.8rem;">${missed.length === 0 && total > 0 ? '🏆' : '📊'}</div>
+            <div style="font-size:1.25rem; font-weight:800; margin-top:4px;">
+              ${missed.length === 0 && total > 0 ? 'מושלם — אפס טעויות!' : 'סיכום תרגול'}
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-val">${acc}%</div>
+              <div class="stat-lbl">דיוק (${correct}/${total})</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">${state.score}</div>
+              <div class="stat-lbl">ניקוד</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val">🔥 ${state.bestStreak}</div>
+              <div class="stat-lbl">רצף שיא</div>
+            </div>
+          </div>
+
+          ${weakList.length ? `
+            <div>
+              <div class="section-label">נקודות לחיזוק מהסבב</div>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                ${weakList.map(([key, cnt]) => {
+                  const [sub, prin] = key.split('|||');
+                  return `
+                    <div class="weak-item">
+                      <strong>${escapeHtml(sub)} (${cnt} ${cnt === 1 ? 'טעות' : 'טעויות'})</strong>
+                      <span>${escapeHtml(prin)}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${missed.length ? `
+            <button class="big-btn amber" id="btn-replay-mistakes">שחק שוב על הטעויות שלי (${missed.length})</button>
+          ` : ''}
+          <button class="big-btn" id="btn-new-round">סבב חדש</button>
+          <button class="big-btn secondary" id="btn-back-setup">חזור למסך החלוניות</button>
+        </div>
+      `;
+    }
+
+    // Modals for Edit Mode
+    function openDeletePackModal(pack) {
+      const root = document.getElementById('modal-root');
+      root.innerHTML = `
+        <div class="modal-backdrop" id="modal-bg">
+          <div class="modal-sheet">
+            <div class="modal-header">
+              <span>🗑️ מחיקת משחקון</span>
+              <button class="icon-btn" id="modal-close">✕</button>
+            </div>
+            <div class="warn-box">
+              האם למחוק לצמיתות את המשחקון <strong>"${escapeHtml(pack.title)}"</strong> (מהתיקייה ${escapeHtml(pack.course)})?
+              ${state.token ? '<br/>המשחקון יימחק גם מהריפו ב-GitHub ולא יופיע יותר במכשירים אחרים.' : ''}
+            </div>
+            <button class="big-btn danger" id="btn-confirm-del-pack">כן, מחק משחקון</button>
+            <button class="big-btn secondary" id="btn-cancel-del-pack">ביטול</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-close').onclick = closeModal;
+      document.getElementById('btn-cancel-del-pack').onclick = closeModal;
+      document.getElementById('modal-bg').onclick = (e) => { if (e.target.id === 'modal-bg') closeModal(); };
+      document.getElementById('btn-confirm-del-pack').onclick = async () => {
+        closeModal();
+        await handleDeletePack(pack);
+      };
+    }
+
+    function openMovePackModal(pack) {
+      const existingCourses = Array.from(new Set(getAllPacks().map(p => p.course)));
+      const root = document.getElementById('modal-root');
+      root.innerHTML = `
+        <div class="modal-backdrop" id="modal-bg">
+          <div class="modal-sheet">
+            <div class="modal-header">
+              <span>📁 העברת משחקון לתיקייה</span>
+              <button class="icon-btn" id="modal-close">✕</button>
+            </div>
+            <div style="font-size:0.86rem; color:var(--muted);">
+              משחקון: <strong style="color:var(--text);">${escapeHtml(pack.title)}</strong><br/>
+              תיקייה נוכחית: <strong style="color:#93c5fd;">${escapeHtml(pack.course)}</strong>
+            </div>
+            <div>
+              <div class="section-label">בחר תיקייה קיימת</div>
+              <div class="chips-wrap" id="move-course-chips">
+                ${existingCourses.map(c => `
+                  <button class="chip ${c === pack.course ? 'active' : ''}" data-pick-course="${escapeHtml(c)}">
+                    ${escapeHtml(c)}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div>
+              <div class="section-label">או הקלד שם תיקייה חדשה</div>
+              <input type="text" class="rtl-input" id="move-course-input" value="${escapeHtml(pack.course)}" placeholder="שם התיקייה..." />
+            </div>
+            <button class="big-btn" id="btn-confirm-move-pack">העבר וסנכרן</button>
+            <button class="big-btn secondary" id="btn-cancel-move-pack">ביטול</button>
+          </div>
+        </div>
+      `;
+      const input = document.getElementById('move-course-input');
+      document.getElementById('modal-close').onclick = closeModal;
+      document.getElementById('btn-cancel-move-pack').onclick = closeModal;
+      document.getElementById('modal-bg').onclick = (e) => { if (e.target.id === 'modal-bg') closeModal(); };
+      root.querySelectorAll('[data-pick-course]').forEach(btn => {
+        btn.onclick = () => {
+          input.value = btn.dataset.pickCourse;
+          root.querySelectorAll('[data-pick-course]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        };
+      });
+      document.getElementById('btn-confirm-move-pack').onclick = async () => {
+        const target = input.value.trim();
+        closeModal();
+        await handleMovePack(pack, target);
+      };
+    }
+
+    function openDeleteCourseModal(courseName) {
+      const packsInCourse = getAllPacks().filter(p => p.course === courseName);
+      const count = packsInCourse.length;
+      const root = document.getElementById('modal-root');
+      root.innerHTML = `
+        <div class="modal-backdrop" id="modal-bg">
+          <div class="modal-sheet">
+            <div class="modal-header">
+              <span>⚠️ אזהרה: מחיקת תיקייה</span>
+              <button class="icon-btn" id="modal-close">✕</button>
+            </div>
+            <div class="warn-box">
+              <strong>שים לב:</strong> מחיקת התיקייה <strong>"${escapeHtml(courseName)}"</strong> תמחק לצמיתות גם את כל
+              <strong>${count === 1 ? 'המשחקון האחד' : `${count} המשחקונים`}</strong> שנמצאים בה${state.token ? ' (כולל מחיקה מ-GitHub)' : ''}.
+              <ul class="warn-list">
+                ${packsInCourse.map(p => `<li>${escapeHtml(p.title)}</li>`).join('')}
+              </ul>
+            </div>
+            <div style="font-size:0.82rem; color:var(--muted);">
+              פעולה זו אינה ניתנת לביטול. לחץ על אישור רק אם ברצונך למחוק את התיקייה יחד עם כל המשחקונים שבתוכה.
+            </div>
+            <button class="big-btn danger" id="btn-confirm-del-course">
+              אישור — מחק תיקייה ו-${count === 1 ? 'משחקון 1' : `${count} משחקונים`}
+            </button>
+            <button class="big-btn secondary" id="btn-cancel-del-course">ביטול</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-close').onclick = closeModal;
+      document.getElementById('btn-cancel-del-course').onclick = closeModal;
+      document.getElementById('modal-bg').onclick = (e) => { if (e.target.id === 'modal-bg') closeModal(); };
+      document.getElementById('btn-confirm-del-course').onclick = async () => {
+        closeModal();
+        await handleDeleteCourse(courseName);
+      };
+    }
+
+    function openImportModal() {
+      const root = document.getElementById('modal-root');
+      root.innerHTML = `
+        <div class="modal-backdrop" id="modal-bg">
+          <div class="modal-sheet">
+            <div class="modal-header">
+              <span>הדבק ושמור חבילת משחק</span>
+              <button class="icon-btn" id="modal-close">✕</button>
+            </div>
+            <div style="font-size:0.82rem; color:var(--muted); line-height:1.5;">
+              הדבק כאן JSON שהועתק מהמשחק בג'מיני, או העלה קובץ <span dir="ltr">.json</span>. (לסנכרון בין כל המכשירים, העלה את הקובץ לתיקיית <span dir="ltr">packs/</span> ב-GitHub).
+            </div>
+            <input type="file" id="json-file-input" accept=".json,application/json" style="color:var(--muted); font-size:0.84rem;" />
+            <textarea id="json-paste-input" rows="8" placeholder='{"schemaVersion": 1, "id": "...", "course": "...", "title": "...", "questions": [...]}'></textarea>
+            <button class="big-btn" id="btn-confirm-import">שמור וסנכרן לכל המכשירים</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-close').onclick = closeModal;
+      document.getElementById('modal-bg').onclick = (e) => { if (e.target.id === 'modal-bg') closeModal(); };
+      document.getElementById('json-file-input').onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        document.getElementById('json-paste-input').value = await file.text();
+      };
+      document.getElementById('btn-confirm-import').onclick = async () => {
+        try {
+          const raw = document.getElementById('json-paste-input').value.trim();
+          closeModal();
+          await saveAndMaybeSyncPack(raw);
+        } catch (err) {
+          showToast('שגיאה ב-JSON: ' + err.message);
+        }
+      };
+    }
+
+    function openSettingsModal() {
+      const root = document.getElementById('modal-root');
+      root.innerHTML = `
+        <div class="modal-backdrop" id="modal-bg">
+          <div class="modal-sheet">
+            <div class="modal-header">
+              <span>הגדרות Hub ו-GitHub</span>
+              <button class="icon-btn" id="modal-close">✕</button>
+            </div>
+            <div>
+              <div class="section-label">שם משתמש ב-GitHub (מתמלא אוטומטית ב-GitHub Pages)</div>
+              <input type="text" id="cfg-owner" value="${escapeHtml(state.config.owner || '')}" placeholder="username" />
+            </div>
+            <div>
+              <div class="section-label">שם הריפוזיטורי</div>
+              <input type="text" id="cfg-repo" value="${escapeHtml(state.config.repo || '')}" placeholder="study-hub" />
+            </div>
+            <div>
+              <div class="section-label">מפתח גישה של GitHub (Token) לסנכרון בלחיצה — נשמר רק במכשיר זה</div>
+              <input type="password" id="cfg-token" value="${escapeHtml(state.token || '')}" placeholder="github_pat_..." style="width:100%; background:#090e1a; border:1px solid var(--border); color:var(--text); border-radius:12px; padding:10px 12px; font-family:monospace; font-size:0.82rem; direction:ltr; text-align:left;" />
+            </div>
+            <button class="big-btn" id="btn-save-cfg">שמור וסנכרן מ-GitHub</button>
+            <button class="big-btn secondary" id="btn-open-manual-import">הדבקה ידנית / העלאת קובץ JSON</button>
+
+            ${state.localPacks.length ? `
+              <div>
+                <div class="section-label" style="margin-top:6px;">חבילות שמורות מקומית במכשיר זה</div>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  ${state.localPacks.map(p => `
+                    <div style="display:flex; justify-content:space-between; align-items:center; background:var(--surface-2); padding:8px 10px; border-radius:10px; font-size:0.84rem;">
+                      <span>${escapeHtml(p.title)}</span>
+                      <button class="danger-btn" data-del-local="${escapeHtml(p.id)}">מחק</button>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-close').onclick = closeModal;
+      document.getElementById('modal-bg').onclick = (e) => { if (e.target.id === 'modal-bg') closeModal(); };
+      document.getElementById('btn-save-cfg').onclick = () => {
+        state.config = {
+          owner: document.getElementById('cfg-owner').value.trim(),
+          repo: document.getElementById('cfg-repo').value.trim(),
+          branch: 'main'
+        };
+        state.token = document.getElementById('cfg-token').value.trim();
+        saveJSON(STORAGE_KEYS.config, state.config);
+        if (state.token) localStorage.setItem(STORAGE_KEYS.token, state.token);
+        else localStorage.removeItem(STORAGE_KEYS.token);
+        closeModal();
+        syncFromGitHub(false);
+      };
+      document.getElementById('btn-open-manual-import').onclick = () => {
+        closeModal();
+        openImportModal();
+      };
+      root.querySelectorAll('[data-del-local]').forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.delLocal;
+          state.localPacks = state.localPacks.filter(p => p.id !== id);
+          saveJSON(STORAGE_KEYS.localPacks, state.localPacks);
+          openSettingsModal();
+          render();
+        };
+      });
+    }
+
+    function closeModal() {
+      document.getElementById('modal-root').innerHTML = '';
+    }
+
+    function bindEvents() {
+      const byId = id => document.getElementById(id);
+
+      if (byId('btn-quick-paste')) byId('btn-quick-paste').onclick = quickPasteAndSync;
+      if (byId('btn-empty-import')) byId('btn-empty-import').onclick = openImportModal;
+      if (byId('btn-open-settings')) byId('btn-open-settings').onclick = openSettingsModal;
+      if (byId('btn-sync-gh')) byId('btn-sync-gh').onclick = () => syncFromGitHub(false);
+
+      if (byId('btn-toggle-edit')) {
+        byId('btn-toggle-edit').onclick = () => {
+          state.editMode = !state.editMode;
+          render();
+        };
+      }
+      if (byId('btn-banner-done')) {
+        byId('btn-banner-done').onclick = () => {
+          state.editMode = false;
+          render();
+        };
+      }
+
+      if (byId('btn-load-demo')) {
+        byId('btn-load-demo').onclick = () => {
+          state.localPacks.push(validatePack(DEMO_PACK));
+          saveJSON(STORAGE_KEYS.localPacks, state.localPacks);
+          state.activePackId = DEMO_PACK.id;
+          localStorage.setItem(STORAGE_KEYS.activePackId, DEMO_PACK.id);
+          state.selectedSubtopics = new Set(['הכל']);
+          showToast('נטענה חבילת הדוגמה!');
+          render();
+        };
+      }
+
+      document.querySelectorAll('[data-course]').forEach(btn => {
+        btn.onclick = () => {
+          state.selectedCourse = btn.dataset.course;
+          const visible = state.selectedCourse === 'הכל'
+            ? getAllPacks()
+            : getAllPacks().filter(p => p.course === state.selectedCourse);
+          if (visible.length && !visible.some(p => p.id === state.activePackId)) {
+            state.activePackId = visible[0].id;
+            localStorage.setItem(STORAGE_KEYS.activePackId, state.activePackId);
+            state.selectedSubtopics = new Set(['הכל']);
+          }
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-del-course]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          openDeleteCourseModal(btn.dataset.delCourse);
+        };
+      });
+
+      document.querySelectorAll('[data-pack-id]').forEach(card => {
+        card.onclick = () => {
+          state.activePackId = card.dataset.packId;
+          localStorage.setItem(STORAGE_KEYS.activePackId, state.activePackId);
+          state.selectedSubtopics = new Set(['הכל']);
+          render();
+        };
+      });
+
+      document.querySelectorAll('[data-move-pack]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const pack = getAllPacks().find(p => p.id === btn.dataset.movePack);
+          if (pack) openMovePackModal(pack);
+        };
+      });
+
+      document.querySelectorAll('[data-del-pack]').forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const pack = getAllPacks().find(p => p.id === btn.dataset.delPack);
+          if (pack) openDeletePackModal(pack);
+        };
+      });
+
+      document.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.onclick = () => { state.mode = btn.dataset.mode; render(); };
+      });
+
+      document.querySelectorAll('[data-order]').forEach(btn => {
+        btn.onclick = () => { state.orderMode = btn.dataset.order; render(); };
+      });
+
+      document.querySelectorAll('[data-sub]').forEach(btn => {
+        btn.onclick = () => {
+          const sub = btn.dataset.sub;
+          if (sub === 'הכל') {
+            state.selectedSubtopics = new Set(['הכל']);
+          } else {
+            state.selectedSubtopics.delete('הכל');
+            if (state.selectedSubtopics.has(sub)) state.selectedSubtopics.delete(sub);
+            else state.selectedSubtopics.add(sub);
+            if (state.selectedSubtopics.size === 0) state.selectedSubtopics.add('הכל');
+          }
+          render();
+        };
+      });
+
+      if (byId('btn-start')) byId('btn-start').onclick = () => startSession(null);
+
+      if (byId('btn-replay-saved')) {
+        byId('btn-replay-saved').onclick = () => {
+          const pack = getActivePack();
+          const ids = (state.stats[pack.id] && state.stats[pack.id].missedIds) || [];
+          const qs = pack.questions.filter(q => ids.includes(q.id));
+          if (qs.length) startSession(qs);
+        };
+      }
+
+      // Gameplay handlers
+      document.querySelectorAll('[data-single-idx]').forEach(btn => {
+        btn.onclick = () => {
+          if (state.currentChecked) return;
+          const idx = Number(btn.dataset.singleIdx);
+          state.currentChoice = idx;
+          const q = state.queue[state.idx];
+          recordAnswer(q, idx === q.correct);
+        };
+      });
+
+      document.querySelectorAll('[data-multi-idx]').forEach(btn => {
+        btn.onclick = () => {
+          if (state.currentChecked) return;
+          const idx = Number(btn.dataset.multiIdx);
+          if (state.multiSelected.has(idx)) state.multiSelected.delete(idx);
+          else state.multiSelected.add(idx);
+          render();
+        };
+      });
+
+      if (byId('btn-check-multi')) {
+        byId('btn-check-multi').onclick = () => {
+          const q = state.queue[state.idx];
+          const expected = (Array.isArray(q.correct) ? q.correct : [q.correct]).slice().sort((a,b)=>a-b);
+          const picked = Array.from(state.multiSelected).sort((a,b)=>a-b);
+          const isCorrect = expected.length === picked.length && expected.every((v, i) => v === picked[i]);
+          recordAnswer(q, isCorrect);
+        };
+      }
+
+      document.querySelectorAll('[data-order-idx]').forEach(btn => {
+        btn.onclick = () => {
+          if (state.currentChecked) return;
+          const sIdx = Number(btn.dataset.orderIdx);
+          const existing = state.orderPicked.indexOf(sIdx);
+          if (existing !== -1) state.orderPicked.splice(existing, 1);
+          else state.orderPicked.push(sIdx);
+          render();
+        };
+      });
+
+      if (byId('btn-reset-order')) {
+        byId('btn-reset-order').onclick = () => { state.orderPicked = []; render(); };
+      }
+
+      if (byId('btn-check-order')) {
+        byId('btn-check-order').onclick = () => {
+          const q = state.queue[state.idx];
+          const isCorrect = state.orderPicked.every((sIdx, pos) => state.orderShuffled[sIdx].origIdx === pos);
+          recordAnswer(q, isCorrect);
+        };
+      }
+
+      document.querySelectorAll('[data-why-idx]').forEach(btn => {
+        btn.onclick = () => {
+          const idx = Number(btn.dataset.whyIdx);
+          if (state.expandedWrong.has(idx)) state.expandedWrong.delete(idx);
+          else state.expandedWrong.add(idx);
+          render();
+        };
+      });
+
+      if (byId('btn-skip')) byId('btn-skip').onclick = skipQuestion;
+      if (byId('btn-next')) byId('btn-next').onclick = nextQuestion;
+
+      if (byId('btn-finish-early')) {
+        byId('btn-finish-early').onclick = () => {
+          if (state.answered.length === 0) {
+            state.view = 'setup';
+            render();
+          } else {
+            finishSession();
+          }
+        };
+      }
+
+      if (byId('btn-replay-mistakes')) {
+        byId('btn-replay-mistakes').onclick = () => {
+          const missedQs = state.answered.filter(a => !a.isCorrect).map(a => a.q);
+          if (missedQs.length) startSession(missedQs);
+        };
+      }
+      if (byId('btn-new-round')) byId('btn-new-round').onclick = () => startSession(null);
+      if (byId('btn-back-setup')) byId('btn-back-setup').onclick = () => { state.view = 'setup'; render(); };
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+      if (state.config && state.config.owner && state.config.repo) {
+        syncFromGitHub(true);
+      }
+    });
+    // Re-render math once KaTeX finishes deferred load
+    window.addEventListener('load', () => {
+      renderMathIn(document.getElementById('app'));
+    });
+  })();
+  </script>
+</body>
+</html>
