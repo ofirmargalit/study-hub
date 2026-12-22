@@ -1,0 +1,1336 @@
+{
+  "schemaVersion": 1,
+  "id": "linear-lec7-ilan-transformations",
+  "course": "אלגברה ליניארית",
+  "title": "טרנספורמציות לינאריות (שיעור 7 + אילן)",
+  "createdAt": "2026-12-22",
+  "questions": [
+    {
+      "id": "q1",
+      "order": 1,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "הגדרה ותכונות בסיסיות",
+      "principle": "אפיון גיאומטרי של העתקה לינארית",
+      "prompt": "איזה מבין ארבעת האיורים מתאר תמונה של מקבילית הווקטורים $u, v$ (והראשית) שיכולה להתקבל מהעתקה לינארית $T: \\mathbb{R}^2 \\to \\mathbb{R}^2$?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "מקבילית דרך הראשית",
+        "מקבילית מוזזת מהראשית",
+        "צורה עם שפות עקומות",
+        "צורה מקופלת (כמו ערך מוחלט)"
+      ],
+      "optionSvgs": [
+        "<svg viewBox='0 0 150 110' style='direction:ltr'><rect width='150' height='110' rx='8' fill='#f8fafc'/><line x1='20' y1='85' x2='135' y2='85' stroke='#cbd5e1' stroke-width='1.5'/><line x1='35' y1='10' x2='35' y2='100' stroke='#cbd5e1' stroke-width='1.5'/><polygon points='35,85 95,75 120,30 60,40' fill='#dbeafe' stroke='#3b82f6' stroke-width='2'/><line x1='35' y1='85' x2='120' y2='30' stroke='#1d4ed8' stroke-width='2' stroke-dasharray='4,2'/><circle cx='35' cy='85' r='3.5' fill='#0f172a'/><text x='18' y='98' font-size='10' fill='#475569'>(0,0)</text></svg>",
+        "<svg viewBox='0 0 150 110' style='direction:ltr'><rect width='150' height='110' rx='8' fill='#f8fafc'/><line x1='20' y1='85' x2='135' y2='85' stroke='#cbd5e1' stroke-width='1.5'/><line x1='35' y1='10' x2='35' y2='100' stroke='#cbd5e1' stroke-width='1.5'/><polygon points='60,65 110,60 130,22 80,27' fill='#fee2e2' stroke='#ef4444' stroke-width='2'/><circle cx='35' cy='85' r='3.5' fill='#0f172a'/><circle cx='60' cy='65' r='3' fill='#ef4444'/><text x='18' y='98' font-size='10' fill='#475569'>(0,0)</text></svg>",
+        "<svg viewBox='0 0 150 110' style='direction:ltr'><rect width='150' height='110' rx='8' fill='#f8fafc'/><line x1='20' y1='85' x2='135' y2='85' stroke='#cbd5e1' stroke-width='1.5'/><line x1='35' y1='10' x2='35' y2='100' stroke='#cbd5e1' stroke-width='1.5'/><path d='M 35 85 Q 80 90 115 65 Q 110 25 65 25 Q 35 45 35 85 Z' fill='#fef3c7' stroke='#f59e0b' stroke-width='2'/><circle cx='35' cy='85' r='3.5' fill='#0f172a'/><text x='18' y='98' font-size='10' fill='#475569'>(0,0)</text></svg>",
+        "<svg viewBox='0 0 150 110' style='direction:ltr'><rect width='150' height='110' rx='8' fill='#f8fafc'/><line x1='15' y1='85' x2='135' y2='85' stroke='#cbd5e1' stroke-width='1.5'/><line x1='75' y1='10' x2='75' y2='100' stroke='#cbd5e1' stroke-width='1.5'/><polyline points='25,30 75,85 125,30' fill='none' stroke='#8b5cf6' stroke-width='2.5'/><circle cx='75' cy='85' r='3.5' fill='#0f172a'/><text x='58' y='98' font-size='10' fill='#475569'>(0,0)</text></svg>"
+      ],
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "העתקה לינארית חייבת לקיים $T(0)=0$, ולכן הראשית אינה יכולה לעבור לנקודה אחרת.",
+        "2": "העתקה לינארית מעבירה קרניים לקרניים ומקבילים למקבילים, ולכן אינה יכולה לעקם קווים ישרים.",
+        "3": "שבירה לשני כיוונים מנוגדים סותרת הומוגניות $T(-v)=-T(v)$ ומעוותת ישרים."
+      },
+      "explanation": "העתקה לינארית משמרת את הראשית ($T(0)=0$) ומעבירה מקבילית של $u, v$ למקבילית של $T(u), T(v)$."
+    },
+    {
+      "id": "q2",
+      "order": 2,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "הגדרה ותכונות בסיסיות",
+      "principle": "תנאי הכרחי מול תנאי מספיק ללינאריות",
+      "prompt": "כל פונקציה $T: V \\to W$ בין מרחבים וקטוריים מעל אותו שדה המקיימת $T(0) = 0$ היא בהכרח העתקה לינארית.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 1,
+      "wrongExplanations": {
+        "0": "התנאי $T(0)=0$ הוא הכרחי אך לא מספיק; למשל $T\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = adx^3$ שולחת אפס לאפס אך אינה הומוגנית."
+      },
+      "explanation": "לפי משפט התכונות הבסיסיות, $T(0)=0$ הוא תנאי הכרחי ללינאריות אך אינו מבטיח אדיטיביות והומוגניות."
+    },
+    {
+      "id": "q3",
+      "order": 3,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "הגדרה ותכונות בסיסיות",
+      "principle": "תנאי ההומוגניות",
+      "prompt": "באיור מוצגת פעולה של פונקציה $T: \\mathbb{R}^2 \\to \\mathbb{R}^2$ על וקטור $v$ ועל $2v$. איזה תנאי מהגדרת ההעתקה הלינארית נשבר כאן באופן ישיר?",
+      "svg": "<svg viewBox='0 0 320 150' style='direction:ltr'><rect width='320' height='150' rx='10' fill='#f8fafc'/><defs><marker id='m3a' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#3b82f6'/></marker><marker id='m3b' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#ef4444'/></marker></defs><text x='45' y='24' font-size='12' font-weight='bold' fill='#334155'>V</text><line x1='20' y1='120' x2='70' y2='95' stroke='#3b82f6' stroke-width='3' marker-end='url(#m3a)'/><line x1='20' y1='120' x2='120' y2='70' stroke='#3b82f6' stroke-width='2' stroke-dasharray='4,2' marker-end='url(#m3a)'/><text x='52' y='118' font-size='11' fill='#1d4ed8'>v</text><text x='108' y='65' font-size='11' fill='#1d4ed8'>2v</text><text x='145' y='80' font-size='14' font-weight='bold' fill='#475569'>—T→</text><text x='235' y='24' font-size='12' font-weight='bold' fill='#334155'>W</text><line x1='190' y1='120' x2='218' y2='106' stroke='#3b82f6' stroke-width='3' marker-end='url(#m3a)'/><line x1='190' y1='120' x2='302' y2='64' stroke='#ef4444' stroke-width='2.5' marker-end='url(#m3b)'/><text x='206' y='128' font-size='11' fill='#1d4ed8'>T(v)</text><text x='238' y='60' font-size='11' font-weight='bold' fill='#dc2626'>T(2v) = 4·T(v)</text></svg>",
+      "code": "",
+      "options": [
+        "הומוגניות: $T(\\alpha v) = \\alpha T(v)$",
+        "שמירת אפס: $T(0) = 0$",
+        "אדיטיביות עבור וקטורים שונים בכיוונם",
+        "חד-חד-ערכיות של $T$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "האיור אינו מראה לאן נשלח וקטור האפס, אלא את הפעולה על $v$ ו-$2v$.",
+        "2": "אמנם גם אדיטיביות נכשלת כאן עבור $u=v$, אך הכשל המודגם ישירות בכפל בסקלר $2$ הוא הומוגניות.",
+        "3": "חד-חד-ערכיות אינה חלק מהגדרת העתקה לינארית."
+      },
+      "explanation": "הכפלת הקלט ב-$2$ הכפילה את הפלט ב-$4$, בסתירה לתנאי ההומוגניות $T(2v) = 2T(v)$ מהגדרה 2."
+    },
+    {
+      "id": "q4",
+      "order": 4,
+      "kind": "single",
+      "type": "broken_condition",
+      "subtopic": "הגדרה ותכונות בסיסיות",
+      "principle": "זיהוי ביטויים לא-לינאריים",
+      "prompt": "ההעתקה $T: M_2(\\mathbb{R}) \\to \\mathbb{R}_3[x]$ מוגדרת על ידי $T\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = adx^3 - (a+d)x^2 + 3abcx - 4(a+d)$. מדוע היא אינה לינארית?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "בגלל האיברים $adx^3$ ו-$3abcx$ המפרים הומוגניות ($T(2I) \\neq 2T(I)$)",
+        "משום שהתחום הוא מטריצות והטווח הוא פולינומים",
+        "בגלל הקבוע $-4$ המכפיל את $(a+d)$",
+        "משום ש-$T(0) \\neq 0$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "העתקה לינארית יכולה לפעול בין מרחבים שונים לחלוטין כל עוד הם מעל אותו שדה.",
+        "2": "כפל בסקלר קבוע $-4(a+d)$ הוא לינארי לחלוטין.",
+        "3": "הצבת מטריצת האפס אכן נותנת את פולינום האפס, כך ש-$T(0)=0$ דווקא מתקיים."
+      },
+      "explanation": "מכפלות של קואורדינטות כמו $ad$ ו-$abc$ גורמות לכך ש-$T(2I) \\neq 2T(I)$, כפי שהודגם בשיעור 7."
+    },
+    {
+      "id": "q5",
+      "order": 5,
+      "kind": "single",
+      "type": "param_change",
+      "subtopic": "הגדרה ותכונות בסיסיות",
+      "principle": "תלות הלינאריות בשדה הסקלרים",
+      "prompt": "ההעתקה $T_2: \\mathbb{C}^2 \\to \\mathbb{C}$ המוגדרת על ידי $T_2(z_1, z_2) = z_1 + \\overline{z_2}$ אינה לינארית מעל השדה $\\mathbb{C}$. מה קורה אם משנים רק את שדה הסקלרים מ-$\\mathbb{C}$ ל-$\\mathbb{R}$?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "ההעתקה הופכת להיות לינארית",
+        "ההעתקה נותרת לא לינארית בגלל הצמוד המרוכב",
+        "האדיטיביות נשברת אך ההומוגניות מתקיימת",
+        "ההעתקה מפסיקה להיות מוגדרת היטב"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "עבור סקלר ממשי $\\lambda \\in \\mathbb{R}$ מתקיים $\\overline{\\lambda} = \\lambda$, ולכן הצמוד יוצא החוצה כנדרש.",
+        "2": "אדיטיביות מתקיימת מעל שני השדות כי $\\overline{z_2+w_2} = \\overline{z_2}+\\overline{w_2}$.",
+        "3": "הנוסחה אינה תלויה בשדה הסקלרים ולכן מוגדרת היטב בכל מקרה."
+      },
+      "explanation": "כפי שהוכח בפרק 6.1 אצל אילן, מעל $\\mathbb{R}$ מתקיים $\\overline{\\lambda} = \\lambda$, ולכן תנאי ההומוגניות מתקיים ו-$T_2$ לינארית."
+    },
+    {
+      "id": "q6",
+      "order": 6,
+      "kind": "multi",
+      "type": "multi_select",
+      "subtopic": "הגדרה ותכונות בסיסיות",
+      "principle": "דוגמאות להעתקות לינאריות ולא לינאריות",
+      "prompt": "אילו מבין ההעתקות הבאות הן העתקות לינאריות?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "$D: \\mathbb{R}_n[x] \\to \\mathbb{R}_{n-1}[x]$ המוגדרת על ידי גזירת פולינום ($n \\ge 1$)",
+        "$T: M_2(\\mathbb{R}) \\to \\mathbb{R}_3[x]$ המוגדרת על ידי $T\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ax^3 - 2bx^2 + (a+b)x - 4(a+d)$",
+        "$T_2: \\mathbb{C}^2 \\to \\mathbb{C}$ מעל השדה $\\mathbb{C}$ המוגדרת על ידי $T_2(z_1, z_2) = z_1 + \\overline{z_2}$",
+        "$T: \\mathbb{R}^2 \\to \\mathbb{R}^2$ המוגדרת על ידי $T(x, y) = (x+1, y)$",
+        "$T: \\mathbb{R}^3 \\to \\mathbb{R}^4$ המוגדרת על ידי $T(v) = Av$ עבור מטריצה קבועה $A \\in M_{4,3}(\\mathbb{R})$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": [
+        0,
+        1,
+        4
+      ],
+      "wrongExplanations": {
+        "2": "מעל $\\mathbb{C}$ מתקיים $T_2(i(0,1)) = -i \\neq i = iT_2(0,1)$, ולכן ההומוגניות נכשלת.",
+        "3": "כאן $T(0,0) = (1,0) \\neq (0,0)$, בסתירה לתנאי ההכרחי $T(0)=0$."
+      },
+      "explanation": "גזירת פולינומים, צירוף לינארי של כניסות המטריצה וכפל במטריצה קבועה מקיימים כולם אדיטיביות והומוגניות."
+    },
+    {
+      "id": "q7",
+      "order": 7,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "הגדרה ותכונות בסיסיות",
+      "principle": "גזירה פורמלית מעל שדה כללי",
+      "prompt": "ניתן להגדיר את העתקת הגזירה $D: \\mathbb{F}[x] \\to \\mathbb{F}[x]$ כהעתקה לינארית רק כאשר $\\mathbb{F} = \\mathbb{R}$ או $\\mathbb{F} = \\mathbb{C}$, משום שגזירה מבוססת על גבולות.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 1,
+      "wrongExplanations": {
+        "0": "בשיעור 7 הגזירה מוגדרת אלגברית על ידי $D(a_n x^n + \\dots + a_0) = n a_n x^{n-1} + \\dots + a_1$ מעל כל שדה $\\mathbb{F}$ ללא גבולות."
+      },
+      "explanation": "העתקת הגזירה על פולינומים מוגדרת באופן אלגברי טהור והיא לינארית מעל כל שדה $\\mathbb{F}$."
+    },
+    {
+      "id": "q8",
+      "order": 8,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "הגדרה ותכונות בסיסיות",
+      "principle": "תכונת $T(0)=0$",
+      "prompt": "ההעתקה $T: \\mathbb{R}^2 \\to \\mathbb{R}^2$ המתוארת באיור מזיזה כל נקודה ב-$(1,1)$, כך שהיא מעבירה כל מקבילית למקבילית חופפת. מהי המסקנה המדויקת?",
+      "svg": "<svg viewBox='0 0 320 150' style='direction:ltr'><rect width='320' height='150' rx='10' fill='#f8fafc'/><line x1='20' y1='120' x2='130' y2='120' stroke='#cbd5e1' stroke-width='1.5'/><line x1='40' y1='20' x2='40' y2='135' stroke='#cbd5e1' stroke-width='1.5'/><rect x='40' y='80' width='40' height='40' fill='#dbeafe' stroke='#3b82f6' stroke-width='2'/><circle cx='40' cy='120' r='3.5' fill='#0f172a'/><text x='18' y='134' font-size='10' fill='#475569'>(0,0)</text><text x='145' y='80' font-size='14' font-weight='bold' fill='#475569'>—T→</text><line x1='180' y1='120' x2='300' y2='120' stroke='#cbd5e1' stroke-width='1.5'/><line x1='200' y1='20' x2='200' y2='135' stroke='#cbd5e1' stroke-width='1.5'/><rect x='230' y='50' width='40' height='40' fill='#fee2e2' stroke='#ef4444' stroke-width='2'/><circle cx='200' cy='120' r='3.5' fill='#0f172a'/><circle cx='230' cy='90' r='3.5' fill='#ef4444'/><text x='178' y='134' font-size='10' fill='#475569'>(0,0)</text><text x='235' y='103' font-size='10' font-weight='bold' fill='#dc2626'>T(0)=(1,1)</text></svg>",
+      "code": "",
+      "options": [
+        "ההעתקה אינה לינארית כי $T(0,0) = (1,1) \\neq (0,0)$",
+        "ההעתקה לינארית כי היא שומרת על מקביליות ואורכים",
+        "ההעתקה לינארית אך אינה חד-חד-ערכית",
+        "אי אפשר לדעת בלי לבדוק את תמונת איברי הבסיס"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "שמירת צורה ואורכים אינה מספיקה; הזזה שאינה שומרת על הראשית מפירה גם אדיטיביות וגם הומוגניות.",
+        "2": "להפך — ההזזה היא דווקא חד-חד-ערכית ועל כפונקציה, אך אינה לינארית.",
+        "3": "מספיק למצוא כשל אחד כמו $T(0) \\neq 0$ כדי לפסול לינאריות מיידית."
+      },
+      "explanation": "לפי משפט 3, כל העתקה לינארית חייבת לקיים $T(0)=0$, ולכן הזזה שאינה מקבעת את הראשית אינה לינארית."
+    },
+    {
+      "id": "q9",
+      "order": 9,
+      "kind": "single",
+      "type": "match_tool",
+      "subtopic": "הגדרה ותכונות בסיסיות",
+      "principle": "העתקת כפל במטריצה",
+      "prompt": "נתונה $T: \\mathbb{R}^3 \\to \\mathbb{R}^4$ המוגדרת על ידי $T(a,b,c)^t = (a+b+c,\\, c-a,\\, 2c-a,\\, b+c)^t$. מהי הדרך המהירה ביותר מהרצאה 7 להוכיח ש-$T$ לינארית?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "לכתוב $T(v) = Av$ עבור מטריצה $A \\in M_{4,3}(\\mathbb{R})$ ולהסתמך על משפט 1 שכפל במטריצה הוא לינארי",
+        "לחשב את $\\ker(T)$ ולהראות שהוא שווה ל-$\\{0\\}$",
+        "לבדוק ש-$T(0,0,0)^t = (0,0,0,0)^t$",
+        "להראות ש-$\\dim(\\mathbb{R}^3) < \\dim(\\mathbb{R}^4)$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "חישוב גרעין בודק חד-חד-ערכיות של העתקה שכבר ידוע שהיא לינארית, ולא את הלינאריות עצמה.",
+        "2": "התנאי $T(0)=0$ הכרחי בלבד ואינו מספיק להוכחת לינאריות.",
+        "3": "השוואת מימדים אינה אומרת דבר על לינאריות ההעתקה."
+      },
+      "explanation": "לפי משפט 1 בשיעור 7, כל העתקה מהצורה $T(x)=Ax$ היא אוטומטית העתקה לינארית."
+    },
+    {
+      "id": "q10",
+      "order": 10,
+      "kind": "single",
+      "type": "broken_condition",
+      "subtopic": "הגדרה ותכונות בסיסיות",
+      "principle": "דרישת אותו שדה בהגדרת העתקה לינארית",
+      "prompt": "סטודנט מנסה להגדיר העתקה לינארית $T: V \\to W$ כאשר $V = \\mathbb{C}^2$ (כמרחב מעל $\\mathbb{C}$) ו-$W = \\mathbb{R}^2$ (כמרחב מעל $\\mathbb{R}$). איזה תנאי בסיסי מהגדרה 2 הופר כבר בניסוח השאלה?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "המרחבים $V$ ו-$W$ חייבים להיות מוגדרים מעל אותו שדה $\\mathbb{F}$",
+        "המימדים של $V$ ושל $W$ חייבים להיות שווים",
+        "אי אפשר להגדיר העתקות לינאריות על מרחבים מרוכבים",
+        "התחום והטווח חייבים להיות אותו מרחב ($V=W$)"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "העתקה לינארית יכולה לפעול בין מרחבים בעלי מימדים שונים לחלוטין.",
+        "2": "העתקות לינאריות מוגדרות מעל כל שדה $\\mathbb{F}$, כולל $\\mathbb{C}$.",
+        "3": "המרחבים $V$ ו-$W$ יכולים להיות שונים לגמרי כל עוד שדה הסקלרים זהה."
+      },
+      "explanation": "לפי הגדרה 2 והערת שיעור 7, המונח 'העתקה לינארית $T: V \\to W$' דורש ש-$V$ ו-$W$ יהיו מעל אותו שדה $\\mathbb{F}$."
+    },
+    {
+      "id": "q11",
+      "order": 11,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "תמונה וגרעין",
+      "principle": "הגרעין והתמונה כתתי-מרחבים",
+      "prompt": "עבור כל העתקה לינארית $T: V \\to W$, הגרעין $\\ker(T)$ הוא תת-מרחב של הטווח $W$, והתמונה $\\mathrm{Im}(T)$ היא תת-מרחב של התחום $V$.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 1,
+      "wrongExplanations": {
+        "0": "הכיוונים הפוכים: הגרעין מכיל קלטים שנשלחים ל-$0$ ולכן מוכל ב-$V$, והתמונה מכילה פלטים ולכן מוכלת ב-$W$."
+      },
+      "explanation": "לפי משפט 51 (תכונות תמונה וגרעין), $\\ker(T)$ הוא תת-מרחב של $V$ ו-$\\mathrm{Im}(T)$ הוא תת-מרחב של $W$."
+    },
+    {
+      "id": "q12",
+      "order": 12,
+      "kind": "single",
+      "type": "match_tool",
+      "subtopic": "תמונה וגרעין",
+      "principle": "קריטריון הגרעין לחד-חד-ערכיות",
+      "prompt": "נתונה העתקה לינארית $T: V \\to W$. מהי הבדיקה המהירה ביותר לפי משפט 51 כדי לקבוע האם $T$ חד-חד-ערכית?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "לבדוק האם $\\ker(T) = \\{0\\}$ (כלומר $T(v)=0 \\implies v=0$)",
+        "לבדוק ש-$T(0) = 0$",
+        "לבדוק שלכל שני וקטורים קיים מקור ב-$V$",
+        "לבדוק ש-$\\mathrm{Im}(T) = W$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "השוויון $T(0)=0$ מתקיים לכל העתקה לינארית, גם להעתקת האפס שאינה חד-חד-ערכית.",
+        "2": "זהו הניסוח האינטואיטיבי של 'על', לא של חד-חד-ערכיות.",
+        "3": "השוויון $\\mathrm{Im}(T) = W$ שקול לכך ש-$T$ על, לא בהכרח חד-חד-ערכית (כאשר המימדים שונים)."
+      },
+      "explanation": "בזכות הלינאריות, $T$ חד-חד-ערכית אם ורק אם $\\ker(T) = \\{0\\}$, ללא צורך לבדוק זוגות וקטורים שרירותיים."
+    },
+    {
+      "id": "q13",
+      "order": 13,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "תמונה וגרעין",
+      "principle": "זיהוי גרעין ותמונה בהטלה",
+      "prompt": "באיור מוצגת ההעתקה הלינארית $T: \\mathbb{R}^3 \\to \\mathbb{R}^3$ המוגדרת על ידי $T(x,y,z) = (x,y,0)$. מהם הגרעין והתמונה של $T$?",
+      "svg": "<svg viewBox='0 0 320 165' style='direction:ltr'><rect width='320' height='165' rx='10' fill='#f8fafc'/><defs><marker id='m13a' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#3b82f6'/></marker><marker id='m13b' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#10b981'/></marker></defs><polygon points='60,120 175,145 265,105 150,80' fill='#d1fae5' stroke='#10b981' stroke-width='1.5'/><line x1='160' y1='112' x2='160' y2='20' stroke='#ef4444' stroke-width='3'/><text x='168' y='30' font-size='11' font-weight='bold' fill='#dc2626'>z-axis</text><line x1='160' y1='112' x2='225' y2='52' stroke='#3b82f6' stroke-width='2.5' marker-end='url(#m13a)'/><line x1='225' y1='52' x2='225' y2='106' stroke='#64748b' stroke-width='1.5' stroke-dasharray='4,3'/><line x1='160' y1='112' x2='225' y2='106' stroke='#10b981' stroke-width='2.5' marker-end='url(#m13b)'/><circle cx='160' cy='112' r='3.5' fill='#0f172a'/><text x='230' y='52' font-size='11' fill='#1d4ed8'>(x,y,z)</text><text x='230' y='118' font-size='11' fill='#047857'>T=(x,y,0)</text><text x='72' y='115' font-size='11' fill='#047857'>xy-plane</text></svg>",
+      "code": "",
+      "options": [
+        "$\\ker(T)$ הוא ציר ה-$z$, ו-$\\mathrm{Im}(T)$ הוא מישור $xy$",
+        "$\\ker(T)$ הוא מישור $xy$, ו-$\\mathrm{Im}(T)$ הוא ציר ה-$z$",
+        "$\\ker(T) = \\{0\\}$, ו-$\\mathrm{Im}(T)$ הוא מישור $xy$",
+        "$\\ker(T)$ הוא ציר ה-$z$, ו-$\\mathrm{Im}(T) = \\mathbb{R}^3$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "הווקטורים במישור $xy$ אינם מתאפסים אלא עוברים לעצמם, ואילו ציר ה-$z$ כולו נשלח לראשית.",
+        "2": "הווקטור $(0,0,1) \\neq 0$ נשלח ל-$(0,0,0)$, ולכן הגרעין אינו טריוויאלי.",
+        "3": "הקואורדינטה השלישית של כל פלט היא $0$, ולכן התמונה אינה כל $\\mathbb{R}^3$."
+      },
+      "explanation": "כל וקטור מהצורה $(0,0,z)$ נשלח ל-$(0,0,0)$ ולכן הגרעין הוא ציר ה-$z$, והפלטים פורשים בדיוק את מישור $xy$."
+    },
+    {
+      "id": "q14",
+      "order": 14,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "תמונה וגרעין",
+      "principle": "שמירת אי-תלות בכיוון ההפוך",
+      "prompt": "תהי $T: V \\to W$ העתקה לינארית כלשהי (לאו דווקא חד-חד-ערכית). אם התמונות $T(v_1), \\dots, T(v_n)$ בלתי תלויות לינארית ב-$W$, אז הווקטורים $v_1, \\dots, v_n$ בהכרח בלתי תלויים לינארית ב-$V$.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "אם הייתה תלות לא טריוויאלית $\\sum \\alpha_i v_i = 0$, הפעלת $T$ הייתה נותנת $\\sum \\alpha_i T(v_i) = 0$ בסתירה לאי-תלות התמונות."
+      },
+      "explanation": "לפי תרגיל 111(ב) אצל אילן, אי-תלות של התמונות תמיד גוררת אי-תלות של המקורות ללא שום הנחה נוספת על $T$."
+    },
+    {
+      "id": "q15",
+      "order": 15,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "תמונה וגרעין",
+      "principle": "אפיון חד-חד-ערכיות באמצעות קבוצות בלתי תלויות",
+      "prompt": "באיור, ההטלה $T(x,y,z)=(x,y,0)$ מעבירה את הקבוצה הבלתי תלויה $\\{e_1, e_2\\}$ לקבוצה בלתי תלויה, אך שולחת את $e_3$ לראשית. מה מדגימה הדוגמה הזו (תרגיל 111ג אצל אילן)?",
+      "svg": "<svg viewBox='0 0 320 155' style='direction:ltr'><rect width='320' height='155' rx='10' fill='#f8fafc'/><defs><marker id='m15a' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#10b981'/></marker><marker id='m15b' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#ef4444'/></marker></defs><line x1='70' y1='115' x2='125' y2='115' stroke='#10b981' stroke-width='2.5' marker-end='url(#m15a)'/><line x1='70' y1='115' x2='40' y2='138' stroke='#10b981' stroke-width='2.5' marker-end='url(#m15a)'/><line x1='70' y1='115' x2='70' y2='55' stroke='#ef4444' stroke-width='2.5' marker-end='url(#m15b)'/><text x='128' y='118' font-size='11' fill='#047857'>e₂</text><text x='24' y='142' font-size='11' fill='#047857'>e₁</text><text x='76' y='62' font-size='11' fill='#dc2626'>e₃</text><text x='145' y='88' font-size='13' font-weight='bold' fill='#475569'>—T→</text><line x1='235' y1='115' x2='290' y2='115' stroke='#10b981' stroke-width='2.5' marker-end='url(#m15a)'/><line x1='235' y1='115' x2='205' y2='138' stroke='#10b981' stroke-width='2.5' marker-end='url(#m15a)'/><circle cx='235' cy='115' r='5' fill='#ef4444'/><text x='244' y='105' font-size='10' font-weight='bold' fill='#dc2626'>T(e₃)=0</text><text x='288' y='128' font-size='10' fill='#047857'>T(e₂)</text><text x='184' y='148' font-size='10' fill='#047857'>T(e₁)</text></svg>",
+      "code": "",
+      "options": [
+        "שמירת אי-תלות על קבוצה אחת מסוימת אינה מספיקה כדי ש-$T$ תהיה חד-חד-ערכית",
+        "אם $T$ אינה חד-חד-ערכית, אז כל קבוצה בלתי תלויה הופכת לתלויה",
+        "קבוצת וקטורים בלתי תלויה יכולה להכיל את וקטור האפס",
+        "אם $T(e_1), T(e_2)$ בלתי תלויים אז $T$ היא על"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "הדוגמה דווקא מפריכה זאת: $T$ אינה חד-חד-ערכית אך $\\{e_1, e_2\\}$ עוברת לקבוצה בלתי תלויה.",
+        "2": "קבוצה בלתי תלויה לעולם אינה מכילה את וקטור האפס.",
+        "3": "שני וקטורים בלתי תלויים אינם פורשים את $\\mathbb{R}^3$, ולכן $T$ אינה על."
+      },
+      "explanation": "לפי תרגיל 111(ג–ד) אצל אילן, $T$ חד-חד-ערכית אם ורק אם היא משמרת אי-תלות של כל קבוצה בלתי תלויה ב-$V$, לא רק של אחת."
+    },
+    {
+      "id": "q16",
+      "order": 16,
+      "kind": "multi",
+      "type": "multi_select",
+      "subtopic": "תמונה וגרעין",
+      "principle": "גרעין ותמונה של אופרטור הגזירה",
+      "prompt": "התבוננו בהעתקת הגזירה $D: \\mathbb{R}_n[x] \\to \\mathbb{R}_{n-1}[x]$ עבור $n \\ge 1$. בחרו את כל הטענות הנכונות.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "$\\ker(D)$ הוא מרחב הפולינומים הקבועים, ולכן $\\dim(\\ker(D)) = 1$",
+        "$D$ חד-חד-ערכית",
+        "$D$ היא על $\\mathbb{R}_{n-1}[x]$",
+        "$\\dim(\\mathbb{R}_n[x]) = n$",
+        "$D$ היא איזומורפיזם"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": [
+        0,
+        2
+      ],
+      "wrongExplanations": {
+        "1": "מכיוון ש-$D(1)=0$ ו-$1 \\neq 0$, הגרעין אינו טריוויאלי ו-$D$ אינה חד-חד-ערכית.",
+        "3": "בסיס ל-$\\mathbb{R}_n[x]$ הוא $(1, x, \\dots, x^n)$, ולכן מימדו הוא $n+1$ ולא $n$.",
+        "4": "$D$ אינה חד-חד-ערכית וגם מימדי התחום והטווח שונים ($n+1 \\neq n$)."
+      },
+      "explanation": "בשיעור 7 ראינו שלגזירה $D: \\mathbb{R}_n[x] \\to \\mathbb{R}_{n-1}[x]$ מתקיים $\\dim(\\ker D)=1$ ו-$\\dim(\\mathrm{Im}\\, D)=n$, ולכן היא על אך לא חד-חד-ערכית."
+    },
+    {
+      "id": "q17",
+      "order": 17,
+      "kind": "multi",
+      "type": "visual",
+      "subtopic": "תמונה וגרעין",
+      "principle": "קריאת תכונות העתקה מדיאגרמת כיווץ מישור לישר",
+      "prompt": "האיור מתאר העתקה לינארית $T: \\mathbb{R}^2 \\to \\mathbb{R}^2$ שמכווצת את המישור כולו לישר $L$ דרך הראשית, תוך שליחת הישר $K$ לראשית. בחרו את כל הטענות הנכונות.",
+      "svg": "<svg viewBox='0 0 320 150' style='direction:ltr'><rect width='320' height='150' rx='10' fill='#f8fafc'/><rect x='25' y='25' width='100' height='100' rx='6' fill='#e0f2fe' stroke='#38bdf8' stroke-width='1.5'/><line x1='45' y1='115' x2='105' y2='35' stroke='#ef4444' stroke-width='2.5'/><circle cx='75' cy='75' r='3.5' fill='#0f172a'/><text x='98' y='44' font-size='11' font-weight='bold' fill='#dc2626'>K</text><text x='32' y='42' font-size='11' fill='#0369a1'>ℝ²</text><text x='142' y='80' font-size='13' font-weight='bold' fill='#475569'>—T→</text><rect x='195' y='25' width='100' height='100' rx='6' fill='#f1f5f9' stroke='#cbd5e1' stroke-width='1.5'/><line x1='208' y1='108' x2='282' y2='42' stroke='#10b981' stroke-width='3'/><circle cx='245' cy='75' r='4.5' fill='#ef4444'/><text x='275' y='39' font-size='11' font-weight='bold' fill='#047857'>L</text><text x='251' y='87' font-size='10' fill='#dc2626'>T(K)=0</text></svg>",
+      "code": "",
+      "options": [
+        "$\\dim(\\ker(T)) = 1$",
+        "$T$ היא על $\\mathbb{R}^2$",
+        "$T$ חד-חד-ערכית",
+        "$\\mathrm{rank}(T) = 1$",
+        "$T(0) = 0$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": [
+        0,
+        3,
+        4
+      ],
+      "wrongExplanations": {
+        "1": "התמונה היא הישר החד-מימדי $L$ בלבד, ולכן $\\mathrm{Im}(T) \\neq \\mathbb{R}^2$.",
+        "2": "הישר $K$ כולו נשלח לראשית, ולכן $\\ker(T) \\neq \\{0\\}$."
+      },
+      "explanation": "הישר $K$ הוא גרעין ממימד $1$, הישר $L$ הוא תמונה ממימד $\\mathrm{rank}(T)=1$, וככל העתקה לינארית מתקיים $T(0)=0$."
+    },
+    {
+      "id": "q18",
+      "order": 18,
+      "kind": "single",
+      "type": "param_change",
+      "subtopic": "תמונה וגרעין",
+      "principle": "מרחב מאפס ומרחב עמודות של $T(x)=Ax$",
+      "prompt": "נתונה $T: \\mathbb{F}^n \\to \\mathbb{F}^m$ המוגדרת על ידי $T(x)=Ax$. אם מוסיפים למטריצה $A$ שורת אפסים (לקבלת מטריצה $B$ מסדר $(m+1)\\times n$ והעתקה $S(x)=Bx$), מה משתנה?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "$\\ker(S) = \\ker(T)$ ו-$\\mathrm{rank}(S) = \\mathrm{rank}(T)$, אך $S$ בוודאות אינה על $\\mathbb{F}^{m+1}$",
+        "$\\dim(\\ker(S))$ גדל ב-$1$ כי נוספה משוואה למערכת",
+        "$\\mathrm{rank}(S)$ גדל ב-$1$ כי המטריצה גדלה בשורה",
+        "$S$ הופכת לחד-חד-ערכית גם אם $T$ לא הייתה כזו"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "הוספת משוואת האפס $0=0$ אינה משנה את קבוצת פתרונות $Ax=0$, כלומר $\\mathrm{null}(B) = \\mathrm{null}(A)$.",
+        "2": "שורת אפסים אינה מוסיפה איבר מוביל ולכן אינה משנה את הדרגה.",
+        "3": "מכיוון ש-$\\ker(S) = \\ker(T)$, תכונת החד-חד-ערכיות אינה משתנה כלל."
+      },
+      "explanation": "שורת אפסים אינה משנה את $\\mathrm{null}(A)$ או את $\\mathrm{rank}(A)$, אך מאפסת את הרכיב האחרון בכל פלט ולכן $S$ לא יכולה להיות על."
+    },
+    {
+      "id": "q19",
+      "order": 19,
+      "kind": "single",
+      "type": "broken_condition",
+      "subtopic": "תמונה וגרעין",
+      "principle": "פרישת התמונה באמצעות תמונות קבוצה פורשת",
+      "prompt": "סטודנט יודע שהווקטורים $v_1, \\dots, v_k$ פורשים את $V$, ומסיק מכך ש-$T(v_1), \\dots, T(v_k)$ הם בסיס של $\\mathrm{Im}(T)$. היכן הטעות בהסקה?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "התמונות $T(v_1), \\dots, T(v_k)$ אכן פורשות את $\\mathrm{Im}(T)$, אך עלולות להיות תלויות לינארית",
+        "התמונות בלתי תלויות לינארית אך לא בהכרח פורשות את $\\mathrm{Im}(T)$",
+        "התמונות כלל אינן חייבות להיות שייכות ל-$\\mathrm{Im}(T)$",
+        "אין טעות — תמונת קבוצה פורשת היא תמיד בסיס של התמונה"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "בדיוק להפך: משפט 51(5) מבטיח שהתמונות פורשות את $\\mathrm{Im}(T)$, לא שהן בלתי תלויות.",
+        "2": "לפי הגדרת התמונה, כל וקטור מהצורה $T(v_i)$ שייך בהכרח ל-$\\mathrm{Im}(T)$.",
+        "3": "למשל עבור העתקת האפס, תמונת בסיס של $V$ היא וקטור האפס שאינו מהווה בסיס."
+      },
+      "explanation": "לפי משפט 51(5), תמונות של קבוצה פורשת של $V$ פורשות את $\\mathrm{Im}(T)$, אך אינן מובטחות להיות בלתי תלויות לינארית."
+    },
+    {
+      "id": "q20",
+      "order": 20,
+      "kind": "order",
+      "type": "ordering",
+      "subtopic": "תמונה וגרעין",
+      "principle": "הוכחה שהעתקה חד-חד-ערכית משמרת אי-תלות",
+      "prompt": "סדרו את שלבי ההוכחה (מתרגיל 111א אצל אילן) לכך שאם $T$ חד-חד-ערכית ו-$v_1, \\dots, v_n$ בלתי תלויים לינארית, אז $T(v_1), \\dots, T(v_n)$ בלתי תלויים לינארית.",
+      "svg": "",
+      "code": "",
+      "options": [],
+      "optionSvgs": null,
+      "items": [
+        "מניחים שקיימים סקלרים כך ש-$\\alpha_1 T(v_1) + \\dots + \\alpha_n T(v_n) = 0$",
+        "מלינאריות $T$ מסיקים כי $T(\\alpha_1 v_1 + \\dots + \\alpha_n v_n) = 0$",
+        "מחד-חד-ערכיות $T$ ($\\ker(T)=\\{0\\}$) מסיקים כי $\\alpha_1 v_1 + \\dots + \\alpha_n v_n = 0$",
+        "מאי-תלות $v_1, \\dots, v_n$ מסיקים כי $\\alpha_1 = \\dots = \\alpha_n = 0$"
+      ],
+      "orderPrompt": "לחץ על השלבים לפי הסדר הלוגי הנכון",
+      "wrongExplanations": {},
+      "explanation": "ההוכחה מעבירה את הצירוף הלינארי לתוך $T$, משתמשת ב-$\\ker(T)=\\{0\\}$ ואז באי-תלות המקורות."
+    },
+    {
+      "id": "q21",
+      "order": 21,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "משפט המימדים השני",
+      "principle": "משפט המימדים להעתקות לינאריות",
+      "prompt": "לפי הדיאגרמה של ההעתקה הלינארית $T: V \\to W$, מהו $\\dim(\\mathrm{Im}(T))$ ומה נכון לגבי חד-חד-ערכיות ועליונות של $T$?",
+      "svg": "<svg viewBox='0 0 320 150' style='direction:ltr'><rect width='320' height='150' rx='10' fill='#f8fafc'/><rect x='20' y='25' width='95' height='100' rx='8' fill='#eff6ff' stroke='#3b82f6' stroke-width='2'/><text x='32' y='45' font-size='12' font-weight='bold' fill='#1d4ed8'>dim(V) = 4</text><rect x='28' y='80' width='79' height='36' rx='6' fill='#fee2e2' stroke='#ef4444' stroke-width='1.5'/><text x='33' y='102' font-size='10' font-weight='bold' fill='#b91c1c'>dim(ker T)=1</text><text x='136' y='78' font-size='14' font-weight='bold' fill='#475569'>—T→</text><rect x='195' y='25' width='105' height='100' rx='8' fill='#f0fdf4' stroke='#10b981' stroke-width='2'/><text x='207' y='45' font-size='12' font-weight='bold' fill='#047857'>dim(W) = 5</text><rect x='205' y='65' width='85' height='45' rx='6' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5' stroke-dasharray='4,2'/><text x='212' y='91' font-size='10' font-weight='bold' fill='#15803d'>dim(Im T)=?</text></svg>",
+      "code": "",
+      "options": [
+        "$\\dim(\\mathrm{Im}(T)) = 3$, ו-$T$ אינה חד-חד-ערכית ואינה על",
+        "$\\dim(\\mathrm{Im}(T)) = 4$, ו-$T$ אינה על",
+        "$\\dim(\\mathrm{Im}(T)) = 3$, ו-$T$ היא על $W$",
+        "$\\dim(\\mathrm{Im}(T)) = 5$, ו-$T$ היא על $W$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "לפי משפט המימדים השני, $\\dim(\\mathrm{Im}(T)) = \\dim(V) - \\dim(\\ker(T)) = 4 - 1 = 3$, לא $4$.",
+        "2": "מכיוון ש-$3 < 5 = \\dim(W)$, התמונה אינה שווה לכל $W$ ולכן $T$ אינה על.",
+        "3": "מימד התמונה לעולם אינו יכול לעלות על מימד התחום ($\\dim(V)=4$)."
+      },
+      "explanation": "לפי משפט המימדים השני, $\\dim(\\mathrm{Im}(T)) = 4 - 1 = 3$; מכיוון ש-$\\dim(\\ker T) \\neq 0$ ו-$3 < 5$, $T$ לא חד-חד-ערכית ולא על."
+    },
+    {
+      "id": "q22",
+      "order": 22,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "משפט המימדים השני",
+      "principle": "תנאי הסופיות במשפט המימדים השני",
+      "prompt": "כדי להפעיל את משפט המימדים השני $\\dim(V) = \\dim(\\ker T) + \\dim(\\mathrm{Im}\\, T)$ על העתקה לינארית $T: V \\to W$, חובה שגם התחום $V$ וגם הטווח $W$ יהיו ממימד סופי.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 1,
+      "wrongExplanations": {
+        "0": "במשפט 52 נדרש רק ש-$V$ יהיה ממימד סופי; אז גם $\\ker(T)$ וגם $\\mathrm{Im}(T)$ ממימד סופי אוטומטית, גם אם $\\dim(W)=\\infty$."
+      },
+      "explanation": "משפט המימדים להעתקות לינאריות (משפט 52) דורש מימד סופי רק עבור התחום $V$, ולא עבור הטווח $W$."
+    },
+    {
+      "id": "q23",
+      "order": 23,
+      "kind": "single",
+      "type": "broken_condition",
+      "subtopic": "משפט המימדים השני",
+      "principle": "מימד המרחב המאפס של מטריצה",
+      "prompt": "נתונה מטריצה $A \\in M_{3 \\times 5}(\\mathbb{R})$ עם $\\mathrm{rank}(A) = 2$. סטודנט מחשב את מימד מרחב הפתרונות של $Ax=0$ כך: $\\dim(\\mathrm{null}(A)) = 3 - 2 = 1$. מהי הטעות?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "הוא חיסר ממספר השורות ($3$) במקום ממספר העמודות ($5$); התוצאה הנכונה היא $5 - 2 = 3$",
+        "צריך לחבר את הדרגה למספר העמודות במקום לחסר",
+        "אי אפשר להפעיל את משפט המימדים על מטריצה לא ריבועית",
+        "המרחב המאפס הוא התמונה, ולכן מימדו הוא $2$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "הנוסחה היא $\\dim(\\mathrm{null}(A)) = n - \\mathrm{rank}(A)$ (חיסור), כי מספר הנעלמים הוא סכום המובילים והחופשיים.",
+        "2": "משפט 11 חל על כל מטריצה מלבנית $A \\in M_{m,n}(\\mathbb{F})$.",
+        "3": "המרחב המאפס הוא הגרעין של $T(x)=Ax$, ואילו התמונה היא מרחב העמודות $\\mathrm{Col}(A)$."
+      },
+      "explanation": "לפי משפט 11, המרחב המאפס חי בתחום $\\mathbb{R}^n$ ולכן $\\dim(\\mathrm{null}(A)) = n - \\mathrm{rank}(A) = 5 - 2 = 3$."
+    },
+    {
+      "id": "q24",
+      "order": 24,
+      "kind": "single",
+      "type": "param_change",
+      "subtopic": "משפט המימדים השני",
+      "principle": "הקשר בין מימד הגרעין למימד התמונה",
+      "prompt": "בדוגמה משיעור 7 עבור $T: M_2(\\mathbb{R}) \\to \\mathbb{R}_3[x]$ קיבלנו $\\dim(\\ker T)=1$ ו-$\\dim(\\mathrm{Im}\\, T)=3$. אם מחליפים את $T$ בהעתקה לינארית חד-חד-ערכית בין אותם שני מרחבים, מה יהיה מימד התמונה והאם היא תהיה על?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "$\\dim(\\mathrm{Im}\\, T) = 4$, ולכן היא בהכרח גם על $\\mathbb{R}_3[x]$",
+        "$\\dim(\\mathrm{Im}\\, T) = 4$, אך אי אפשר לדעת אם היא על",
+        "$\\dim(\\mathrm{Im}\\, T) = 3$, והיא אינה על",
+        "$\\dim(\\mathrm{Im}\\, T) = 0$, כי הגרעין מתאפס"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "מאחר ש-$\\dim(\\mathbb{R}_3[x]) = 4$, תת-מרחב ממימד $4$ בתוכו חייב להיות המרחב כולו.",
+        "2": "אם $\\dim(\\ker T)=0$ ו-$\\dim(M_2(\\mathbb{R}))=4$, משפט המימדים השני נותן $\\dim(\\mathrm{Im}\\, T)=4$.",
+        "3": "כאשר $\\dim(\\ker T)=0$, מימד התמונה מקסימלי ושווה ל-$\\dim(V)=4$, לא $0$."
+      },
+      "explanation": "ממשפט המימדים השני $\\dim(\\mathrm{Im}\\, T) = 4 - 0 = 4 = \\dim(\\mathbb{R}_3[x])$, ולכן $\\mathrm{Im}(T) = \\mathbb{R}_3[x]$ וההעתקה על."
+    },
+    {
+      "id": "q25",
+      "order": 25,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "משפט המימדים השני",
+      "principle": "הוכחת משפט המימדים דרך סכום ישר $V = U \\oplus \\ker(T)$",
+      "prompt": "האיור ממחיש את הפירוק $V = U \\oplus \\ker(T)$ מתרגיל 123 אצל אילן, שבו מגדירים $S: U \\to \\mathrm{Im}(T)$ על ידי $S(u)=T(u)$. מדוע $S$ היא איזומורפיזם?",
+      "svg": "<svg viewBox='0 0 320 155' style='direction:ltr'><rect width='320' height='155' rx='10' fill='#f8fafc'/><defs><marker id='m25a' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#10b981'/></marker><marker id='m25b' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#ef4444'/></marker></defs><rect x='18' y='20' width='110' height='115' rx='8' fill='#f1f5f9' stroke='#64748b' stroke-width='1.5'/><text x='32' y='38' font-size='11' font-weight='bold' fill='#334155'>V = U ⊕ ker(T)</text><rect x='26' y='46' width='94' height='36' rx='6' fill='#dcfce7' stroke='#10b981' stroke-width='1.5'/><text x='67' y='69' font-size='12' font-weight='bold' fill='#047857'>U</text><rect x='26' y='90' width='94' height='36' rx='6' fill='#fee2e2' stroke='#ef4444' stroke-width='1.5'/><text x='53' y='112' font-size='11' font-weight='bold' fill='#b91c1c'>ker(T)</text><line x1='125' y1='64' x2='200' y2='64' stroke='#10b981' stroke-width='2.5' marker-end='url(#m25a)'/><text x='150' y='56' font-size='11' font-weight='bold' fill='#047857'>S = T|U</text><line x1='125' y1='108' x2='232' y2='108' stroke='#ef4444' stroke-width='2' stroke-dasharray='4,2' marker-end='url(#m25b)'/><rect x='206' y='35' width='95' height='90' rx='8' fill='#ecfdf5' stroke='#10b981' stroke-width='2'/><text x='233' y='62' font-size='12' font-weight='bold' fill='#047857'>Im(T)</text><circle cx='242' cy='108' r='5' fill='#ef4444'/><text x='253' y='112' font-size='11' font-weight='bold' fill='#b91c1c'>0</text></svg>",
+      "code": "",
+      "options": [
+        "$U \\cap \\ker(T) = \\{0\\}$ מבטיח ש-$S$ חד-חד-ערכית, ו-$V = U + \\ker(T)$ מבטיח ש-$S$ על $\\mathrm{Im}(T)$",
+        "$\\ker(T) = \\{0\\}$ ולכן $U = V$ ו-$S = T$",
+        "כל צמצום של העתקה לינארית לתת-מרחב הוא איזומורפיזם",
+        "מכיוון ש-$\\dim(U) = \\dim(\\ker(T))$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "אין הנחה ש-$\\ker(T)=\\{0\\}$; הפירוק עובד לכל העתקה לינארית.",
+        "2": "צמצום לתת-מרחב המכיל איברים מ-$\\ker(T)$ אינו חד-חד-ערכי, וצמצום לתת-מרחב קטן מדי אינו על $\\mathrm{Im}(T)$.",
+        "3": "אין הכרח שמימד $U$ יהיה שווה למימד הגרעין."
+      },
+      "explanation": "בתרגיל 123 אצל אילן, $U \\cap \\ker(T)=\\{0\\}$ נותן $\\ker(S)=\\{0\\}$, ופירוק כל $v=u+k$ נותן $T(v)=S(u)$, שממנו נובע $\\dim U = \\dim \\mathrm{Im}(T)$ ומשפט המימדים."
+    },
+    {
+      "id": "q26",
+      "order": 26,
+      "kind": "single",
+      "type": "match_tool",
+      "subtopic": "משפט המימדים השני",
+      "principle": "מימד גרעין של העתקה לשדה $\\mathbb{F}$",
+      "prompt": "יהי $V$ מרחב ממימד $n$ מעל $\\mathbb{F}$, ותהי $T: V \\to \\mathbb{F}$ העתקה לינארית שאינה העתקת האפס (כמו בתרגיל 112 אצל אילן). איזה שיקול נותן מיידית ש-$\\dim(\\ker T) = n - 1$?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "משפט המימדים השני: כי $T \\neq 0$ ו-$\\dim(\\mathbb{F})=1$ גוררים $\\dim(\\mathrm{Im}\\, T)=1$",
+        "משפט ההגדרה על בסיס, כי לכל איבר בבסיס יש תמונה שונה",
+        "תכונות איזומורפיזם, כי $V$ איזומורפי ל-$\\mathbb{F}$",
+        "קריטריון החד-חד-ערכיות, כי $\\ker(T) = \\{0\\}$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "איברי בסיס שונים יכולים לקבל אותה תמונה, וגם $T(v_i)=0$ אפשרי.",
+        "2": "עבור $n > 1$, $V$ אינו איזומורפי ל-$\\mathbb{F}$.",
+        "3": "אילו $\\ker(T)=\\{0\\}$, מימדו היה $0$ ולא $n-1$."
+      },
+      "explanation": "מאחר ש-$\\mathrm{Im}(T)$ הוא תת-מרחב לא אפסי של $\\mathbb{F}$ (שמימדו $1$), מתקיים $\\dim(\\mathrm{Im}\\, T)=1$, וממשפט המימדים השני $\\dim(\\ker T) = n-1$."
+    },
+    {
+      "id": "q27",
+      "order": 27,
+      "kind": "multi",
+      "type": "multi_select",
+      "subtopic": "משפט המימדים השני",
+      "principle": "ערכים אפשריים למימד הגרעין",
+      "prompt": "תהי $T: \\mathbb{R}^5 \\to \\mathbb{R}^3$ העתקה לינארית כלשהי. אילו מהערכים הבאים אפשריים עבור $\\dim(\\ker(T))$?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "$0$",
+        "$1$",
+        "$2$",
+        "$3$",
+        "$5$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": [
+        2,
+        3,
+        4
+      ],
+      "wrongExplanations": {
+        "0": "אם $\\dim(\\ker T)=0$, ממשפט המימדים $\\dim(\\mathrm{Im}\\, T)=5$, בסתירה לכך ש-$\\mathrm{Im}(T) \\subseteq \\mathbb{R}^3$.",
+        "1": "אם $\\dim(\\ker T)=1$, נקבל $\\dim(\\mathrm{Im}\\, T)=4 > 3 = \\dim(\\mathbb{R}^3)$, בלתי אפשרי."
+      },
+      "explanation": "מכיוון ש-$0 \\le \\dim(\\mathrm{Im}\\, T) \\le 3$, משפט המימדים השני מחייב $2 \\le \\dim(\\ker T) \\le 5$."
+    },
+    {
+      "id": "q28",
+      "order": 28,
+      "kind": "order",
+      "type": "ordering",
+      "subtopic": "משפט המימדים השני",
+      "principle": "חישוב מנטלי של מימד הגרעין ממשפט המימדים",
+      "prompt": "סדרו את ההעתקות הלינאריות הבאות לפי מימד הגרעין $\\dim(\\ker(T))$ שלהן.",
+      "svg": "",
+      "code": "",
+      "options": [],
+      "optionSvgs": null,
+      "items": [
+        "איזומורפיזם $T_1: \\mathbb{R}^3 \\to \\mathbb{R}_2[x]$",
+        "העתקת הגזירה $D: \\mathbb{R}_4[x] \\to \\mathbb{R}_3[x]$",
+        "העתקה על $T_2: \\mathbb{R}^5 \\to \\mathbb{R}^3$",
+        "העתקת האפס $T_3: \\mathbb{R}^4 \\to \\mathbb{R}^2$"
+      ],
+      "orderPrompt": "לחץ מהגרעין הקטן ביותר לגדול ביותר",
+      "wrongExplanations": {},
+      "explanation": "מימדי הגרעינים הם $0$ (איזומורפיזם), $1$ (קבועים בגזירה), $5-3=2$ (משפט המימדים להעתקה על) ו-$4$ (העתקת האפס על $\\mathbb{R}^4$)."
+    },
+    {
+      "id": "q29",
+      "order": 29,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "הגדרת העתקה על בסיס",
+      "principle": "קיום ויחידות העתקה המוגדרת על בסיס",
+      "prompt": "תהי $(v_1, \\dots, v_n)$ בסיס של $V$ ויהיו $w_1, \\dots, w_n \\in W$. כדי שתהיה קיימת העתקה לינארית יחידה המקיימת $T(v_j)=w_j$, חובה שהווקטורים $w_1, \\dots, w_n$ יהיו בלתי תלויים לינארית ב-$W$.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 1,
+      "wrongExplanations": {
+        "0": "לפי משפט 12, אגפי ימין $w_1, \\dots, w_n$ יכולים להיות שרירותיים לחלוטין (אפילו כולם $0$) ועדיין יש קיום ויחידות."
+      },
+      "explanation": "לפי משפט 12 (שיעור 7), קיום ויחידות של $T$ תלויים רק בכך ש-$(v_1,\\dots,v_n)$ בסיס של $V$, ללא שום דרישה על $w_1,\\dots,w_n$."
+    },
+    {
+      "id": "q30",
+      "order": 30,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "הגדרת העתקה על בסיס",
+      "principle": "תנאי עקביות כאשר הווקטורים תלויים לינארית",
+      "prompt": "באיור (מתוך פרק 6.3 אצל אילן) מנסים להגדיר העתקה לינארית $T: \\mathbb{R}^2 \\to \\mathbb{R}$ המקיימת $T(1,1)=1$ ו-$T(2,2)=3$. מדוע לא קיימת העתקה לינארית כזו?",
+      "svg": "<svg viewBox='0 0 320 150' style='direction:ltr'><rect width='320' height='150' rx='10' fill='#f8fafc'/><defs><marker id='m30a' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#3b82f6'/></marker><marker id='m30b' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#ef4444'/></marker></defs><line x1='25' y1='125' x2='120' y2='125' stroke='#cbd5e1' stroke-width='1.5'/><line x1='35' y1='25' x2='35' y2='135' stroke='#cbd5e1' stroke-width='1.5'/><line x1='35' y1='125' x2='70' y2='90' stroke='#3b82f6' stroke-width='3' marker-end='url(#m30a)'/><line x1='35' y1='125' x2='105' y2='55' stroke='#ef4444' stroke-width='2' stroke-dasharray='4,2' marker-end='url(#m30b)'/><text x='64' y='110' font-size='10' fill='#1d4ed8'>(1,1)</text><text x='88' y='48' font-size='10' fill='#dc2626'>(2,2)=2(1,1)</text><text x='145' y='80' font-size='13' font-weight='bold' fill='#475569'>—T→</text><line x1='195' y1='90' x2='305' y2='90' stroke='#64748b' stroke-width='2'/><circle cx='215' cy='90' r='3' fill='#0f172a'/><text x='212' y='107' font-size='10' fill='#475569'>0</text><circle cx='240' cy='90' r='4' fill='#3b82f6'/><text x='237' y='78' font-size='11' font-weight='bold' fill='#1d4ed8'>1</text><circle cx='290' cy='90' r='4' fill='#ef4444'/><text x='287' y='78' font-size='11' font-weight='bold' fill='#dc2626'>3</text><text x='258' y='115' font-size='10' font-weight='bold' fill='#dc2626'>3 ≠ 2·1</text></svg>",
+      "code": "",
+      "options": [
+        "הווקטורים $(1,1)$ ו-$(2,2)$ תלויים לינארית, והתלות $(2,2)=2(1,1)$ אינה נשמרת בתמונות ($3 \\neq 2\\cdot 1$)",
+        "מכיוון ש-$\\dim(\\mathbb{R}^2) > \\dim(\\mathbb{R})$, לא קיימות העתקות לינאריות מ-$\\mathbb{R}^2$ ל-$\\mathbb{R}$",
+        "מכיוון שהתמונות $1$ ו-$3$ אינן בלתי תלויות לינארית ב-$\\mathbb{R}$",
+        "מכיוון שלא נתנו את ערך ההעתקה על $(0,0)$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "קיימות אינסוף העתקות לינאריות מ-$\\mathbb{R}^2$ ל-$\\mathbb{R}$ (למשל הטלה); הן פשוט אינן חד-חד-ערכיות.",
+        "2": "ב-$\\mathbb{R}$ כל שני מספרים תלויים לינארית, וזה לעולם לא מונע קיום של העתקה לינארית.",
+        "3": "הערך $T(0,0)=0$ נקבע אוטומטית מהלינאריות ואינו נדרש כנתון."
+      },
+      "explanation": "לפי פרק 6.3 אצל אילן, כאשר הקלטים תלויים לינארית, כל יחס תלות ביניהם חייב להתקיים גם בין התמונות; כאן $T(2,2)$ חייב להיות $2$ ולא $3$."
+    },
+    {
+      "id": "q31",
+      "order": 31,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "הגדרת העתקה על בסיס",
+      "principle": "הגדרת העתקה על קבוצה בלתי תלויה שאינה פורשת",
+      "prompt": "באיור נתונים ערכי העתקה לינארית $T: \\mathbb{R}^3 \\to \\mathbb{R}^2$ רק על שני וקטורים בלתי תלויים $v_1, v_2$ (שאינם פורשים את $\\mathbb{R}^3$). מה נכון לגבי קיום ויחידות של $T$?",
+      "svg": "<svg viewBox='0 0 320 155' style='direction:ltr'><rect width='320' height='155' rx='10' fill='#f8fafc'/><defs><marker id='m31a' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#3b82f6'/></marker><marker id='m31b' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#f59e0b'/></marker></defs><polygon points='35,120 155,140 245,100 125,80' fill='#dbeafe' stroke='#3b82f6' stroke-width='1.5'/><line x1='135' y1='110' x2='195' y2='100' stroke='#3b82f6' stroke-width='2.5' marker-end='url(#m31a)'/><line x1='135' y1='110' x2='90' y2='124' stroke='#3b82f6' stroke-width='2.5' marker-end='url(#m31a)'/><line x1='135' y1='110' x2='135' y2='32' stroke='#f59e0b' stroke-width='2.5' stroke-dasharray='5,3' marker-end='url(#m31b)'/><text x='198' y='98' font-size='11' font-weight='bold' fill='#1d4ed8'>v₁</text><text x='74' y='128' font-size='11' font-weight='bold' fill='#1d4ed8'>v₂</text><text x='144' y='44' font-size='11' font-weight='bold' fill='#d97706'>v₃ (T(v₃) = ?)</text><text x='50' y='103' font-size='10' fill='#1e40af'>span{v₁,v₂}</text></svg>",
+      "code": "",
+      "options": [
+        "קיימת העתקה כזו אך היא אינה יחידה — ניתן להשלים לבסיס ולבחור את $T(v_3)$ בחופשיות",
+        "קיימת העתקה לינארית יחידה המקיימת את הנתונים",
+        "לא קיימת העתקה כזו כי $v_1, v_2$ אינם פורשים את $\\mathbb{R}^3$",
+        "קיימת העתקה רק אם $T(v_1)$ ו-$T(v_2)$ תלויים לינארית"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "יחידות מובטחת רק כאשר הווקטורים הנתונים פורשים את התחום כולו.",
+        "2": "מכיוון ש-$v_1, v_2$ בלתי תלויים, אין ביניהם תלות שיכולה ליצור סתירה, ולכן תמיד ניתן להשלים לבסיס.",
+        "3": "אין שום הגבלה על התמונות $T(v_1), T(v_2)$ כאשר המקורות בלתי תלויים."
+      },
+      "explanation": "לפי פרק 6.3 אצל אילן, כאשר הקלטים בלתי תלויים אך אינם פורשים, משלימים לבסיס וכל בחירה לתמונת $v_3$ יוצרת העתקה לינארית אחרת."
+    },
+    {
+      "id": "q32",
+      "order": 32,
+      "kind": "multi",
+      "type": "multi_select",
+      "subtopic": "הגדרת העתקה על בסיס",
+      "principle": "אפיון תכונות $T$ לפי תמונות הבסיס",
+      "prompt": "תהי $(v_1, \\dots, v_n)$ בסיס של $V$, ותהי $T: V \\to W$ ההעתקה הלינארית היחידה המקיימת $T(v_j)=w_j$. לפי משפט 12 (שיעור 7), אילו מבין השקילויות הבאות נכונות?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "$T$ חד-חד-ערכית $\\iff$ הסדרה $(w_1, \\dots, w_n)$ בלתי תלויה לינארית ב-$W$",
+        "$T$ היא על $\\iff$ הסדרה $(w_1, \\dots, w_n)$ פורשת את $W$",
+        "$T$ היא איזומורפיזם $\\iff$ הסדרה $(w_1, \\dots, w_n)$ היא בסיס של $W$",
+        "$T$ מוגדרת באופן יחיד $\\iff$ הסדרה $(w_1, \\dots, w_n)$ פורשת את $W$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": [
+        0,
+        1,
+        2
+      ],
+      "wrongExplanations": {
+        "3": "יחידות ההעתקה מתקיימת תמיד לכל בחירה של $w_1, \\dots, w_n \\in W$, גם אם אינם פורשים את $W$."
+      },
+      "explanation": "משפט 12 מתרגם חד-חד-ערכיות לאי-תלות של תמונות הבסיס, עליונות לפרישתן, ואיזומורפיזם לכך שהן מהוות בסיס של $W$."
+    },
+    {
+      "id": "q33",
+      "order": 33,
+      "kind": "single",
+      "type": "param_change",
+      "subtopic": "הגדרת העתקה על בסיס",
+      "principle": "תלות עקבית עם מחסור בפרישה",
+      "prompt": "מבקשים העתקה לינארית $T: \\mathbb{R}^2 \\to \\mathbb{R}$ המקיימת $T(1,1)=1$ ו-$T(2,2)=c$. עבור $c=3$ לא קיימת העתקה כזו. מה קורה אם משנים את הפרמטר ל-$c=2$?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "קיימות אינסוף העתקות לינאריות כאלה",
+        "קיימת העתקה לינארית יחידה כזו",
+        "עדיין לא קיימת אף העתקה כי $(1,1)$ ו-$(2,2)$ תלויים לינארית",
+        "קיימות בדיוק שתי העתקות לינאריות כאלה"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "הנתון השני מיותר ונותר רק $T(1,1)=1$, שאינו פורש את $\\mathbb{R}^2$, ולכן אין יחידות.",
+        "2": "תלות לינארית אינה פוסלת קיום כאשר התלות נשמרת גם בתמונות ($2 = 2\\cdot 1$).",
+        "3": "מעל $\\mathbb{R}$ ניתן לבחור את $T(0,1)$ להיות כל מספר ממשי, מה שנותן אינסוף העתקות."
+      },
+      "explanation": "עבור $c=2$ התנאי $T(2,2)=2$ עקבי עם $T(1,1)=1$, ומכיוון ש-$(1,1)$ אינו פורש את $\\mathbb{R}^2$, משלימים לבסיס ומקבלים אינסוף העתקות."
+    },
+    {
+      "id": "q34",
+      "order": 34,
+      "kind": "order",
+      "type": "ordering",
+      "subtopic": "הגדרת העתקה על בסיס",
+      "principle": "אלגוריתם לבדיקת קיום ויחידות על קבוצת וקטורים",
+      "prompt": "סדרו את סדר העבודה מפרק 6.3 אצל אילן לבדיקת קיום ויחידות של העתקה לינארית הנתונה על וקטורים $v_1, \\dots, v_k \\in V$.",
+      "svg": "",
+      "code": "",
+      "options": [],
+      "optionSvgs": null,
+      "items": [
+        "בודקים (למשל בדירוג) האם הקלטים $v_1, \\dots, v_k$ בלתי תלויים לינארית או תלויים",
+        "אם הם תלויים, מוצאים את יחסי התלות ובודקים האם הם מתקיימים גם בין התמונות $w_1, \\dots, w_k$",
+        "אם הם בלתי תלויים אך אינם פורשים את $V$, משלימים לבסיס ובוחרים תמונות חופשיות לווקטורים שנוספו",
+        "רק אם הווקטורים מהווים בסיס של $V$ (בלתי תלויים ופורשים), מקבלים קיום ויחידות יחד"
+      ],
+      "orderPrompt": "לחץ על השלבים לפי סדר העבודה הנכון",
+      "wrongExplanations": {},
+      "explanation": "קודם בודקים אי-תלות, אחר כך עקביות של תלויות (או השלמה לבסיס), ויחידות מובטחת רק עבור בסיס מלא."
+    },
+    {
+      "id": "q35",
+      "order": 35,
+      "kind": "single",
+      "type": "broken_condition",
+      "subtopic": "הגדרת העתקה על בסיס",
+      "principle": "מדוע הנוסחה $T(\\sum \\alpha_j v_j) = \\sum \\alpha_j w_j$ מוגדרת היטב",
+      "prompt": "במשפט 12 (שיעור 7), מה מבטיח שהנוסחה $T(\\alpha_1 v_1 + \\dots + \\alpha_n v_n) = \\alpha_1 w_1 + \\dots + \\alpha_n w_n$ אכן מוגדרת היטב (כלומר אינה יכולה לתת שתי תוצאות שונות לאותו וקטור $v$)?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "מכיוון ש-$(v_1, \\dots, v_n)$ הוא בסיס של $V$, לכל $v \\in V$ יש הצגה יחידה כצירוף לינארי שלהם",
+        "מכיוון שהתמונות $w_1, \\dots, w_n$ שונות זו מזו",
+        "מכיוון ש-$\\dim(V) = \\dim(W)$",
+        "מכיוון ש-$T$ היא חד-חד-ערכית"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "התמונות $w_j$ יכולות להיות כולן שוות ועדיין ההעתקה תהיה מוגדרת היטב.",
+        "2": "המשפט אינו דורש שוויון מימדים בין $V$ ל-$W$.",
+        "3": "הנוסחה מגדירה היטב גם העתקות שאינן חד-חד-ערכיות (למשל העתקת האפס)."
+      },
+      "explanation": "כפי שמודגש בשיעור 7, יחידות ההצגה בבסיס היא שמבטיחה כי המקדמים $\\alpha_1, \\dots, \\alpha_n$ נקבעים באופן יחיד עבור כל $v \\in V$."
+    },
+    {
+      "id": "q36",
+      "order": 36,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "איזומורפיזם",
+      "principle": "זיהוי גיאומטרי של איזומורפיזם ב-$\\mathbb{R}^2$",
+      "prompt": "בארבעת האיורים מוצגת התמונה של ריבוע היחידה (הנפרש על ידי $e_1, e_2$) תחת העתקה לינארית $T: \\mathbb{R}^2 \\to \\mathbb{R}^2$. איזה איור מתאר איזומורפיזם?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "סיבוב ב-$90^\\circ$ (תמונות $e_1, e_2$ בלתי תלויות)",
+        "הטלה על ציר $x$ (כיווץ לקטע)",
+        "העתקת האפס (כיווץ לראשית)",
+        "כיווץ לאלכסון $y=x$ ($T(e_1)=T(e_2)$)"
+      ],
+      "optionSvgs": [
+        "<svg viewBox='0 0 150 110' style='direction:ltr'><rect width='150' height='110' rx='8' fill='#f8fafc'/><line x1='15' y1='75' x2='135' y2='75' stroke='#cbd5e1' stroke-width='1.5'/><line x1='75' y1='10' x2='75' y2='100' stroke='#cbd5e1' stroke-width='1.5'/><rect x='35' y='35' width='40' height='40' fill='#dcfce7' stroke='#10b981' stroke-width='2'/><circle cx='75' cy='75' r='3.5' fill='#0f172a'/><text x='80' y='36' font-size='9' fill='#047857'>T(e₁)</text><text x='18' y='88' font-size='9' fill='#047857'>T(e₂)</text></svg>",
+        "<svg viewBox='0 0 150 110' style='direction:ltr'><rect width='150' height='110' rx='8' fill='#f8fafc'/><line x1='15' y1='65' x2='135' y2='65' stroke='#cbd5e1' stroke-width='1.5'/><line x1='45' y1='10' x2='45' y2='100' stroke='#cbd5e1' stroke-width='1.5'/><line x1='45' y1='65' x2='110' y2='65' stroke='#ef4444' stroke-width='4'/><circle cx='45' cy='65' r='3.5' fill='#0f172a'/><text x='62' y='54' font-size='9' fill='#dc2626'>dim Im = 1</text></svg>",
+        "<svg viewBox='0 0 150 110' style='direction:ltr'><rect width='150' height='110' rx='8' fill='#f8fafc'/><line x1='15' y1='55' x2='135' y2='55' stroke='#cbd5e1' stroke-width='1.5'/><line x1='75' y1='10' x2='75' y2='100' stroke='#cbd5e1' stroke-width='1.5'/><circle cx='75' cy='55' r='6' fill='#ef4444'/><text x='85' y='47' font-size='9' fill='#dc2626'>T = 0</text></svg>",
+        "<svg viewBox='0 0 150 110' style='direction:ltr'><rect width='150' height='110' rx='8' fill='#f8fafc'/><line x1='15' y1='80' x2='135' y2='80' stroke='#cbd5e1' stroke-width='1.5'/><line x1='45' y1='10' x2='45' y2='100' stroke='#cbd5e1' stroke-width='1.5'/><line x1='45' y1='80' x2='110' y2='20' stroke='#f59e0b' stroke-width='4'/><circle cx='45' cy='80' r='3.5' fill='#0f172a'/><text x='86' y='52' font-size='9' fill='#d97706'>y = x</text></svg>"
+      ],
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "כיווץ לקטע נותן $\\dim(\\mathrm{Im}\\, T)=1 < 2$, ולכן ההעתקה אינה על ואינה חד-חד-ערכית.",
+        "2": "להעתקת האפס יש גרעין $\\mathbb{R}^2 \\neq \\{0\\}$ ולכן אינה איזומורפיזם.",
+        "3": "כיווץ לישר $y=x$ שולח את $e_1-e_2$ לאפס, ולכן הגרעין אינו טריוויאלי."
+      },
+      "explanation": "לפי משפט 12(4), $T$ איזומורפיזם אם ורק אם $(T(e_1), T(e_2))$ בסיס של $\\mathbb{R}^2$, כפי שמתקיים בסיבוב."
+    },
+    {
+      "id": "q37",
+      "order": 37,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "איזומורפיזם",
+      "principle": "אילוצי מימדים על חד-חד-ערכיות ועליונות",
+      "prompt": "באיור מוצגת העתקה לינארית $T: \\mathbb{R}^2 \\to \\mathbb{R}^3$ המעתיקה את המישור באופן חד-חד-ערכי למישור דרך הראשית בתוך $\\mathbb{R}^3$. מה נכון לגבי $T$?",
+      "svg": "<svg viewBox='0 0 320 155' style='direction:ltr'><rect width='320' height='155' rx='10' fill='#f8fafc'/><rect x='20' y='35' width='80' height='80' rx='6' fill='#dbeafe' stroke='#3b82f6' stroke-width='2'/><text x='48' y='79' font-size='13' font-weight='bold' fill='#1d4ed8'>ℝ²</text><text x='115' y='79' font-size='13' font-weight='bold' fill='#475569'>—T→</text><line x1='225' y1='130' x2='225' y2='20' stroke='#94a3b8' stroke-width='1.5'/><line x1='225' y1='130' x2='295' y2='130' stroke='#94a3b8' stroke-width='1.5'/><line x1='225' y1='130' x2='175' y2='148' stroke='#94a3b8' stroke-width='1.5'/><polygon points='175,95 235,120 295,65 235,40' fill='#dcfce7' stroke='#10b981' stroke-width='2'/><circle cx='235' cy='80' r='3.5' fill='#0f172a'/><text x='250' y='35' font-size='11' font-weight='bold' fill='#475569'>ℝ³</text><text x='215' y='72' font-size='10' font-weight='bold' fill='#047857'>Im(T)</text></svg>",
+      "code": "",
+      "options": [
+        "$T$ חד-חד-ערכית אך אינה על, ולכן אינה איזומורפיזם",
+        "$T$ היא איזומורפיזם כי $\\ker(T)=\\{0\\}$",
+        "$T$ היא על $\\mathbb{R}^3$ כי תמונתה היא מישור אינסופי",
+        "$T$ אינה חד-חד-ערכית כי מימד הטווח גדול ממימד התחום"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "גרעין טריוויאלי מבטיח איזומורפיזם רק כש-$\\dim(V) = \\dim(W)$, ואילו כאן $2 < 3$.",
+        "2": "לפי משפט 55(4), כאשר $\\dim(V) < \\dim(W)$ ההעתקה לעולם אינה על.",
+        "3": "כאשר $\\dim(V) < \\dim(W)$ העתקה בהחלט יכולה להיות חד-חד-ערכית (אי-יכולת להיות חד-חד-ערכית קורה כש-$\\dim(V) > \\dim(W)$)."
+      },
+      "explanation": "לפי משפט 55(4), מכיוון ש-$\\dim(\\mathbb{R}^2) = 2 < 3 = \\dim(\\mathbb{R}^3)$, $T$ לא יכולה להיות על ולכן אינה איזומורפיזם."
+    },
+    {
+      "id": "q38",
+      "order": 38,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "איזומורפיזם",
+      "principle": "לינאריות ההעתקה ההופכית",
+      "prompt": "אם $T: V \\to W$ היא איזומורפיזם, אז ההעתקה ההופכית $T^{-1}: W \\to V$ היא פונקציה הפיכה אך אינה חייבת להיות העתקה לינארית.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 1,
+      "wrongExplanations": {
+        "0": "לפי משפט 55(1), ההעתקה ההופכית של כל איזומורפיזם היא תמיד גם העתקה לינארית (ואיזומורפיזם)."
+      },
+      "explanation": "לפי משפט 55(1) (תכונות איזומורפיזם), אם $T$ איזומורפיזם אז $T^{-1}: W \\to V$ היא תמיד העתקה לינארית."
+    },
+    {
+      "id": "q39",
+      "order": 39,
+      "kind": "multi",
+      "type": "multi_select",
+      "subtopic": "איזומורפיזם",
+      "principle": "שקילות בין איזומורפיזם לשוויון מימדים",
+      "prompt": "אילו מבין הזוגות הבאים של מרחבים וקטוריים מעל $\\mathbb{R}$ הם איזומורפיים ($V \\cong W$)?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "$\\mathbb{R}_2[x]$ ו-$\\mathbb{R}^3$",
+        "$M_2(\\mathbb{R})$ ו-$\\mathbb{R}_3[x]$",
+        "$\\mathbb{R}_3[x]$ ו-$\\mathbb{R}^3$",
+        "$M_{2 \\times 3}(\\mathbb{R})$ ו-$\\mathbb{R}_5[x]$",
+        "$\\mathbb{R}[x]$ ו-$\\mathbb{R}^{100}$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": [
+        0,
+        1,
+        3
+      ],
+      "wrongExplanations": {
+        "2": "$\\dim(\\mathbb{R}_3[x]) = 4 \\neq 3 = \\dim(\\mathbb{R}^3)$, ולכן המרחבים אינם איזומורפיים.",
+        "4": "$\\mathbb{R}[x]$ ממימד אינסופי בעוד $\\mathbb{R}^{100}$ ממימד סופי $100$."
+      },
+      "explanation": "לפי משפט 55(5), שני מרחבים ממימד סופי מעל אותו שדה איזומורפיים אם ורק אם מימדיהם שווים ($3=3$, $4=4$, $6=6$)."
+    },
+    {
+      "id": "q40",
+      "order": 40,
+      "kind": "single",
+      "type": "param_change",
+      "subtopic": "איזומורפיזם",
+      "principle": "שבירת השקילות בין חד-חד-ערכית לעל במימד אינסופי",
+      "prompt": "למדנו שעבור $T: V \\to V$ במרחב ממימד סופי, $T$ חד-חד-ערכית אם ורק אם $T$ על. מה קורה לתכונה זו אם מחליפים את $V$ למרחב הפולינומים האינסוף-מימדי $\\mathbb{R}[x]$ ולוקחים את הגזירה $D: \\mathbb{R}[x] \\to \\mathbb{R}[x]$?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "השקילות נשברת: $D$ היא על $\\mathbb{R}[x]$ אך אינה חד-חד-ערכית",
+        "השקילות נשמרת: $D$ אינה על ואינה חד-חד-ערכית",
+        "השקילות נשברת: $D$ חד-חד-ערכית אך אינה על",
+        "השקילות נשמרת: $D$ הופכת לאיזומורפיזם"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "לכל פולינום ב-$\\mathbb{R}[x]$ קיים פולינום שנגזרתו שווה לו, ולכן $D$ דווקא כן על.",
+        "2": "כל פולינום קבוע שייך ל-$\\ker(D)$, ולכן $D$ אינה חד-חד-ערכית.",
+        "3": "מכיוון ש-$\\ker(D) \\neq \\{0\\}$, $D$ אינה איזומורפיזם."
+      },
+      "explanation": "משפט 55(2) דורש מימד סופי; במרחב האינסוף-מימדי $\\mathbb{R}[x]$, הגזירה היא על אך לא חד-חד-ערכית."
+    },
+    {
+      "id": "q41",
+      "order": 41,
+      "kind": "single",
+      "type": "match_tool",
+      "subtopic": "איזומורפיזם",
+      "principle": "אלגוריתם מקוצר להוכחת איזומורפיזם במימדים שווים",
+      "prompt": "נתונה העתקה לינארית $T: M_2(\\mathbb{R}) \\to \\mathbb{R}_3[x]$ וצריך להוכיח שהיא איזומורפיזם. מהי הדרך הקצרה ביותר לפי משפט 55(2)?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "לציין ש-$\\dim(M_2(\\mathbb{R})) = \\dim(\\mathbb{R}_3[x]) = 4 < \\infty$, ולהוכיח רק ש-$\\ker(T) = \\{0\\}$",
+        "להוכיח גם ש-$\\ker(T) = \\{0\\}$ וגם למצוא מקור מפורש לכל פולינום",
+        "להסתפק בכך ש-$\\dim(M_2(\\mathbb{R})) = \\dim(\\mathbb{R}_3[x]) = 4$",
+        "להראות שקיימת מטריצה $A \\neq 0$ שעבורה $T(A) \\neq 0$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "אין צורך לבדוק גם על בנפרד; שוויון מימדים סופיים מייתר את החצי השני.",
+        "2": "שוויון מימדים מבטיח שקיים איזומורפיזם כלשהו בין המרחבים, אך לא שההעתקה הספציפית $T$ היא איזומורפיזם.",
+        "3": "הימצאות וקטור אחד שאינו בגרעין אינה מראה ש-$\\ker(T)=\\{0\\}$."
+      },
+      "explanation": "לפי משפט 55(2), כאשר $\\dim(V)=\\dim(W)<\\infty$, מספיק לבדוק חד-חד-ערכיות ($\\ker T=\\{0\\}$) כדי להסיק ש-$T$ איזומורפיזם."
+    },
+    {
+      "id": "q42",
+      "order": 42,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "איזומורפיזם",
+      "principle": "פרישה על ידי תמונות במרחב ממימד סופי",
+      "prompt": "תהי $T: V \\to V$ העתקה לינארית ותהי $A = \\{v_1, \\dots, v_k\\}$ קבוצה סופית ב-$V$. אם קבוצת התמונות $B = \\{T(v_1), \\dots, T(v_k)\\}$ פורשת את $V$, אז $T$ היא בהכרח איזומורפיזם.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "מאחר ש-$B$ סופית ופורשת את $V$, נובע גם ש-$\\dim(V) \\le k < \\infty$ וגם ש-$\\mathrm{Im}(T)=V$, ולכן $T$ על ומכאן גם חד-חד-ערכית."
+      },
+      "explanation": "לפי תרגיל 122(א) אצל אילן, $B$ סופית ופורשת מוכיח ש-$V$ ממימד סופי וש-$T$ על, וממשפט המימדים $T$ איזומורפיזם."
+    },
+    {
+      "id": "q43",
+      "order": 43,
+      "kind": "single",
+      "type": "broken_condition",
+      "subtopic": "איזומורפיזם",
+      "principle": "דרישת שדה משותף במשפט האיזומורפיזם לפי מימד",
+      "prompt": "סטודנט טוען: 'המימד של $\\mathbb{C}$ מעל $\\mathbb{C}$ הוא $1$, והמימד של $\\mathbb{R}$ מעל $\\mathbb{R}$ הוא $1$, ולכן לפי משפט 55(5) המרחבים $\\mathbb{C}$ ו-$\\mathbb{R}$ איזומורפיים'. איזה תנאי של המשפט הופר?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "שני המרחבים חייבים להיות מעל אותו שדה $\\mathbb{F}$ (מעל $\\mathbb{R}$, מימד $\\mathbb{C}$ הוא $2 \\neq 1$)",
+        "משפט 55(5) אינו חל על מרחבים ממימד $1$",
+        "המרחב $\\mathbb{C}$ אינו ממימד סופי מעל $\\mathbb{R}$",
+        "המשפט חל רק על מרחבי וקטורי עמודה $\\mathbb{F}^n$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "המשפט חל על כל מימד סופי, כולל $n=1$.",
+        "2": "מעל $\\mathbb{R}$, הבסיס $(1, i)$ מראה ש-$\\dim_{\\mathbb{R}}(\\mathbb{C}) = 2 < \\infty$.",
+        "3": "המשפט חל על כל שני מרחבים וקטוריים ממימד סופי מעל אותו שדה $\\mathbb{F}$."
+      },
+      "explanation": "השקילות $V \\cong W \\iff \\dim(V) = \\dim(W)$ (משפט 55(5)) דורשת ששני המרחבים יהיו מעל אותו שדה $\\mathbb{F}$."
+    },
+    {
+      "id": "q44",
+      "order": 44,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "פעולות והרכבת העתקות",
+      "principle": "צוואר בקבוק מימדי בהרכבת העתקות",
+      "prompt": "באיור מוצגת ההרכבה $T \\circ S: U \\to W$ של שתי העתקות לינאריות דרך מרחב ביניים $V$ ממימד $2$. האם $T \\circ S$ יכולה להיות איזומורפיזם?",
+      "svg": "<svg viewBox='0 0 320 140' style='direction:ltr'><rect width='320' height='140' rx='10' fill='#f8fafc'/><defs><marker id='m44' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#3b82f6'/></marker></defs><rect x='16' y='28' width='72' height='84' rx='8' fill='#dbeafe' stroke='#3b82f6' stroke-width='2'/><text x='46' y='58' font-size='13' font-weight='bold' fill='#1d4ed8'>U</text><text x='28' y='84' font-size='11' fill='#1e40af'>dim = 3</text><line x1='88' y1='70' x2='124' y2='70' stroke='#3b82f6' stroke-width='2.5' marker-end='url(#m44)'/><text x='101' y='62' font-size='11' font-weight='bold' fill='#1d4ed8'>S</text><rect x='128' y='44' width='64' height='52' rx='8' fill='#fee2e2' stroke='#ef4444' stroke-width='2'/><text x='155' y='66' font-size='12' font-weight='bold' fill='#b91c1c'>V</text><text x='139' y='84' font-size='10' font-weight='bold' fill='#dc2626'>dim = 2</text><line x1='192' y1='70' x2='228' y2='70' stroke='#3b82f6' stroke-width='2.5' marker-end='url(#m44)'/><text x='206' y='62' font-size='11' font-weight='bold' fill='#1d4ed8'>T</text><rect x='232' y='28' width='72' height='84' rx='8' fill='#dcfce7' stroke='#10b981' stroke-width='2'/><text x='260' y='58' font-size='13' font-weight='bold' fill='#047857'>W</text><text x='244' y='84' font-size='11' fill='#065f46'>dim = 3</text></svg>",
+      "code": "",
+      "options": [
+        "לא — כי $\\dim(U) > \\dim(V)$ גורר $\\ker(S) \\neq \\{0\\}$, ולכן גם $\\ker(T \\circ S) \\neq \\{0\\}$",
+        "כן — כי $\\dim(U) = \\dim(W) = 3$",
+        "כן — בתנאי ש-$S$ על ו-$T$ חד-חד-ערכית",
+        "לא — כי הרכבת שתי העתקות לינאריות אינה העתקה לינארית"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "שוויון מימדי הקצוות מאפשר איזומורפיזם ישיר בין $U$ ל-$W$, אך לא דרך מרחב ביניים קטן יותר.",
+        "2": "גם אם $S$ על ו-$T$ חד-חד-ערכית, $\\dim(\\mathrm{Im}(T \\circ S)) \\le \\dim(V) = 2 < 3$, ולכן $T \\circ S$ אינה על.",
+        "3": "לפי משפט 56, הרכבת העתקות לינאריות היא תמיד העתקה לינארית."
+      },
+      "explanation": "מכיוון ש-$\\dim(U)=3 > 2 = \\dim(V)$, ל-$S$ יש גרעין לא טריוויאלי המוכל ב-$\\ker(T \\circ S)$, ולכן $T \\circ S$ אינה חד-חד-ערכית."
+    },
+    {
+      "id": "q45",
+      "order": 45,
+      "kind": "single",
+      "type": "visual",
+      "subtopic": "פעולות והרכבת העתקות",
+      "principle": "דוגמה נגדית לגרעין של הרכבה",
+      "prompt": "איזו טענה מופרכת ישירות על ידי הדוגמה הנגדית שבאיור (מתרגיל 127א אצל אילן, עבור $V \\neq \\{0\\}$)?",
+      "svg": "<svg viewBox='0 0 320 140' style='direction:ltr'><rect width='320' height='140' rx='10' fill='#f8fafc'/><defs><marker id='m45a' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#10b981'/></marker><marker id='m45b' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#ef4444'/></marker></defs><circle cx='48' cy='70' r='28' fill='#dbeafe' stroke='#3b82f6' stroke-width='2'/><text x='43' y='75' font-size='13' font-weight='bold' fill='#1d4ed8'>V</text><line x1='78' y1='70' x2='128' y2='70' stroke='#10b981' stroke-width='2.5' marker-end='url(#m45a)'/><text x='83' y='58' font-size='10' font-weight='bold' fill='#047857'>S = Id</text><text x='80' y='88' font-size='9' fill='#047857'>ker S={0}</text><circle cx='160' cy='70' r='28' fill='#dbeafe' stroke='#3b82f6' stroke-width='2'/><text x='155' y='75' font-size='13' font-weight='bold' fill='#1d4ed8'>V</text><line x1='190' y1='70' x2='240' y2='70' stroke='#ef4444' stroke-width='2.5' marker-end='url(#m45b)'/><text x='201' y='58' font-size='10' font-weight='bold' fill='#dc2626'>T = 0</text><circle cx='272' cy='70' r='28' fill='#f1f5f9' stroke='#94a3b8' stroke-width='2'/><circle cx='272' cy='70' r='6' fill='#ef4444'/><text x='251' y='115' font-size='10' font-weight='bold' fill='#dc2626'>ker(T∘S) = V</text></svg>",
+      "code": "",
+      "options": [
+        "אם $\\ker(S) = \\{0\\}$ אז בהכרח $\\ker(T \\circ S) = \\{0\\}$",
+        "אם $\\ker(T \\circ S) = \\{0\\}$ אז בהכרח $\\ker(S) = \\{0\\}$",
+        "אם $S$ העתקת הזהות אז $T \\circ S = T$",
+        "הרכבת איזומורפיזם עם העתקת האפס היא העתקה לינארית"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "טענה זו דווקא נכונה תמיד (תרגיל 127ב), ואינה מופרכת כאן כי $\\ker(T \\circ S) = V \\neq \\{0\\}$.",
+        "2": "זהות זו נכונה תמיד, וכאן אכן $0 \\circ \\mathrm{Id}_V = 0$.",
+        "3": "גם טענה זו נכונה תמיד (משפט 56)."
+      },
+      "explanation": "לפי תרגיל 127(א) אצל אילן, עבור $S=\\mathrm{Id}_V$ ו-$T=0$ מתקיים $\\ker(S)=\\{0\\}$ אך $\\ker(T \\circ S)=V \\neq \\{0\\}$."
+    },
+    {
+      "id": "q46",
+      "order": 46,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "פעולות והרכבת העתקות",
+      "principle": "הכלת גרעין בהרכבת העתקות",
+      "prompt": "תהיינה $S, T: V \\to V$ העתקות לינאריות. אם $\\ker(T \\circ S) = \\{0\\}$, אז בהכרח $\\ker(S) = \\{0\\}$.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "לכל $v \\in \\ker(S)$ מתקיים $(T \\circ S)(v) = T(0) = 0$, ולכן $\\ker(S) \\subseteq \\ker(T \\circ S) = \\{0\\}$."
+      },
+      "explanation": "תמיד מתקיים $\\ker(S) \\subseteq \\ker(T \\circ S)$, ולכן אם הגרעין של ההרכבה טריוויאלי אז גם $\\ker(S)=\\{0\\}$ (תרגיל 127ב)."
+    },
+    {
+      "id": "q47",
+      "order": 47,
+      "kind": "single",
+      "type": "true_false",
+      "subtopic": "פעולות והרכבת העתקות",
+      "principle": "אפיון גרעין לא טריוויאלי באמצעות מחלק אפס בהרכבה",
+      "prompt": "יהי $V$ מרחב וקטורי ממימד סופי ותהי $T: V \\to V$ העתקה לינארית. מתקיים $\\ker(T) \\neq \\{0\\}$ אם ורק אם קיימת העתקה לינארית $S: V \\to V$ שונה מהעתקת האפס כך ש-$T \\circ S = 0$.",
+      "svg": "",
+      "code": "",
+      "options": [
+        "אמת",
+        "שקר"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "זהו בדיוק משפט השקילות מתרגיל 126 אצל אילן: גרעין לא טריוויאלי שקול לקיום $S \\neq 0$ שתמונתה נופלת לתוך $\\ker(T)$."
+      },
+      "explanation": "בתרגיל 126 אצל אילן מוכח כי $\\ker(T) \\neq \\{0\\}$ שקול לקיום העתקה $S \\neq 0$ כך ש-$\\mathrm{Im}(S) \\subseteq \\ker(T)$, כלומר $T \\circ S = 0$."
+    },
+    {
+      "id": "q48",
+      "order": 48,
+      "kind": "single",
+      "type": "match_tool",
+      "subtopic": "פעולות והרכבת העתקות",
+      "principle": "בניית העתקה על בסיס כך ש-$T \\circ S = 0$",
+      "prompt": "נתון וקטור $0 \\neq v \\in \\ker(T)$ ובסיס $(v_1, \\dots, v_n)$ של $V$. כיצד בונים (כתרגיל 126 אצל אילן) העתקה לינארית $S: V \\to V$ שונה מאפס המקיימת $T \\circ S = 0$?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "מגדירים על הבסיס $S(v_1) = v$ ו-$S(v_i) = 0$ לכל $i \\ge 2$",
+        "מגדירים $S(u) = v$ לכל $u \\in V$",
+        "מגדירים על הבסיס $S(v_i) = v_i$ לכל $i$",
+        "לוקחים $S = T^{-1}$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "פונקציה קבועה $S(u)=v \\neq 0$ אינה לינארית כי $S(0)=v \\neq 0$.",
+        "2": "העתקת הזהות נותנת $T \\circ S = T$, שאינה בהכרח העתקת האפס.",
+        "3": "מאחר ש-$\\ker(T) \\neq \\{0\\}$, ההעתקה $T$ כלל אינה הפיכה."
+      },
+      "explanation": "לפי משפט 12, ההגדרה $S(v_1)=v \\neq 0$ ו-$S(v_i)=0$ לשאר איברי הבסיס נותנת העתקה לינארית לא אפסית שמתאפסת תחת $T$."
+    },
+    {
+      "id": "q49",
+      "order": 49,
+      "kind": "single",
+      "type": "broken_condition",
+      "subtopic": "פעולות והרכבת העתקות",
+      "principle": "צמצום העתקה הפיכה בהרכבה",
+      "prompt": "בתרגיל 124 אצל אילן נתונה $T: V \\to V$ המקיימת $S^2 = I$ וגם $S(T - 2I) = 0$ (כאשר $S = T(T-I)$). מה מתיר להסיק מכך $T - 2I = 0$?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "מהמשוואה $S^2 = I$ נובע ש-$S$ הפיכה (איזומורפיזם, משפט 22), ולכן מרכיבים את $S^{-1}$ משמאל",
+        "מכפלת העתקות לינאריות מתאפסת תמיד רק אם אחד הגורמים הוא אפס",
+        "מכיוון ש-$S \\neq 0$, מותר תמיד לצמצם אותה משני אגפי משוואה של העתקות",
+        "מכיוון ש-$T$ היא בהכרח העתקת הזהות"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "לא נכון! קיימות העתקות לא אפסיות שמכפלתן היא $0$ (למשל תרגיל 126).",
+        "2": "אי-התאפסות של $S$ אינה מספיקה לצמצום; חובה שהעתקה תהיה הפיכה (או חד-חד-ערכית).",
+        "3": "אילו $T=I$ היה $S=0$, בסתירה ל-$S^2=I$."
+      },
+      "explanation": "מהזהות $S \\circ S = \\mathrm{Id}_V$ נובע לפי משפט 22 כי $S$ איזומורפיזם ($S^{-1}=S$), ורק בזכות ההפיכות מותר לצמצם אותה משמאל."
+    },
+    {
+      "id": "q50",
+      "order": 50,
+      "kind": "single",
+      "type": "param_change",
+      "subtopic": "פעולות והרכבת העתקות",
+      "principle": "הפיכות חד-צדדית מול דו-צדדית במשפט 22",
+      "prompt": "לפי משפט 22, $T: V \\to W$ היא איזומורפיזם אם ורק אם קיימת $S: W \\to V$ כך ש-$ST = \\mathrm{Id}_V$ וגם $TS = \\mathrm{Id}_W$. אם נתון רק $TS = \\mathrm{Id}_W$ עבור $V=\\mathbb{R}^3$ ו-$W=\\mathbb{R}^2$ (במקום $\\dim V = \\dim W$), מה מובטח על $T$?",
+      "svg": "",
+      "code": "",
+      "options": [
+        "$T$ בהכרח על $W$, אך אינה חד-חד-ערכית ואינה איזומורפיזם",
+        "$T$ בהכרח איזומורפיזם כי $TS = \\mathrm{Id}_W$",
+        "$T$ בהכרח חד-חד-ערכית אך אינה על",
+        "לא ייתכן שקיימת $S$ כזו כאשר $\\dim(V) > \\dim(W)$"
+      ],
+      "optionSvgs": null,
+      "items": [],
+      "orderPrompt": "לחץ על הפריטים לפי הסדר הנכון",
+      "correct": 0,
+      "wrongExplanations": {
+        "1": "כאשר $\\dim(V)=3 > 2=\\dim(W)$, $T$ לא יכולה להיות חד-חד-ערכית (משפט 55(3)) ולכן אינה איזומורפיזם.",
+        "2": "להפך: לכל $w \\in W$ מתקיים $T(S(w))=w$ ולכן $T$ על, אך מאילוצי מימדים אינה חד-חד-ערכית.",
+        "3": "בהחלט קיימת! למשל $T(x,y,z)=(x,y)$ ו-$S(x,y)=(x,y,0)$ מקיימות $TS = \\mathrm{Id}_{\\mathbb{R}^2}$."
+      },
+      "explanation": "התנאי $TS=\\mathrm{Id}_W$ מבטיח ש-$T$ על, אך ללא שוויון מימדים (או התנאי הנוסף $ST=\\mathrm{Id}_V$) אין חד-חד-ערכיות ו-$T$ אינה איזומורפיזם."
+    }
+  ]
+}
